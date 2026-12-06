@@ -1,6 +1,4 @@
 {
-  "schemaVersion": 1,
-  "policy": "reference_only_no_republication",
   "sources": [
     {
       "id": "rohen-yokochi-lutjen-drecoll-2016-8e",
@@ -617,6 +615,88 @@
       "projectRole": "Possible future neonatal brain-development reference only; not used for the gross body or surface anatomy model.",
       "url": "https://www.developingconnectome.org/data-release/second-data-release/information-registration-and-download/",
       "verificationStatus": "official_project_data_release_and_access_agreement_verified"
+    },
+    {
+      "id": "ncbi-statpearls-neurologic-exam-2025",
+      "shortTitle": "StatPearls — Neurologic Exam",
+      "title": "Neurologic Exam",
+      "authors": [
+        "Jorge R. Sánchez",
+        "Ria Monica D. Asuncion"
+      ],
+      "year": 2025,
+      "lastUpdated": "2025-12-13",
+      "publisher": [
+        "StatPearls Publishing",
+        "National Center for Biotechnology Information"
+      ],
+      "sourceType": "clinical_neurologic_examination_reference",
+      "rightsStatus": "copyrighted_web_reference_link_only",
+      "allowedProjectUse": "Use as a clinical study reference with independently written summaries and citation. Do not reproduce article text or images.",
+      "projectRole": "Clinical examination framework and movement-test descriptions; not the anatomical authority for muscle attachment data.",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK557589/",
+      "verificationStatus": "NCBI_Bookshelf_page_and_update_date_checked_2026-12-06"
+    },
+    {
+      "id": "ncbi-statpearls-muscle-strength-grading-2025",
+      "shortTitle": "StatPearls — Muscle Strength Grading",
+      "title": "Muscle Strength Grading",
+      "authors": [
+        "Usker Naqvi",
+        "Konstantinos Margetis",
+        "Andrew L. Sherman"
+      ],
+      "year": 2025,
+      "lastUpdated": "2025-04-27",
+      "publisher": [
+        "StatPearls Publishing",
+        "National Center for Biotechnology Information"
+      ],
+      "sourceType": "clinical_manual_muscle_testing_reference",
+      "rightsStatus": "copyrighted_web_reference_link_only",
+      "allowedProjectUse": "Use for factual MRC grading descriptions, method limitations and educational cross-reference; do not reproduce article text or figures.",
+      "projectRole": "MRC 0–5 scale, testing procedure, compensation/stabilization, examiner variability, pediatric adaptation and examples of root/peripheral nerve comparisons.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK436008/",
+      "verificationStatus": "NCBI_Bookshelf_page_and_update_date_checked_2026-12-06"
+    },
+    {
+      "id": "ukri-mrc-muscle-scale-2026",
+      "shortTitle": "MRC Muscle Scale",
+      "title": "MRC Muscle Scale — Aids to the Examination of the Peripheral Nervous System, Memorandum No. 45",
+      "authors": [
+        "Medical Research Council (United Kingdom)"
+      ],
+      "year": 1970,
+      "publisher": [
+        "Medical Research Council / UK Research and Innovation"
+      ],
+      "sourceType": "clinical_muscle_strength_grading_standard",
+      "license": "Open Government Licence 3.0 for MRC scale / Memorandum No.45",
+      "rightsStatus": "open_government_licence_with_attribution",
+      "attribution": "Used with the permission of the Medical Research Council. Indicate if changes were made; do not imply MRC endorsement.",
+      "allowedProjectUse": "The MRC scale itself may be reused under OGL 3.0 with the required attribution and change notice. Preserve the source wording accurately and identify any explanatory adaptation.",
+      "projectRole": "Primary official reference for MRC 0–5 muscle power scale; not a full diagnostic decision rule.",
+      "url": "https://www.ukri.org/councils/mrc/facilities-and-resources/find-an-mrc-facility-or-resource/mrc-muscle-scale/",
+      "verificationStatus": "UKRI_MRC_official_page_last_updated_2026-06-16_and_OGL_permission_verified"
+    },
+    {
+      "id": "jamatabore-radic-mononeuropathy-review-2016",
+      "shortTitle": "Distinguishing Radiculopathies from Mononeuropathies",
+      "title": "Distinguishing Radiculopathies from Mononeuropathies",
+      "authors": [
+        "J. T. Robblee",
+        "J. L. Katzberg"
+      ],
+      "year": 2016,
+      "publisher": [
+        "Continuum (Minneapolis, Minn.)"
+      ],
+      "sourceType": "peer_reviewed_clinical_localization_review",
+      "rightsStatus": "copyrighted_article_link_only",
+      "allowedProjectUse": "Use to inform original educational contrast between root and peripheral nerve patterns. Do not reproduce figures or substantial text without permission.",
+      "projectRole": "Clinical reasoning on motor testing patterns for distinguishing radiculopathy from mononeuropathy; findings must be combined with sensory and reflex findings.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4942461/",
+      "verificationStatus": "PubMed_Central_record_and_search_index_abstract_checked_2026-12-06"
     }
   ]
 }
