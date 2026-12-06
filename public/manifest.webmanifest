@@ -1,0 +1,20 @@
+{
+  "name": "Anatomy Studio — 3D 解剖學工作室",
+  "short_name": "Anatomy Studio",
+  "description": "互動式 3D 人體解剖學學習平台",
+  "lang": "zh-TW",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101a1b",
+  "theme_color": "#101a1b",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
