@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "policy": "reference_only_no_republication",
+  "sources": [
+    {
+      "id": "rohen-yokochi-lutjen-drecoll-2016-8e",
+      "shortTitle": "Rohen 8e",
+      "title": "Anatomy: A Photographic Atlas",
+      "authors": [
+        "Johannes W. Rohen",
+        "Chihiro Yokochi",
+        "Elke Lütjen-Drecoll"
+      ],
+      "edition": "8th edition",
+      "year": 2016,
+      "publisher": [
+        "Schattauer GmbH",
+        "Wolters Kluwer"
+      ],
+      "isbn": "978-1-4511-9318-3",
+      "copyright": "Copyright © 2016 Schattauer GmbH and Wolters Kluwer. All rights reserved.",
+      "rightsStatus": "all_rights_reserved",
+      "reusePermission": "not_granted",
+      "allowedProjectUse": "Use only as a factual study and cross-check reference to create independently written educational descriptions. Do not reuse photographs, figures, tables, scans, page layout, substantial text, or translations without prior written permission.",
+      "provenanceNote": "The uploaded scan includes a third-party torrent-source footer. Lawful acquisition and redistribution rights have not been established. Do not place this PDF or extracted page images in the public repository or deployed app.",
+      "referenceStrengths": [
+        "Gross anatomy using actual anatomical specimens and realistic spatial relationships",
+        "Systematic anatomy followed by regional and stratigraphic/topographic anatomy",
+        "Dissection-oriented sequence for head and neck, trunk, thoracic organs, abdominal organs, retroperitoneal organs, upper limb, and lower limb",
+        "Comparison of anatomical sections with MRI and CT"
+      ],
+      "internalPageReferences": {
+        "copyrightPage": "PDF p.5 / printed p.IV",
+        "preface": "PDF p.6 / printed p.V",
+        "contents": "PDF pp.8-12 / printed pp.VII-XI"
+      },
+      "chapterMap": [
+        {
+          "region": "General anatomy",
+          "printedPages": "1-18",
+          "topics": [
+            "body planes and directions",
+            "osteology",
+            "arthrology",
+            "myology",
+            "circulatory system",
+            "lymphatic system",
+            "nervous system"
+          ]
+        },
+        {
+          "region": "Head and neck",
+          "printedPages": "19-188",
+          "topics": [
+            "skull",
+            "masticatory apparatus",
+            "brain and cranial nerves",
+            "sensory organs",
+            "nasal and oral cavities",
+            "neck"
+          ]
+        },
+        {
+          "region": "Trunk",
+          "printedPages": "189-250",
+          "topics": [
+            "vertebral column",
+            "thoracic wall",
+            "back",
+            "spinal cord"
+          ]
+        },
+        {
+          "region": "Thoracic organs",
+          "printedPages": "251-298",
+          "topics": [
+            "respiratory system",
+            "lungs",
+            "heart",
+            "mediastinum",
+            "diaphragm"
+          ]
+        },
+        {
+          "region": "Abdominal organs",
+          "printedPages": "299-332",
+          "topics": [
+            "stomach",
+            "pancreas and bile ducts",
+            "liver",
+            "spleen",
+            "abdominal vessels"
+          ]
+        },
+        {
+          "region": "Retroperitoneal organs",
+          "printedPages": "333-379",
+          "topics": [
+            "kidneys",
+            "urinary system",
+            "male and female urogenital systems",
+            "pelvic cavity"
+          ]
+        },
+        {
+          "region": "Upper limb",
+          "printedPages": "380-445",
+          "topics": [
+            "bones",
+            "joints and ligaments",
+            "muscles",
+            "arteries",
+            "veins",
+            "nerves",
+            "regional anatomy"
+          ]
+        },
+        {
+          "region": "Lower limb",
+          "printedPages": "446-516",
+          "topics": [
+            "bones",
+            "joints and ligaments",
+            "muscles",
+            "arteries",
+            "veins",
+            "nerves",
+            "regional anatomy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fipat-terminologia-anatomica-2-2019",
+      "shortTitle": "FIPAT TA2",
+      "title": "Terminologia Anatomica, Second Edition",
+      "authors": [
+        "Federative International Programme for Anatomical Terminology (FIPAT)"
+      ],
+      "edition": "2nd edition",
+      "year": 2019,
+      "publisher": [
+        "International Federation of Associations of Anatomists (IFAA)"
+      ],
+      "sourceType": "international_anatomical_terminology_standard",
+      "adoptionStatus": "Approved and adopted by the IFAA General Assembly in 2020",
+      "license": "CC BY-ND 4.0 publication; FIPAT states that individual terms are in the public domain",
+      "rightsStatus": "individual_terms_public_domain_full_publication_cc_by_nd_4_0",
+      "allowedProjectUse": "Use individual official Latin terms and their English equivalents with bibliographic attribution. Do not adapt or reproduce the complete terminology publication without permission.",
+      "url": "https://ifaa.net/committees/anatomical-terminology-fipat/fipat-ifaa-terminologies/",
+      "referenceRole": "Terminology baseline only; not a substitute for anatomy textbooks or expert review"
+    },
+    {
+      "id": "fipat-terminologia-anatomica-humana-online",
+      "shortTitle": "FIPAT TAH (provisional)",
+      "title": "Terminologia Anatomica Humana",
+      "authors": [
+        "FIPAT / IFAA"
+      ],
+      "sourceType": "provisional_terminology_work_in_progress",
+      "adoptionStatus": "The IFAA public site describes TAH as a provisional revision; it is not treated here as having formally replaced the IFAA-adopted TA2 baseline.",
+      "rightsStatus": "check_each_resource_before_reuse",
+      "allowedProjectUse": "Consult for candidate or updated terminology, but do not automatically replace TA2 terms. Record the page/version/date for every adopted term. Do not copy explanatory text or hierarchy descriptions without checking rights.",
+      "url": "https://ifaa.unifr.ch/Public/EntryPage/HomePublic.html",
+      "referenceRole": "Supplementary terminology watchlist; confirm status when updating the application"
+    }
+  ]
+}
