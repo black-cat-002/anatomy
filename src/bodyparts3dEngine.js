@@ -152,6 +152,7 @@ function createDetailedScene(container, atlas, callbacks, initialVisibility) {
     const materials = [];
     const renderMeshes = [];
     const visibleSystems = new Set(initialVisibility);
+    const individuallyHiddenPartIds = new Set();
     const conceptById = new Map(atlas.concepts.map((concept) => [concept.id, concept]));
     const partIndexById = new Map(atlas.parts.map((part, index) => [part.id, index]));
     let activePartIndices = [];
@@ -218,7 +219,7 @@ varying float partSelected;
         partState[index * 4] = 0;
         partState[index * 4 + 1] = 0;
         partState[index * 4 + 2] = 0;
-        partState[index * 4 + 3] = visibleSystems.has(part.system) ? 1 : 0;
+        partState[index * 4 + 3] = visibleSystems.has(part.system) && !individuallyHiddenPartIds.has(part.id) ? 1 : 0;
       });
       partTexture.needsUpdate = true;
     };
@@ -231,7 +232,7 @@ varying float partSelected;
       selectionTexture.needsUpdate = true;
     };
 
-    const setSelected = (index) => {
+    const setSelected = (index, screenPosition = null) => {
       setSelectionIndices(index >= 0 ? [index] : []);
       if (index < 0) return;
       const part = atlas.parts[index];
@@ -248,6 +249,8 @@ varying float partSelected;
         objectName: part.name,
         modelId: part.id,
         conceptId: part.conceptId,
+        modelPartCount: concept?.elements?.length || 1,
+        screenPosition,
         reviewStatus: 'draft',
         sources: [],
         modelSource: 'BodyParts3D 4.0 · The Database Center for Life Science',
@@ -281,7 +284,7 @@ varying float partSelected;
           selectedIndex = i;
         }
       }
-      if (selectedIndex >= 0) setSelected(selectedIndex);
+      if (selectedIndex >= 0) setSelected(selectedIndex, { x: event.clientX - rect.left, y: event.clientY - rect.top });
     };
     renderer.domElement.addEventListener('pointerdown', onPointerDown);
     renderer.domElement.addEventListener('pointerup', onPointerUp);
@@ -430,11 +433,72 @@ varying float partSelected;
         if (disposed) return;
         callbacks.onLoading?.(true, '骨骼與肌肉模型已就緒，其餘系統正在背景載入');
 
+        const getHiddenStructures = () => {
+          const grouped = new Map();
+          individuallyHiddenPartIds.forEach((partId) => {
+            const index = partIndexById.get(partId);
+            if (index === undefined) return;
+            const part = atlas.parts[index];
+            const concept = conceptById.get(part.conceptId);
+            const key = part.conceptId || part.id;
+            if (!grouped.has(key)) {
+              grouped.set(key, {
+                key,
+                conceptId: part.conceptId || null,
+                name: concept?.name || part.name,
+                nameZh: toTraditional(concept?.nameZh || part.nameZh || concept?.name || part.name),
+                system: part.system,
+                partIds: []
+              });
+            }
+            grouped.get(key).partIds.push(part.id);
+          });
+          return [...grouped.values()];
+        };
+        const notifyVisibilityChange = () => callbacks.onVisibilityChange?.(getHiddenStructures());
+
         const api = {
+          setPartVisibility(partId, visible) {
+            const index = partIndexById.get(partId);
+            if (index === undefined) return false;
+            if (visible) individuallyHiddenPartIds.delete(partId);
+            else individuallyHiddenPartIds.add(partId);
+            const part = atlas.parts[index];
+            partState[index * 4 + 3] = visibleSystems.has(part.system) && !individuallyHiddenPartIds.has(partId) ? 1 : 0;
+            partTexture.needsUpdate = true;
+            if (!visible && activePartIndices.includes(index)) setSelected(-1);
+            notifyVisibilityChange();
+            return true;
+          },
+          setConceptVisibility(conceptId, visible) {
+            const concept = conceptById.get(conceptId);
+            if (!concept) return false;
+            concept.elements.forEach((partId) => {
+              const index = partIndexById.get(partId);
+              if (index === undefined) return;
+              if (visible) individuallyHiddenPartIds.delete(partId);
+              else individuallyHiddenPartIds.add(partId);
+              const part = atlas.parts[index];
+              partState[index * 4 + 3] = visibleSystems.has(part.system) && !individuallyHiddenPartIds.has(partId) ? 1 : 0;
+            });
+            partTexture.needsUpdate = true;
+            if (!visible && activePartIndices.some((index) => concept.elements.includes(atlas.parts[index]?.id))) setSelected(-1);
+            notifyVisibilityChange();
+            return true;
+          },
+          restoreAllHiddenParts() {
+            individuallyHiddenPartIds.clear();
+            atlas.parts.forEach((part, index) => {
+              partState[index * 4 + 3] = visibleSystems.has(part.system) ? 1 : 0;
+            });
+            partTexture.needsUpdate = true;
+            notifyVisibilityChange();
+          },
+          getHiddenStructures,
           setSystemVisibility(systemId, visible) {
             if (visible) visibleSystems.add(systemId); else visibleSystems.delete(systemId);
             atlas.parts.forEach((part, index) => {
-              if (part.system === systemId) partState[index * 4 + 3] = visible ? 1 : 0;
+              if (part.system === systemId) partState[index * 4 + 3] = visible && !individuallyHiddenPartIds.has(part.id) ? 1 : 0;
             });
             partTexture.needsUpdate = true;
             if (!visible && activePartIndices.some((index) => atlas.parts[index].system === systemId)) setSelected(-1);
