@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "program": "Gross Anatomy Core",
+  "programZh": "大體解剖學核心",
+  "priority": "phase-1",
+  "navigationModel": "regional-first, systemic-overlay",
+  "status": "curriculum-plan-not-yet-textbook-page-verified",
+  "coreReferences": [
+    {
+      "sourceId": "grays-anatomy-for-students-2019-4e",
+      "role": "主文字依據：區域解剖、系統整合、臨床相關性"
+    },
+    {
+      "sourceId": "netter-atlas-human-anatomy-2014-6e",
+      "role": "視覺交叉核對：構造外觀、位置、方向與空間關係"
+    },
+    {
+      "sourceId": "rohen-yokochi-lutjen-drecoll-2016-8e",
+      "role": "標本交叉核對：真實形態、由淺入深、層次與切面"
+    }
+  ],
+  "crossCuttingLearningOutcomes": [
+    "解剖學姿勢、方向、平面、軸線與運動術語",
+    "表面解剖與可觸知標誌",
+    "骨、關節、韌帶與肌肉附著關係",
+    "肌肉起點、止點、動作、神經支配與血液供應",
+    "動脈、靜脈、淋巴與周圍神經的路徑和分布",
+    "器官的外形、分部、腔室、鄰接、固定與筋膜關係",
+    "區域邊界、內容物、通道、間隙與層次",
+    "可用來源支持的 CT/MRI/斷面解剖方向"
+  ],
+  "regions": [
+    {
+      "id": "general-anatomy",
+      "label": "總論與解剖學基礎",
+      "sequence": 1,
+      "topics": [
+        "anatomical-position",
+        "planes-directions-movements",
+        "surface-landmarks",
+        "osteology",
+        "arthrology",
+        "myology",
+        "fascia-and-connective-tissue"
+      ]
+    },
+    {
+      "id": "back",
+      "label": "背部",
+      "sequence": 2,
+      "topics": [
+        "vertebral-column",
+        "vertebral-joints-ligaments",
+        "back-muscle-layers",
+        "spinal-canal",
+        "spinal-cord-topography"
+      ]
+    },
+    {
+      "id": "thorax",
+      "label": "胸部",
+      "sequence": 3,
+      "topics": [
+        "thoracic-wall",
+        "intercostal-spaces",
+        "diaphragm",
+        "pleura",
+        "lungs-and-bronchial-tree",
+        "mediastinum",
+        "heart-and-pericardium",
+        "great-vessels"
+      ]
+    },
+    {
+      "id": "abdomen",
+      "label": "腹部",
+      "sequence": 4,
+      "topics": [
+        "abdominal-wall",
+        "peritoneum-and-spaces",
+        "gastrointestinal-tract",
+        "liver-and-biliary-tree",
+        "pancreas",
+        "spleen",
+        "abdominal-vessels",
+        "autonomic-relations"
+      ]
+    },
+    {
+      "id": "pelvis-perineum",
+      "label": "骨盆與會陰",
+      "sequence": 5,
+      "topics": [
+        "pelvic-walls",
+        "pelvic-floor",
+        "pelvic-viscera",
+        "pelvic-vessels-and-nerves",
+        "perineal-compartments",
+        "external-genital-structures"
+      ]
+    },
+    {
+      "id": "lower-limb",
+      "label": "下肢",
+      "sequence": 6,
+      "topics": [
+        "hip-and-gluteal-region",
+        "thigh-compartments",
+        "knee",
+        "leg-compartments",
+        "ankle-and-foot",
+        "lower-limb-joints",
+        "lower-limb-vessels-and-nerves",
+        "surface-anatomy"
+      ]
+    },
+    {
+      "id": "upper-limb",
+      "label": "上肢",
+      "sequence": 7,
+      "topics": [
+        "pectoral-and-axillary-regions",
+        "shoulder",
+        "arm",
+        "elbow",
+        "forearm-compartments",
+        "wrist-and-hand",
+        "upper-limb-joints",
+        "brachial-plexus-and-peripheral-nerves",
+        "surface-anatomy"
+      ]
+    },
+    {
+      "id": "head-neck",
+      "label": "頭頸部",
+      "sequence": 8,
+      "topics": [
+        "skull-and-foramina",
+        "face-and-scalp",
+        "orbit",
+        "nasal-and-oral-cavities",
+        "pharynx-and-larynx",
+        "cervical-fascia-and-spaces",
+        "major-glands",
+        "head-neck-vessels-and-nerves"
+      ]
+    }
+  ],
+  "systemOverlays": [
+    "skeletal",
+    "articular-ligamentous",
+    "muscular",
+    "cardiac",
+    "arterial",
+    "venous",
+    "lymphatic",
+    "respiratory",
+    "digestive",
+    "urinary",
+    "reproductive",
+    "endocrine",
+    "nervous-introductory",
+    "integumentary",
+    "connective"
+  ],
+  "deferredAdvancedModules": [
+    {
+      "id": "advanced-neuroanatomy",
+      "label": "進階神經解剖學",
+      "status": "deferred-until-specialist-textbook-selected-and-verified",
+      "note": "Gray's Anatomy for Students 4e 的 Neuroanatomy Essentials 僅作初階內容參考；待核心大體解剖穩定後，另選專門神經解剖教材、核對版權與版本。"
+    }
+  ],
+  "qualityGate": {
+    "states": [
+      "draft",
+      "single-source-provisional",
+      "cross-checked",
+      "expert-reviewed",
+      "conflict"
+    ],
+    "minimumSourcesForCoreFacts": 2,
+    "expertReviewedRequires": "合格解剖學專業人員實際覆核",
+    "neverInferFromMeshName": "BodyParts3D 名稱與 FMA ID 是模型索引，不代表功能、位置或臨床解說已驗證"
+  }
+}
