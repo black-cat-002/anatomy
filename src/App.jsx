@@ -39,7 +39,7 @@ export default function App() {
   const [layers, setLayers] = useState(INITIAL_LAYERS);
   const [atlasIndex, setAtlasIndex] = useState(null);
   const [selected, setSelected] = useState({
-    name: '人體模型預覽', latin: 'Human anatomy preview',
+    name: 'Human anatomy preview', nameZh: '人體模型預覽', english: 'Human anatomy preview', latin: '',
     description: '點選 3D 模型中的獨立結構網格，查看中英文名稱與資料來源。這是 BodyParts3D 4.0 的成年男性參考模型；詳細功能與臨床關聯仍待教科書交叉核對。',
     region: '全身', system: 'skeletal', reviewStatus: 'draft', sources: []
   });
@@ -80,7 +80,9 @@ export default function App() {
         if (item.screenPosition) {
           setPickedLabel({
             name: item.name,
-            english: item.english || item.latin || '',
+            nameZh: item.nameZh || '',
+            english: item.english || item.name || '',
+            latin: item.latin || '',
             x: item.screenPosition.x,
             y: item.screenPosition.y
           });
@@ -130,11 +132,12 @@ export default function App() {
       .slice(0, 100)
       .map((concept) => {
         const part = concept.elements.map((id) => modelPartById.get(id)).find(Boolean);
-        const name = translateBodyPartsTerm(concept.nameZh || '') || concept.name;
+        const name = concept.name;
         return {
           key: concept.id,
           name,
-          latin: concept.name,
+          nameZh: translateBodyPartsTerm(concept.nameZh || ''),
+          latin: '',
           english: concept.name,
           system: part?.system || 'connective',
           region: '全身解剖概念',
@@ -252,21 +255,21 @@ export default function App() {
           </div>
           {activeTab === 'atlas' ? (
             <>
-              <div className="search-wrap"><Search size={16} /><input ref={searchInputRef} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="搜尋結構 / Search anatomy" /><kbd>⌘ K</kbd></div>
+              <div className="search-wrap"><Search size={16} /><input ref={searchInputRef} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search English / 中文 / Latin term" /><kbd>⌘ K</kbd></div>
               <div className="section-heading"><span>系統圖層</span><button onClick={() => setAllLayers(true)}>全部顯示</button></div>
               <div className="layer-list">
                 {Object.entries(SYSTEMS).map(([key, value], index) => {
                   const Icon = SYSTEM_ICONS[key] || Layers;
                   return <button key={key} className={`layer-row ${layers[key] ? 'is-on' : ''}`} onClick={() => toggleLayer(key)}>
                     <span className="layer-icon" style={{ '--system-color': value.color }}><Icon size={16} /></span>
-                    <span className="layer-copy"><strong>{value.label}</strong><small>{value.english?.toUpperCase() || 'ANATOMY SYSTEM'}</small></span>
+                    <span className="layer-copy"><strong>{value.label}</strong><small>{value.labelZh || 'Anatomy system'}</small></span>
                     <span className={`visibility-toggle ${layers[key] ? 'visible' : ''}`}>{layers[key] ? <Eye size={14} /> : <EyeOff size={14} />}</span>
                   </button>;
                 })}
               </div>
               <div className="section-heading structure-heading"><span>常用結構</span><button onClick={() => setShowStructureList((v) => !v)}>{showStructureList ? '收合' : '展開'} <ChevronDown size={13} className={showStructureList ? 'rotate' : ''} /></button></div>
               {showStructureList && <div className="structure-list">
-                {filteredStructures.length ? filteredStructures.map((item) => <button key={item.key} className={`structure-item ${selected.name === item.name ? 'selected' : ''}`} onClick={() => chooseStructure(item)}><span className="structure-dot" style={{ background: SYSTEMS[item.system]?.color || '#87938b' }} /><span><strong>{item.name}</strong><small>{item.latin}</small></span><span className="structure-arrow">↗</span></button>) : <div className="no-results">沒有符合的結構</div>}
+                {filteredStructures.length ? filteredStructures.map((item) => <button key={item.key} className={`structure-item ${selected.name === item.name ? 'selected' : ''}`} onClick={() => chooseStructure(item)}><span className="structure-dot" style={{ background: SYSTEMS[item.system]?.color || '#87938b' }} /><span><strong>{item.name}</strong><small>{[item.nameZh, item.latin].filter(Boolean).join(' · ') || item.english}</small></span><span className="structure-arrow">↗</span></button>) : <div className="no-results">沒有符合的結構</div>}
               </div>}
               <div className="sidebar-footer"><ShieldCheck size={15} /><span>教育用途 · 非臨床診斷工具</span></div>
             </>
@@ -285,7 +288,7 @@ export default function App() {
 
           <section className="viewer-card">
             <div className="viewer-toolbar">
-              <div className="toolbar-group"><span className="toolbar-label">VIEW</span><button onClick={() => sceneRef.current?.setView('front')} className="view-chip active">前視</button><button onClick={() => sceneRef.current?.setView('back')} className="view-chip">後視</button><button onClick={() => sceneRef.current?.setView('left')} className="view-chip">側視</button><button onClick={() => sceneRef.current?.setView('top')} className="view-chip">上視</button></div>
+              <div className="toolbar-group"><span className="toolbar-label">VIEW</span><button onClick={() => sceneRef.current?.setView('front')} className="view-chip active">Anterior 前視</button><button onClick={() => sceneRef.current?.setView('back')} className="view-chip">Posterior 後視</button><button onClick={() => sceneRef.current?.setView('left')} className="view-chip">Left 左側</button><button onClick={() => sceneRef.current?.setView('top')} className="view-chip">Superior 上視</button></div>
               <div className="toolbar-group toolbar-right"><button className="tool-button" title="重設視角" onClick={() => sceneRef.current?.resetView()}><RotateCcw size={16} /></button><button className="tool-button" title="匯出畫面" onClick={exportPng}><Download size={16} /></button><button className="tool-button" title="全螢幕" onClick={fullscreen}><Maximize2 size={16} /></button></div>
             </div>
             <div className="viewer-canvas-wrap" ref={containerRef}>
@@ -298,7 +301,7 @@ export default function App() {
                 top: `${Math.min(Math.max(38, pickedLabel.y - 14), Math.max(38, (containerRef.current?.clientHeight || 340) - 78))}px`
               }}>
                 <strong>{pickedLabel.name}</strong>
-                <small>{pickedLabel.english}</small>
+                <small>{[pickedLabel.nameZh, pickedLabel.latin].filter(Boolean).join(' · ') || pickedLabel.english}</small>
               </div>}              <div className="orientation-cube"><div className="cube-face">前</div><small>ANTERIOR</small></div>
               <div className="scene-marker marker-one">01 <span>THORAX</span></div>
               <div className="scene-marker marker-two">02 <span>ABDOMEN</span></div>
@@ -311,7 +314,7 @@ export default function App() {
         <aside className="inspector">
           <div className="inspector-top"><div><span className="eyebrow">INSPECTOR</span><h2>結構資訊</h2></div><button className={`icon-button bookmark-button ${favorite ? 'is-favorite' : ''}`} onClick={() => setFavorite((v) => !v)} title="收藏結構"><Bookmark size={17} fill={favorite ? 'currentColor' : 'none'} /></button></div>
           <div className="selected-kicker"><span className="selected-dot" style={{ background: SYSTEMS[selected.system]?.color || '#a9bdac' }} /> SELECTED STRUCTURE</div>
-          <div className="selected-name"><h3>{selected.name}</h3><p>{selected.latin}</p></div>
+          <div className="selected-name"><h3>{selected.name}</h3><p>{[selected.nameZh, selected.latin].filter(Boolean).join(' · ') || selected.english || 'Traditional Chinese translation pending'}</p></div>
           <div className="anatomy-illustration"><div className="illustration-grid" /><div className="mini-body"><div className="mini-head" /><div className="mini-neck" /><div className="mini-torso" /><div className="mini-arm left" /><div className="mini-arm right" /><div className="mini-leg left" /><div className="mini-leg right" /><span className="mini-highlight" /></div><div className="illustration-label label-a">ANTERIOR</div><div className="illustration-label label-b">{selected.region || 'WHOLE BODY'}</div></div>
           <div className="info-block"><span className="info-label">解剖位置 <small>LOCATION</small></span><p>{selected.region || '依模型資料'}</p></div>
           <div className="info-block description-block"><span className="info-label">結構與功能 <small>OVERVIEW</small></span><p>{selected.description}</p></div>
@@ -329,12 +332,12 @@ export default function App() {
             </div>
             <div className="hidden-structures-list">
               {hiddenStructures.map((item) => <div className="hidden-structure-row" key={item.key}>
-                <span className="hidden-structure-copy"><strong>{item.nameZh}</strong><small>{item.name} · {item.partIds.length} 個網格</small></span>
+                <span className="hidden-structure-copy"><strong>{item.name}</strong><small>{item.nameZh} · {item.partIds.length} meshes</small></span>
                 <button onClick={() => restoreHiddenStructure(item)} title="恢復顯示" aria-label={`恢復顯示 ${item.nameZh}`}><Eye size={14} /></button>
               </div>)}
             </div>
           </div>}          <div className="inspector-divider" />
-          <div className="detail-row"><span>所屬系統</span><strong>{SYSTEMS[selected.system]?.label || '匯入模型'}</strong></div>
+          <div className="detail-row"><span>System / 所屬系統</span><strong>{SYSTEMS[selected.system]?.label || 'Imported model'}{SYSTEMS[selected.system]?.labelZh ? ` · ${SYSTEMS[selected.system].labelZh}` : ''}</strong></div>
           <div className="detail-row"><span>資料狀態</span><strong className="pending-state">{REVIEW_STATUS_LABELS[selected.reviewStatus] || '待覆核'}</strong></div>
           {selected.modelId && <div className="info-block source-block"><span className="info-label">模型來源與識別 <small>MODEL PROVENANCE</small></span><p><strong>{selected.modelSource || 'BodyParts3D 4.0'}</strong><br />{selected.modelId}</p>{selected.conceptId && <p><strong>FMA Concept ID</strong><br />{selected.conceptId}</p>}<p><strong>模型資料授權</strong><br />{selected.modelLicense || 'CC BY 4.0'}</p><p><a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noreferrer">查看資料集授權與署名規範 ↗</a></p><small className="source-caveat">模型結構名稱已載入；功能、位置及臨床內容尚未完成教科書交叉核對</small></div>}
           {selected.sources?.length > 0 && <div className="info-block source-block"><span className="info-label">參考依據 <small>REFERENCES</small></span>{selected.sources.map((source) => { const item = CONTENT_SOURCES.find((candidate) => candidate.id === source.sourceId); return <p key={`${source.sourceId}-${source.printedPages}`}><strong>{item?.shortTitle || source.sourceId}</strong><br />{source.chapterOrSection} · 印刷頁碼 {source.printedPages}</p>; })}<small className="source-caveat">單一教材初稿；待其他教材交叉核對</small></div>}
