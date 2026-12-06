@@ -64,3 +64,15 @@ The public site is built only from `main`:
 ## Educational limitation
 
 This is an educational anatomy explorer, not a diagnostic, treatment, surgical planning, or clinical decision-support system.
+
+
+## Sex, age and surface anatomy roadmap
+
+The next model architecture will support distinct male/female reference anatomy and real age-specific models (newborn, infant, child, adolescent, adult, and older adult where valid data exist). The current BodyParts3D model is **adult male only**; it must not be relabelled or simply scaled into a female or child model.
+
+- NLM Visible Human provides adult male/female cryosection, CT and MRI source data; female whole-body reconstruction requires segmentation and expert review.
+- HuBMAP/HRA has expert-approved male/female organs and skin/tissue reference objects under CC BY 4.0; those skin objects are not a complete full-body skin shell.
+- IT'IS Virtual Family has real child/adult age profiles, but its 2024 V2.0 licence prohibits redistribution of original or derivative model data.
+- Duke XCAT lists pediatric male/female models from newborn to 15 years plus additional 2–18 year models; access and public web distribution rights need written confirmation.
+
+Surface anatomy is a first-phase requirement: external skin contour, skin proper, subcutaneous tissue, superficial/deep fascia, palpable bony landmarks and surface projections must be distinct, independently selectable layers. Details and current legal/source status: [Sex, Age and Surface Anatomy Plan](docs/SEX-AGE-SURFACE-ANATOMY.md) and `data/anatomy-model-profiles.json`.
