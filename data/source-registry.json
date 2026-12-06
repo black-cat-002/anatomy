@@ -230,7 +230,6 @@
         "Adam W. M. Mitchell"
       ],
       "edition": "4th edition",
-      "publicationDate": "2019-02-22",
       "publisher": [
         "Elsevier"
       ],
@@ -249,7 +248,10 @@
       "allowedProjectUse": "Use for factual study, cross-checking, independent paraphrase, and bibliographic/page-level citations. Do not copy or translate substantial text, diagrams, figures, tables, question banks, or page layouts into the app without permission.",
       "projectRole": "Primary written framework for gross anatomy, regional anatomy, systemic integration and clinical correlations. The fourth edition includes a concise Neuroanatomy Essentials chapter; this is basic support only, not a replacement for a dedicated advanced neuroanatomy reference.",
       "verificationStatus": "edition_and_publisher_metadata_verified; copyright_page_from_user_copy_pending",
-      "url": "https://shop.elsevier.com/books/grays-anatomy-for-students/drake/978-0-323-39304-1"
+      "url": "https://shop.elsevier.com/books/grays-anatomy-for-students/drake/978-0-323-39304-1",
+      "publicationYear": 2019,
+      "editionSourceUrl": "https://shop.elsevier.com/books/grays-anatomy-for-students/drake/978-0-323-39304-1",
+      "copyrightPageStatus": "pending_user_copy_review"
     }
   ]
 }
