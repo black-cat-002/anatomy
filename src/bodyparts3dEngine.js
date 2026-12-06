@@ -113,21 +113,7 @@ function createDetailedScene(container, atlas, callbacks, initialVisibility) {
     rimLight.position.set(2, 2, -3);
     scene.add(rimLight);
 
-    const floor = new THREE.Mesh(
-      new THREE.CircleGeometry(2.3, 96),
-      new THREE.MeshStandardMaterial({ color: 0xe1e7e2, roughness: 1 })
-    );
-    floor.rotation.x = -Math.PI / 2;
-    floor.position.y = -0.025;
-    floor.receiveShadow = true;
-    scene.add(floor);
-
-    const platform = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.42, 0.45, 0.025, 96),
-      new THREE.MeshStandardMaterial({ color: 0xf4f5f2, metalness: 0.08, roughness: 0.7 })
-    );
-    platform.position.y = -0.015;
-    scene.add(platform);
+    // No floor plane or pedestal: keep anatomy unobstructed from every viewing angle.
 
     const partWidth = THREE.MathUtils.ceilPowerOfTwo(atlas.parts.length);
     const partState = new Float32Array(partWidth * 4);
