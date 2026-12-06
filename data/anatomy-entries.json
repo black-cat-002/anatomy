@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "notice": "All entries are independent provisional educational summaries. Rohen 8e is currently the only uploaded textbook. Page references are printed book pages, not PDF page numbers. Cross-check every entry against the other two planned textbooks and FIPAT terminology before marking reviewed.",
+  "structures": [
+    {
+      "id": "skull",
+      "name": {
+        "zh-Hant": "顱骨",
+        "en": "Skull",
+        "la": "Cranium"
+      },
+      "region": "頭部",
+      "systems": [
+        "skeleton"
+      ],
+      "description": "顱骨形成顱腔與面部骨性支架，提供腦部保護及多個肌肉附著位置。",
+      "topography": [],
+      "function": [],
+      "reviewStatus": "single-source-provisional",
+      "sources": [
+        {
+          "sourceId": "rohen-yokochi-lutjen-drecoll-2016-8e",
+          "chapterOrSection": "2.1 Skull",
+          "printedPages": "20-52",
+          "supports": [
+            "顱骨及其骨性組成的區域圖譜與解剖定位"
+          ]
+        }
+      ],
+      "reviewNotes": [
+        "獨立撰寫的初稿；尚未經第二、第三本教科書交叉核對。"
+      ]
+    },
+    {
+      "id": "vertebral-column",
+      "name": {
+        "zh-Hant": "脊柱",
+        "en": "Vertebral column",
+        "la": "Columna vertebralis"
+      },
+      "region": "軀幹",
+      "systems": [
+        "skeleton"
+      ],
+      "description": "脊柱構成軀幹中軸支架，並圍成椎管以容納及保護脊髓。",
+      "topography": [],
+      "function": [],
+      "reviewStatus": "single-source-provisional",
+      "sources": [
+        {
+          "sourceId": "rohen-yokochi-lutjen-drecoll-2016-8e",
+          "chapterOrSection": "3 Trunk / Vertebral column",
+          "printedPages": "193-206",
+          "supports": [
+            "脊柱與椎骨的區域及關節定位"
+          ]
+        }
+      ],
+      "reviewNotes": [
+        "獨立撰寫的初稿；尚未經第二、第三本教科書交叉核對。"
+      ]
+    },
+    {
+      "id": "ribs",
+      "name": {
+        "zh-Hant": "肋骨",
+        "en": "Ribs",
+        "la": "Costae"
+      },
+      "region": "胸廓",
+      "systems": [
+        "skeleton"
+      ],
+      "description": "肋骨與胸椎、胸骨及肋軟骨共同構成胸廓，參與胸腔器官的保護與呼吸時胸廓形態變化。",
+      "topography": [],
+      "function": [],
+      "reviewStatus": "single-source-provisional",
+      "sources": [
+        {
+          "sourceId": "rohen-yokochi-lutjen-drecoll-2016-8e",
+          "chapterOrSection": "3 Trunk / Thorax and vertebral column",
+          "printedPages": "201-210",
+          "supports": [
+            "胸廓、肋骨與肋椎關節區域關係"
+          ]
+        }
+      ],
+      "reviewNotes": [
+        "獨立撰寫的初稿；尚未經第二、第三本教科書交叉核對。"
+      ]
+    },
+    {
+      "id": "bones-general",
+      "name": {
+        "zh-Hant": "骨骼系統",
+        "en": "Skeleton",
+        "la": "Systema skeletale"
+      },
+      "region": "全身",
+      "systems": [
+        "skeleton"
+      ],
+      "description": "骨骼系統由骨、軟骨及其連接構造組成，形成身體支架並提供肌肉附著與器官保護。",
+      "topography": [],
+      "function": [],
+      "reviewStatus": "single-source-provisional",
+      "sources": [
+        {
+          "sourceId": "rohen-yokochi-lutjen-drecoll-2016-8e",
+          "chapterOrSection": "1 General anatomy / Osteology",
+          "printedPages": "6-9",
+          "supports": [
+            "骨骼系統總覽、骨結構及骨化概念的章節索引"
+          ]
+        }
+      ],
+      "reviewNotes": [
+        "獨立撰寫的初稿；尚未經第二、第三本教科書交叉核對。"
+      ]
+    },
+    {
+      "id": "skeletal-muscles",
+      "name": {
+        "zh-Hant": "骨骼肌",
+        "en": "Skeletal muscles",
+        "la": "Musculi skeleti"
+      },
+      "region": "全身",
+      "systems": [
+        "muscular"
+      ],
+      "description": "骨骼肌透過肌腱或其他結締組織附著於骨骼，收縮時可產生關節運動並協助維持姿勢。",
+      "topography": [],
+      "function": [],
+      "reviewStatus": "single-source-provisional",
+      "sources": [
+        {
+          "sourceId": "rohen-yokochi-lutjen-drecoll-2016-8e",
+          "chapterOrSection": "1 General anatomy / Myology; 7 Upper limb; 8 Lower limb",
+          "printedPages": "13-14; 394-406; 468-479",
+          "supports": [
+            "肌肉形態與肌肉系統總覽；四肢肌群的區域圖譜索引"
+          ]
+        }
+      ],
+      "reviewNotes": [
+        "獨立撰寫的初稿；尚未經第二、第三本教科書交叉核對。"
+      ]
+    },
+    {
+      "id": "heart",
+      "name": {
+        "zh-Hant": "心臟",
+        "en": "Heart",
+        "la": "Cor"
+      },
+      "region": "胸腔縱膈",
+      "systems": [
+        "organs",
+        "circulatory"
+      ],
+      "description": "心臟位於胸腔縱膈，透過心房與心室的協調活動推動肺循環與體循環。",
+      "topography": [],
+      "function": [],
+      "reviewStatus": "single-source-provisional",
+      "sources": [
+        {
+          "sourceId": "rohen-yokochi-lutjen-drecoll-2016-8e",
+          "chapterOrSection": "4 Thoracic organs / Heart",
+          "printedPages": "260-272",
+          "supports": [
+            "心臟位置、瓣膜、血流方向、傳導系統與冠狀動脈的圖譜索引"
+          ]
+        }
+      ],
+      "reviewNotes": [
+        "獨立撰寫的初稿；尚未經第二、第三本教科書交叉核對。"
+      ]
+    },
+    {
+      "id": "lungs",
+      "name": {
+        "zh-Hant": "肺臟",
+        "en": "Lungs",
+        "la": "Pulmones"
+      },
+      "region": "胸腔",
+      "systems": [
+        "organs",
+        "respiratory"
+      ],
+      "description": "左右肺位於胸腔內，肺泡與周圍微血管共同構成氣體交換界面。",
+      "topography": [],
+      "function": [],
+      "reviewStatus": "single-source-provisional",
+      "sources": [
+        {
+          "sourceId": "rohen-yokochi-lutjen-drecoll-2016-8e",
+          "chapterOrSection": "4 Thoracic organs / Respiratory system",
+          "printedPages": "254-258",
+          "supports": [
+            "呼吸系統、支氣管樹、肺與支氣管肺段的圖譜索引"
+          ]
+        }
+      ],
+      "reviewNotes": [
+        "獨立撰寫的初稿；尚未經第二、第三本教科書交叉核對。"
+      ]
+    },
+    {
+      "id": "liver",
+      "name": {
+        "zh-Hant": "肝臟",
+        "en": "Liver",
+        "la": "Hepar"
+      },
+      "region": "右上腹",
+      "systems": [
+        "organs",
+        "digestive"
+      ],
+      "description": "肝臟位於上腹部，與膽道、門靜脈系統及肝動脈供血密切相關。",
+      "topography": [],
+      "function": [],
+      "reviewStatus": "single-source-provisional",
+      "sources": [
+        {
+          "sourceId": "rohen-yokochi-lutjen-drecoll-2016-8e",
+          "chapterOrSection": "5 Abdominal organs / Liver",
+          "printedPages": "307-309",
+          "supports": [
+            "肝臟、膽道及腹腔器官的區域定位"
+          ]
+        }
+      ],
+      "reviewNotes": [
+        "獨立撰寫的初稿；尚未經第二、第三本教科書交叉核對。"
+      ]
+    },
+    {
+      "id": "stomach",
+      "name": {
+        "zh-Hant": "胃",
+        "en": "Stomach",
+        "la": "Gaster"
+      },
+      "region": "上腹部",
+      "systems": [
+        "organs",
+        "digestive"
+      ],
+      "description": "胃位於上腹部，與食道、十二指腸、肝臟、胰臟及脾臟具有重要的鄰接關係。",
+      "topography": [],
+      "function": [],
+      "reviewStatus": "single-source-provisional",
+      "sources": [
+        {
+          "sourceId": "rohen-yokochi-lutjen-drecoll-2016-8e",
+          "chapterOrSection": "5 Abdominal organs / Stomach",
+          "printedPages": "302-304",
+          "supports": [
+            "胃及其鄰近腹腔器官的位置與解剖關係"
+          ]
+        }
+      ],
+      "reviewNotes": [
+        "獨立撰寫的初稿；尚未經第二、第三本教科書交叉核對。"
+      ]
+    },
+    {
+      "id": "kidneys",
+      "name": {
+        "zh-Hant": "腎臟",
+        "en": "Kidneys",
+        "la": "Renes"
+      },
+      "region": "後腹腔",
+      "systems": [
+        "organs",
+        "urinary"
+      ],
+      "description": "腎臟位於後腹腔，與腎上腺、腎血管、輸尿管及周圍筋膜脂肪間隙具有空間關係。",
+      "topography": [],
+      "function": [],
+      "reviewStatus": "single-source-provisional",
+      "sources": [
+        {
+          "sourceId": "rohen-yokochi-lutjen-drecoll-2016-8e",
+          "chapterOrSection": "6 Retroperitoneal organs / Kidney",
+          "printedPages": "336-345",
+          "supports": [
+            "腎臟、泌尿系統、腎血管與神經的區域圖譜索引"
+          ]
+        }
+      ],
+      "reviewNotes": [
+        "獨立撰寫的初稿；尚未經第二、第三本教科書交叉核對。"
+      ]
+    },
+    {
+      "id": "brain",
+      "name": {
+        "zh-Hant": "腦",
+        "en": "Brain",
+        "la": "Encephalon"
+      },
+      "region": "顱腔",
+      "systems": [
+        "nervous"
+      ],
+      "description": "腦位於顱腔內，包含大腦、小腦與腦幹等主要部分，並與腦膜、腦室及腦血管相連。",
+      "topography": [],
+      "function": [],
+      "reviewStatus": "single-source-provisional",
+      "sources": [
+        {
+          "sourceId": "rohen-yokochi-lutjen-drecoll-2016-8e",
+          "chapterOrSection": "2.4 Brain and sensory organs / Brain",
+          "printedPages": "86-123",
+          "supports": [
+            "腦、腦膜、腦室、腦幹及腦切面的圖譜索引"
+          ]
+        }
+      ],
+      "reviewNotes": [
+        "獨立撰寫的初稿；尚未經第二、第三本教科書交叉核對。"
+      ]
+    },
+    {
+      "id": "aorta",
+      "name": {
+        "zh-Hant": "主動脈",
+        "en": "Aorta",
+        "la": "Aorta"
+      },
+      "region": "胸腹腔",
+      "systems": [
+        "circulatory"
+      ],
+      "description": "主動脈由左心室連續延伸，經胸主動脈及腹主動脈分出多條重要動脈分支。",
+      "topography": [],
+      "function": [],
+      "reviewStatus": "single-source-provisional",
+      "sources": [
+        {
+          "sourceId": "rohen-yokochi-lutjen-drecoll-2016-8e",
+          "chapterOrSection": "4 Thoracic organs / Heart; 5 Abdominal organs / Vessels",
+          "printedPages": "260-272; 310-315",
+          "supports": [
+            "心臟出入血管與腹腔主要血管的圖譜索引"
+          ]
+        }
+      ],
+      "reviewNotes": [
+        "獨立撰寫的初稿；尚未經第二、第三本教科書交叉核對。"
+      ]
+    }
+  ]
+}
