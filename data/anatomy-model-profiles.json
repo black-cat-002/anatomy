@@ -4,6 +4,7 @@
   "purpose": "Represent distinct reference models by sex-related anatomy, actual source donor age, developmental stage, body-surface coverage and licence. Never infer a complete male/female/child model from an incomplete subset.",
   "uiProfileFields": [
     "profileId",
+    "displayName",
     "displayNameZh",
     "displayNameEn",
     "sexRelatedAnatomyScope",
@@ -23,45 +24,52 @@
   "ageBandsForNavigation": [
     {
       "id": "newborn",
-      "label": "新生兒",
+      "label": "Newborn",
       "range": "出生至28日",
-      "note": "需要真正新生兒影像/分割資料；不可用成人縮放代替"
+      "note": "需要真正新生兒影像/分割資料；不可用成人縮放代替",
+      "labelZh": "新生兒"
     },
     {
       "id": "infant",
-      "label": "嬰兒",
+      "label": "Infant",
       "range": "29日至1歲",
-      "note": "獨立體表比例、骨骼及器官成熟度需有來源"
+      "note": "獨立體表比例、骨骼及器官成熟度需有來源",
+      "labelZh": "嬰兒"
     },
     {
       "id": "toddler",
-      "label": "幼兒",
+      "label": "Toddler",
       "range": "1至3歲",
-      "note": "若沒有直接模型，清楚標示資料缺口"
+      "note": "若沒有直接模型，清楚標示資料缺口",
+      "labelZh": "幼兒"
     },
     {
       "id": "child",
-      "label": "兒童",
+      "label": "Child",
       "range": "3至12歲",
-      "note": "應盡量有男女參考；發育中骨骼和器官不可只作成人縮放"
+      "note": "應盡量有男女參考；發育中骨骼和器官不可只作成人縮放",
+      "labelZh": "兒童"
     },
     {
       "id": "adolescent",
-      "label": "青少年",
+      "label": "Adolescent",
       "range": "10至19歲",
-      "note": "與兒童年齡區間有意重疊，因青春期成熟差異大；具體模型顯示實際年齡"
+      "note": "與兒童年齡區間有意重疊，因青春期成熟差異大；具體模型顯示實際年齡",
+      "labelZh": "青少年"
     },
     {
       "id": "adult",
-      "label": "成年人",
+      "label": "Adult",
       "range": "20至64歲",
-      "note": "成人參考模型仍需註明實際 donor age、身高、體型及資料限制"
+      "note": "成人參考模型仍需註明實際 donor age、身高、體型及資料限制",
+      "labelZh": "成年人"
     },
     {
       "id": "older-adult",
-      "label": "高齡成人",
+      "label": "Older Adult",
       "range": "65歲以上",
-      "note": "若只找到單一高齡 donor，標記為個別參考，不宣稱代表全體"
+      "note": "若只找到單一高齡 donor，標記為個別參考，不宣稱代表全體",
+      "labelZh": "高齡成人"
     }
   ],
   "profiles": [
@@ -84,7 +92,8 @@
         "Do not imply coverage of female or pediatric anatomical variation",
         "Do not imply a complete full-body skin shell"
       ],
-      "reviewStatus": "current-model"
+      "reviewStatus": "current-model",
+      "displayName": "Adult male reference"
     },
     {
       "profileId": "adult-female-visible-human-hra",
@@ -106,7 +115,8 @@
         "HRA object library does not provide a complete female body with all muscles and bones",
         "Need explicit reconstruction, nomenclature alignment and expert review"
       ],
-      "reviewStatus": "planned-source-verified"
+      "reviewStatus": "planned-source-verified",
+      "displayName": "Adult female reference candidate"
     },
     {
       "profileId": "child-male-six-itis-candidate",
@@ -126,7 +136,8 @@
         "Do not bundle, host or redistribute in this web app without a new written licence",
         "22 tissue groups are less detailed than separately named muscles, nerves and vessels"
       ],
-      "reviewStatus": "restricted-candidate"
+      "reviewStatus": "restricted-candidate",
+      "displayName": "Six-year-old male child candidate"
     },
     {
       "profileId": "child-female-eleven-itis-candidate",
@@ -146,7 +157,8 @@
         "Do not bundle, host or redistribute in this web app without a new written licence",
         "22 tissue groups are less detailed than separately named muscles, nerves and vessels"
       ],
-      "reviewStatus": "restricted-candidate"
+      "reviewStatus": "restricted-candidate",
+      "displayName": "Eleven-year-old female child candidate"
     },
     {
       "profileId": "pediatric-xcat-candidate",
@@ -166,7 +178,8 @@
         "Not publicly downloadable under a confirmed open licence",
         "Cannot be incorporated until provider approves app distribution and conversion"
       ],
-      "reviewStatus": "restricted-candidate"
+      "reviewStatus": "restricted-candidate",
+      "displayName": "Pediatric reference age series candidate"
     },
     {
       "profileId": "older-adult-itis-glenn-candidate",
@@ -186,7 +199,8 @@
         "Do not include until a compatible license/export path is approved",
         "One donor/reference model is not a population average"
       ],
-      "reviewStatus": "restricted-candidate"
+      "reviewStatus": "restricted-candidate",
+      "displayName": "Older adult male candidate"
     }
   ],
   "skinAndSurfaceAnatomy": {
@@ -253,5 +267,10 @@
     "sexProfileSwitching": "Do not offer female/child profile options until a distinct source-backed model is loaded. Do not relabel or proportionally rescale the current male body.",
     "ageProfileSwitching": "Show actual reference age, source cohort and limitations for every model. Never interpolate developmental anatomy from an adult model and label it as pediatric.",
     "coverageDisclosure": "A composite model must explicitly state which structures come from which source; if only reproductive organs differ, do not describe the entire body model as a validated female body."
+  },
+  "terminologyOrder": {
+    "primary": "English anatomical and clinical terminology",
+    "secondary": "Traditional Chinese (zh-Hant)",
+    "latin": "Use verified Latin nomenclature as an additional field"
   }
 }
