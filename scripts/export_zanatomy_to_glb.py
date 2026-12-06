@@ -110,7 +110,7 @@ def main():
             manifest_systems.append({
                 "id": system_id,
                 "name": SYSTEM_LABELS[system_id],
-                "path": f"/models/{filename}",
+                "path": filename,
                 "objects": len(objects),
             })
             print(f"[Anatomy Studio] Exported {filename}: {len(objects)} mesh objects")
@@ -135,4 +135,3 @@ def main():
 
 
 main()
-
