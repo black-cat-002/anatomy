@@ -26,20 +26,16 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Extract application source
-        run: unzip -q anatomy-studio-source.zip -d app
       - name: Install dependencies
-        working-directory: app
         run: npm install --no-audit --no-fund
       - name: Build site
-        working-directory: app
         run: npm run build
         env:
           GITHUB_PAGES: 'true'
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: app/dist
+          path: dist
 
   deploy:
     environment:
