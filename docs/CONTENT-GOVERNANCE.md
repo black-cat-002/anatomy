@@ -72,3 +72,15 @@ Gray's Anatomy for Students 4e 含 Neuroanatomy Essentials，可作為基礎定�
 - [BodyParts3D 4.0 — Official download and licence](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html)
 
 本文件是工程與合規作業指引，不構成法律意見。公開營運、收費或重製任何教材素材時，應由權利人或律師確認授權範圍。
+
+
+## 性別、年齡與皮膚表面模型來源（2026-12-06 網路查核）
+
+- **目前 BodyParts3D 4.0：** 只代表成年男性參考模型。不可把它改標成女性或兒童，也不可只縮放比例冒充兒童解剖。
+- **成年女性影像來源：** NLM Visible Human Project 提供男性與女性成人屍體的影像資料集，NLM 說明 2019 年 7 月起以 Terms and Conditions 取代舊資料授權，FTP 無須註冊。其女性資料是約 5,189 張 0.33 mm 間距的解剖切片，男性資料約 1,871 張 1 mm 間距。這些是影像體積，不是已完成命名的肌肉、神經、器官 mesh；需再分割、標註和覆核。
+- **HRA 3D Reference Object Library：** 專家核准的男女器官和組織參考物件採 CC BY 4.0。目錄含男女 Skin、Integumentary System Layer 以及 Subcutaneous Abdominal Adipose Tissue。這些是組織／器官參考物件，不等於完整全身皮膚外殼；必須逐模型確認 release、來源與署名。
+- **兒童年齡模型候選：** IT'IS Virtual Family 提供 6 歲男童、11 歲女童等 whole-body 模型及 skin-only shell，但 2024 V2.0 授權條款禁止原始或衍生模型資料的散布／再散布，因此不能直接放進公開網站。XCAT 有男女新生兒、1、5、10、15 歲模型及其他 2–18 歲兒童模型，但需向 Duke 申請，公開網站重製／轉換授權尚未核實。
+- **表面解剖學：** 外部皮膚外殼、皮膚本身（表皮／真皮）、皮下組織、淺筋膜、深筋膜應分成不同可切換層。皮膚外殼應支援表面解剖標記（骨性標誌、肌腱、肌肉輪廓、脈搏點、器官投影與區域線），每個標記要有來源、模型相容性和覆核狀態。
+- **目前沒有宣稱已具備完整女性／兒童模型或全身皮膚表面解剖。** 後續只在取得相容、可公開部署的模型資料並完成專業驗證後，才開啟相應模型選項。
+
+詳見 `docs/SEX-AGE-SURFACE-ANATOMY.md` 和 `data/anatomy-model-profiles.json`。
