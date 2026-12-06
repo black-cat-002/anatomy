@@ -249,6 +249,7 @@ varying float partSelected;
         objectName: part.name,
         modelId: part.id,
         conceptId: part.conceptId,
+        selectionMode: 'part',
         modelPartCount: concept?.elements?.length || 1,
         screenPosition,
         reviewStatus: 'draft',
