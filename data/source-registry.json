@@ -163,6 +163,29 @@
       "allowedProjectUse": "Consult for candidate or updated terminology, but do not automatically replace TA2 terms. Record the page/version/date for every adopted term. Do not copy explanatory text or hierarchy descriptions without checking rights.",
       "url": "https://ifaa.unifr.ch/Public/EntryPage/HomePublic.html",
       "referenceRole": "Supplementary terminology watchlist; confirm status when updating the application"
+    },
+    {
+      "id": "bodyparts3d-4.0-dbcls",
+      "shortTitle": "BodyParts3D 4.0",
+      "title": "BodyParts3D 4.0 — 3D Structure Database for Anatomical Concepts",
+      "authors": [
+        "The Database Center for Life Science (DBCLS)",
+        "Mitsuhashi et al. (2009)"
+      ],
+      "sourceType": "licensed_3d_anatomical_geometry_and_fma_concept_dataset",
+      "edition": "4.0",
+      "year": 2025,
+      "license": "CC BY 4.0 (official DBCLS dataset license; updated 2025-02-27)",
+      "rightsStatus": "redistribution_and_adaptation_allowed_with_attribution",
+      "allowedProjectUse": "Redistribute and adapt the geometry and associated licensed dataset metadata with attribution. Keep BodyParts3D/DBCLS attribution and license notice with the data. Distinguish the adult male reference model from comprehensive human anatomy.",
+      "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html",
+      "licenseUrl": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+      "publicationUrl": "https://doi.org/10.1093/nar/gkn613",
+      "modelScope": "Adult male reference anatomy; 2,234 selectable source meshes, 3,432 named FMA concepts, 2,288,268 triangles across the browser-ready build.",
+      "packagingSource": "undergravity/human-atlas",
+      "packagingRevision": "d82f3e04602b83cf9a0847fa7497d93a7827e1fe",
+      "derivedMetadata": "Taiwan Traditional Chinese conversion is applied to the Simplified Chinese structure-name field with opencc-js; source English names and FMA concept IDs are preserved.",
+      "reviewRole": "3D geometry and mesh identity source only. It does not validate functional explanations or textbook-derived clinical content."
     }
   ]
 }
