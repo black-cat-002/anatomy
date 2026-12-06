@@ -3,7 +3,9 @@ import entryData from '../data/anatomy-entries.json';
 import OpenCC from 'opencc-js';
 
 const toTraditional = OpenCC.Converter({ from: 'cn', to: 'twp' });
+const toSimplified = OpenCC.Converter({ from: 'twp', to: 'cn' });
 export const translateBodyPartsTerm = (value) => value ? toTraditional(value) : '';
+export const normalizeAnatomySearch = (value = '') => `${value} ${toSimplified(value)}`.trim().toLocaleLowerCase();
 
 export const CONTENT_SOURCES = sourceRegistry.sources;
 
