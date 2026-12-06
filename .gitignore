@@ -1,0 +1,10 @@
+node_modules/
+dist/
+android/
+ios/
+*.log
+.DS_Store
+public/models/*.glb
+!public/models/README.md
+!public/models/manifest.json
+__pycache__/
