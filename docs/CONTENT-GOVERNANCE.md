@@ -84,3 +84,15 @@ Gray's Anatomy for Students 4e 含 Neuroanatomy Essentials，可作為基礎定�
 - **目前沒有宣稱已具備完整女性／兒童模型或全身皮膚表面解剖。** 後續只在取得相容、可公開部署的模型資料並完成專業驗證後，才開啟相應模型選項。
 
 詳見 `docs/SEX-AGE-SURFACE-ANATOMY.md` 和 `data/anatomy-model-profiles.json`。
+
+
+## Terminology and clinical movement data
+
+The user-facing anatomy convention is **English primary / Traditional Chinese secondary**; Latin terms are additional and must be verified rather than substituted with English FMA labels. Apply this to all 3D labels, selection cards, search results, model profiles, and future clinical movement records.
+
+Clinical motor examination material is separately sourced:
+- NCBI StatPearls *Neurologic Exam* (updated 2025-12-13) and *Muscle Strength Grading* (updated 2025-04-27) are clinical references for examination structure, MRC testing limitations and motor/root examples.
+- The UKRI / Medical Research Council MRC scale page (last updated 2026-06-16) permits reuse of the MRC scale under Open Government Licence 3.0 with attribution.
+- A peer-reviewed review on radiculopathy versus mononeuropathy provides additional localisation context.
+- The provisional movement data are in `data/clinical-movement-library.json`; true clinical postures are specified in `data/pose-editor-spec.json`. Neither is a diagnosis engine. Clinical interpretation must integrate sensory findings, reflexes, pain, ROM, compensation, history and clinician review.
+- The current 3D mesh is static; no joint-driven pose capability is claimed until a reviewed skeleton rig and soft-tissue deformation pipeline are completed.
