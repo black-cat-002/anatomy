@@ -210,9 +210,9 @@ export function createAnatomyScene(container, callbacks = {}) {
     const info = object?.userData?.structureKey ? MODEL_STRUCTURE_INFO[object.userData.structureKey] : null;
     const label = object?.userData?.label || object?.name || '未選取結構';
     callbacks.onSelect?.({
-      name: info?.name || label,
-      nameZh: info?.nameZh || '',
-      english: info?.english || info?.name || '',
+      name: info?.name || (/^[\x00-\x7F]*$/.test(label) ? label : 'Anatomical preview structure'),
+      nameZh: info?.nameZh || (/^[\x00-\x7F]*$/.test(label) ? '' : label),
+      english: info?.english || info?.name || (/^[\x00-\x7F]*$/.test(label) ? label : 'Anatomical preview structure'),
       latin: info?.latin || '',
       description: info?.description || 'This preview object does not yet have reviewed anatomical content. / 此預覽構造尚未建立覆核過的解剖學內容。',
       region: info?.region || '依模型資料',
