@@ -1,0 +1,551 @@
+{
+  "schemaVersion": 1,
+  "title": "Clinical Movement and Motor Examination Learning Library",
+  "titleZh": "臨床動作與肌力檢查學習資料庫",
+  "status": "educational-framework-provisional",
+  "terminologyOrder": {
+    "primary": "English",
+    "secondary": "zh-Hant",
+    "additional": "Latin when a verified Latin term is available"
+  },
+  "scope": "This library teaches relationships among a movement, prime movers, synergists/stabilizers, peripheral nerves, and commonly tested myotomes. It is not a diagnostic engine.",
+  "clinicalCaution": [
+    "A movement is produced by multiple muscles; manual testing rarely isolates a single muscle.",
+    "A single weak test does not diagnose a nerve, root, plexus, or muscle lesion.",
+    "Clinical interpretation should integrate history, pain, range of motion, sensory findings, reflexes, atrophy, compensation, and comparison with the other side.",
+    "MRC grades are examiner-dependent and can be affected by pain, effort, comprehension, joint stiffness and substitution.",
+    "For children, use developmentally appropriate instructions and functional observation; adult positioning and grading are not automatically transferable."
+  ],
+  "strengthScale": {
+    "id": "mrc-0-5",
+    "name": "Medical Research Council (MRC) Muscle Power Scale",
+    "sourceId": "ukri-mrc-muscle-scale-2026",
+    "licence": "Open Government Licence 3.0",
+    "attribution": "Used with the permission of the Medical Research Council. Indicate if changes were made. Do not imply MRC endorsement.",
+    "grades": [
+      {
+        "grade": 0,
+        "label": "No contraction",
+        "labelZh": "無收縮",
+        "definition": "No visible or palpable muscle contraction."
+      },
+      {
+        "grade": 1,
+        "label": "Trace contraction",
+        "labelZh": "可見或可觸及微弱收縮",
+        "definition": "A flicker or trace contraction without joint movement."
+      },
+      {
+        "grade": 2,
+        "label": "Movement with gravity eliminated",
+        "labelZh": "去除重力下可完成全關節活動範圍",
+        "definition": "Full range of motion with gravity eliminated."
+      },
+      {
+        "grade": 3,
+        "label": "Movement against gravity",
+        "labelZh": "可對抗重力完成全關節活動範圍",
+        "definition": "Full range of motion against gravity."
+      },
+      {
+        "grade": 4,
+        "label": "Movement against some resistance",
+        "labelZh": "可對抗部分阻力",
+        "definition": "Full range of motion against some examiner resistance."
+      },
+      {
+        "grade": 5,
+        "label": "Normal power",
+        "labelZh": "正常肌力",
+        "definition": "Full range of motion against the examiner's expected full resistance."
+      }
+    ],
+    "importantLimitations": "Grades 4 and 5 are subjective and examiner-dependent; consider dynamometry or functional testing when appropriate."
+  },
+  "testRecords": [
+    {
+      "id": "shoulder-abduction",
+      "movement": "Shoulder abduction",
+      "movementZh": "肩關節外展",
+      "region": "Shoulder",
+      "regionZh": "肩部",
+      "posePresetId": "clinical-shoulder-abduction",
+      "patientPosition": "Seated, arm elevated laterally; use a controlled standardized position.",
+      "instruction": "Raise the arm out to the side and hold it while resistance is applied downward.",
+      "resistanceDirection": "Downward toward adduction.",
+      "stabilization": "Stabilize the trunk/scapular region as appropriate and watch for shoulder hiking or trunk lean.",
+      "keyMuscles": [
+        {
+          "name": "Deltoid",
+          "nameZh": "三角肌",
+          "role": "prime mover, especially middle/acromial fibers",
+          "nerve": "Axillary nerve",
+          "roots": "C5–C6",
+          "sourceNote": "Common key muscle for C5 motor testing."
+        },
+        {
+          "name": "Supraspinatus",
+          "nameZh": "棘上肌",
+          "role": "initiates and assists abduction",
+          "nerve": "Suprascapular nerve",
+          "roots": "C5–C6"
+        }
+      ],
+      "associatedNerves": [
+        "Axillary nerve",
+        "Suprascapular nerve"
+      ],
+      "commonlyTestedRoots": [
+        "C5",
+        "C6"
+      ],
+      "movementCaveat": "The shoulder abductors act with scapular stabilizers and other rotator cuff muscles; this test does not isolate the deltoid.",
+      "reviewStatus": "single-source-clinical-provisional",
+      "sourceIds": [
+        "ncbi-statpearls-neurologic-exam-2025",
+        "ncbi-statpearls-muscle-strength-grading-2025",
+        "jamatabore-radic-mononeuropathy-review-2016"
+      ]
+    },
+    {
+      "id": "elbow-flexion",
+      "movement": "Elbow flexion",
+      "movementZh": "肘關節屈曲",
+      "region": "Arm",
+      "regionZh": "手臂",
+      "posePresetId": "clinical-elbow-flexion",
+      "patientPosition": "Seated; elbow flexed with the forearm supinated for a common biceps-biased test.",
+      "instruction": "Bend the elbow and hold while the examiner applies resistance toward extension.",
+      "resistanceDirection": "Toward elbow extension.",
+      "stabilization": "Stabilize the upper arm; avoid shoulder flexion or trunk lean.",
+      "keyMuscles": [
+        {
+          "name": "Biceps brachii",
+          "nameZh": "肱二頭肌",
+          "role": "prime mover and forearm supinator",
+          "nerve": "Musculocutaneous nerve",
+          "roots": "C5–C6"
+        },
+        {
+          "name": "Brachialis",
+          "nameZh": "肱肌",
+          "role": "major elbow flexor",
+          "nerve": "Musculocutaneous nerve (with a radial contribution to part of the muscle)",
+          "roots": "C5–C6"
+        },
+        {
+          "name": "Brachioradialis",
+          "nameZh": "肱橈肌",
+          "role": "assists elbow flexion, especially in neutral forearm position",
+          "nerve": "Radial nerve",
+          "roots": "C5–C6"
+        }
+      ],
+      "associatedNerves": [
+        "Musculocutaneous nerve",
+        "Radial nerve"
+      ],
+      "commonlyTestedRoots": [
+        "C5",
+        "C6"
+      ],
+      "movementCaveat": "Forearm position changes relative muscle contribution. Weakness should be compared across more than one action and nerve territory.",
+      "reviewStatus": "single-source-clinical-provisional",
+      "sourceIds": [
+        "ncbi-statpearls-neurologic-exam-2025",
+        "ncbi-statpearls-muscle-strength-grading-2025",
+        "jamatabore-radic-mononeuropathy-review-2016"
+      ]
+    },
+    {
+      "id": "elbow-extension",
+      "movement": "Elbow extension",
+      "movementZh": "肘關節伸展",
+      "region": "Arm",
+      "regionZh": "手臂",
+      "posePresetId": "clinical-elbow-extension",
+      "patientPosition": "Seated or supine, shoulder supported and elbow flexed before resisted extension.",
+      "instruction": "Straighten the elbow and hold against resistance.",
+      "resistanceDirection": "Toward elbow flexion.",
+      "stabilization": "Stabilize the upper arm and avoid shoulder/trunk substitution.",
+      "keyMuscles": [
+        {
+          "name": "Triceps brachii",
+          "nameZh": "肱三頭肌",
+          "role": "prime mover",
+          "nerve": "Radial nerve",
+          "roots": "C6–C8 (C7 commonly emphasized)"
+        }
+      ],
+      "associatedNerves": [
+        "Radial nerve"
+      ],
+      "commonlyTestedRoots": [
+        "C7"
+      ],
+      "movementCaveat": "The long head also crosses the shoulder; test position and shoulder stabilization affect mechanics.",
+      "reviewStatus": "single-source-clinical-provisional",
+      "sourceIds": [
+        "ncbi-statpearls-neurologic-exam-2025",
+        "ncbi-statpearls-muscle-strength-grading-2025",
+        "jamatabore-radic-mononeuropathy-review-2016"
+      ]
+    },
+    {
+      "id": "wrist-extension",
+      "movement": "Wrist extension",
+      "movementZh": "腕關節伸展",
+      "region": "Forearm and wrist",
+      "regionZh": "前臂與手腕",
+      "posePresetId": "clinical-wrist-extension",
+      "patientPosition": "Seated, forearm supported, wrist positioned in extension.",
+      "instruction": "Lift the back of the hand upward and hold against resistance.",
+      "resistanceDirection": "Toward wrist flexion.",
+      "stabilization": "Stabilize the distal forearm; observe radial or ulnar deviation as well as extension.",
+      "keyMuscles": [
+        {
+          "name": "Extensor carpi radialis longus and brevis",
+          "nameZh": "橈側腕長伸肌與橈側腕短伸肌",
+          "role": "wrist extension with radial deviation bias",
+          "nerve": "Radial nerve / deep branch (posterior interosseous pathway)",
+          "roots": "C6–C8 (C6–C7 commonly emphasized)"
+        },
+        {
+          "name": "Extensor carpi ulnaris",
+          "nameZh": "尺側腕伸肌",
+          "role": "wrist extension with ulnar deviation",
+          "nerve": "Posterior interosseous nerve",
+          "roots": "C7–C8"
+        }
+      ],
+      "associatedNerves": [
+        "Radial nerve",
+        "Posterior interosseous nerve"
+      ],
+      "commonlyTestedRoots": [
+        "C6",
+        "C7"
+      ],
+      "movementCaveat": "Deviation pattern helps describe which extensors contribute; do not assume a single nerve/root lesion from wrist extension weakness alone.",
+      "reviewStatus": "single-source-clinical-provisional",
+      "sourceIds": [
+        "ncbi-statpearls-muscle-strength-grading-2025",
+        "jamatabore-radic-mononeuropathy-review-2016"
+      ]
+    },
+    {
+      "id": "finger-flexion",
+      "movement": "Finger flexion",
+      "movementZh": "手指屈曲",
+      "region": "Hand",
+      "regionZh": "手部",
+      "posePresetId": "clinical-finger-flexion",
+      "patientPosition": "Seated, forearm supported and fingers positioned for resisted flexion.",
+      "instruction": "Bend the fingers and maintain the grip while resistance is applied toward extension.",
+      "resistanceDirection": "Toward finger extension.",
+      "stabilization": "Test selected finger joints and digits separately when localization requires it; avoid substituting wrist flexion.",
+      "keyMuscles": [
+        {
+          "name": "Flexor digitorum profundus",
+          "nameZh": "指深屈肌",
+          "role": "flexes distal interphalangeal joints",
+          "nerve": "Median nerve (anterior interosseous branch) to lateral digits; ulnar nerve to medial digits",
+          "roots": "C8–T1"
+        },
+        {
+          "name": "Flexor digitorum superficialis",
+          "nameZh": "指淺屈肌",
+          "role": "flexes proximal interphalangeal joints",
+          "nerve": "Median nerve",
+          "roots": "C7–T1"
+        }
+      ],
+      "associatedNerves": [
+        "Median nerve",
+        "Ulnar nerve",
+        "Anterior interosseous nerve"
+      ],
+      "commonlyTestedRoots": [
+        "C8"
+      ],
+      "movementCaveat": "Different digits have different median/ulnar contributions; a generalized grip test is not a selective test of one nerve or one finger flexor.",
+      "reviewStatus": "single-source-clinical-provisional",
+      "sourceIds": [
+        "ncbi-statpearls-muscle-strength-grading-2025",
+        "jamatabore-radic-mononeuropathy-review-2016"
+      ]
+    },
+    {
+      "id": "finger-abduction",
+      "movement": "Finger abduction",
+      "movementZh": "手指外展",
+      "region": "Hand",
+      "regionZh": "手部",
+      "posePresetId": "clinical-finger-abduction",
+      "patientPosition": "Seated, hand supported with fingers spread.",
+      "instruction": "Spread the fingers and hold them apart while the examiner attempts to bring them together.",
+      "resistanceDirection": "Toward finger adduction.",
+      "stabilization": "Keep the wrist stable and observe intrinsic hand muscle bulk and substitution.",
+      "keyMuscles": [
+        {
+          "name": "Dorsal interossei",
+          "nameZh": "背側骨間肌",
+          "role": "primary finger abductors",
+          "nerve": "Deep branch of ulnar nerve",
+          "roots": "C8–T1 (T1 commonly emphasized)"
+        },
+        {
+          "name": "Abductor digiti minimi",
+          "nameZh": "小指展肌",
+          "role": "abducts the fifth digit",
+          "nerve": "Deep branch of ulnar nerve",
+          "roots": "C8–T1"
+        }
+      ],
+      "associatedNerves": [
+        "Ulnar nerve (deep branch)"
+      ],
+      "commonlyTestedRoots": [
+        "T1"
+      ],
+      "movementCaveat": "Intrinsic hand weakness requires comparison with median-innervated thenar muscles and sensory findings to help distinguish root-level from peripheral nerve patterns.",
+      "reviewStatus": "single-source-clinical-provisional",
+      "sourceIds": [
+        "ncbi-statpearls-muscle-strength-grading-2025",
+        "jamatabore-radic-mononeuropathy-review-2016"
+      ]
+    },
+    {
+      "id": "hip-flexion",
+      "movement": "Hip flexion",
+      "movementZh": "髖關節屈曲",
+      "region": "Hip and pelvis",
+      "regionZh": "髖部與骨盆",
+      "posePresetId": "clinical-hip-flexion",
+      "patientPosition": "Seated, hip and knee flexed; a supine gravity-eliminated position can be used when needed.",
+      "instruction": "Lift the thigh toward the trunk and hold against downward resistance.",
+      "resistanceDirection": "Downward toward hip extension.",
+      "stabilization": "Stabilize the pelvis and prevent posterior trunk lean.",
+      "keyMuscles": [
+        {
+          "name": "Iliopsoas",
+          "nameZh": "髂腰肌",
+          "role": "principal hip flexor group",
+          "nerve": "Psoas major: anterior rami of lumbar nerves; iliacus: femoral nerve",
+          "roots": "L1–L3 (L2 commonly emphasized)"
+        },
+        {
+          "name": "Rectus femoris",
+          "nameZh": "股直肌",
+          "role": "assists hip flexion and also extends the knee",
+          "nerve": "Femoral nerve",
+          "roots": "L2–L4"
+        }
+      ],
+      "associatedNerves": [
+        "Lumbar plexus branches",
+        "Femoral nerve"
+      ],
+      "commonlyTestedRoots": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "movementCaveat": "Hip flexion combines several muscles with different nerve supply; do not label the entire movement as a pure femoral nerve test.",
+      "reviewStatus": "single-source-clinical-provisional",
+      "sourceIds": [
+        "ncbi-statpearls-neurologic-exam-2025",
+        "ncbi-statpearls-muscle-strength-grading-2025",
+        "jamatabore-radic-mononeuropathy-review-2016"
+      ]
+    },
+    {
+      "id": "knee-extension",
+      "movement": "Knee extension",
+      "movementZh": "膝關節伸展",
+      "region": "Thigh and knee",
+      "regionZh": "大腿與膝部",
+      "posePresetId": "clinical-knee-extension",
+      "patientPosition": "Seated with hip and knee flexed and lower leg free to move.",
+      "instruction": "Straighten the knee and hold while resistance is applied toward flexion.",
+      "resistanceDirection": "Toward knee flexion.",
+      "stabilization": "Stabilize the thigh and avoid hip extension or trunk lean.",
+      "keyMuscles": [
+        {
+          "name": "Quadriceps femoris",
+          "nameZh": "股四頭肌",
+          "role": "prime mover of knee extension",
+          "nerve": "Femoral nerve",
+          "roots": "L2–L4 (L3–L4 commonly emphasized)"
+        }
+      ],
+      "associatedNerves": [
+        "Femoral nerve"
+      ],
+      "commonlyTestedRoots": [
+        "L3",
+        "L4"
+      ],
+      "movementCaveat": "Pain, effusion and mechanical knee restriction can reduce force without a primary nerve lesion.",
+      "reviewStatus": "single-source-clinical-provisional",
+      "sourceIds": [
+        "ncbi-statpearls-neurologic-exam-2025",
+        "ncbi-statpearls-muscle-strength-grading-2025",
+        "jamatabore-radic-mononeuropathy-review-2016"
+      ]
+    },
+    {
+      "id": "ankle-dorsiflexion",
+      "movement": "Ankle dorsiflexion",
+      "movementZh": "踝關節背屈",
+      "region": "Leg and ankle",
+      "regionZh": "小腿與踝部",
+      "posePresetId": "clinical-ankle-dorsiflexion",
+      "patientPosition": "Seated or supine, ankle near neutral.",
+      "instruction": "Pull the foot upward toward the shin and hold against resistance.",
+      "resistanceDirection": "Toward plantarflexion.",
+      "stabilization": "Stabilize the leg; avoid inversion/eversion substitution.",
+      "keyMuscles": [
+        {
+          "name": "Tibialis anterior",
+          "nameZh": "脛骨前肌",
+          "role": "prime mover of dorsiflexion; also inverts the foot",
+          "nerve": "Deep fibular nerve",
+          "roots": "L4–L5"
+        }
+      ],
+      "associatedNerves": [
+        "Deep fibular nerve"
+      ],
+      "commonlyTestedRoots": [
+        "L4",
+        "L5"
+      ],
+      "movementCaveat": "Foot drop has more than one possible localization; compare inversion, eversion, toe extension, sensory territory and reflexes as appropriate.",
+      "reviewStatus": "single-source-clinical-provisional",
+      "sourceIds": [
+        "ncbi-statpearls-neurologic-exam-2025",
+        "ncbi-statpearls-muscle-strength-grading-2025",
+        "jamatabore-radic-mononeuropathy-review-2016"
+      ]
+    },
+    {
+      "id": "great-toe-extension",
+      "movement": "Great toe extension",
+      "movementZh": "拇趾伸展",
+      "region": "Foot",
+      "regionZh": "足部",
+      "posePresetId": "clinical-great-toe-extension",
+      "patientPosition": "Seated or supine, foot supported and ankle held neutral.",
+      "instruction": "Lift the great toe upward and hold against resistance.",
+      "resistanceDirection": "Toward great toe flexion.",
+      "stabilization": "Stabilize the foot and avoid moving the entire ankle.",
+      "keyMuscles": [
+        {
+          "name": "Extensor hallucis longus",
+          "nameZh": "拇長伸肌",
+          "role": "prime mover of great toe extension",
+          "nerve": "Deep fibular nerve",
+          "roots": "L5 (with adjacent segment contribution)"
+        }
+      ],
+      "associatedNerves": [
+        "Deep fibular nerve"
+      ],
+      "commonlyTestedRoots": [
+        "L5"
+      ],
+      "movementCaveat": "This is a useful key movement for L5 screening but is not sufficient by itself to diagnose L5 radiculopathy or deep fibular neuropathy.",
+      "reviewStatus": "single-source-clinical-provisional",
+      "sourceIds": [
+        "ncbi-statpearls-neurologic-exam-2025",
+        "ncbi-statpearls-muscle-strength-grading-2025",
+        "jamatabore-radic-mononeuropathy-review-2016"
+      ]
+    },
+    {
+      "id": "ankle-plantarflexion",
+      "movement": "Ankle plantarflexion",
+      "movementZh": "踝關節蹠屈",
+      "region": "Leg and ankle",
+      "regionZh": "小腿與踝部",
+      "posePresetId": "clinical-ankle-plantarflexion",
+      "patientPosition": "Standing for repeated single-leg heel raises when safe; seated or supine resisted testing when standing is unsafe.",
+      "instruction": "Rise onto the forefoot or press the foot downward against resistance.",
+      "resistanceDirection": "Toward dorsiflexion.",
+      "stabilization": "For heel raises, monitor balance and knee position; for manual testing, stabilize the lower leg.",
+      "keyMuscles": [
+        {
+          "name": "Gastrocnemius",
+          "nameZh": "腓腸肌",
+          "role": "powerful plantarflexor; crosses knee and ankle",
+          "nerve": "Tibial nerve",
+          "roots": "S1–S2"
+        },
+        {
+          "name": "Soleus",
+          "nameZh": "比目魚肌",
+          "role": "plantarflexor and postural muscle",
+          "nerve": "Tibial nerve",
+          "roots": "S1–S2"
+        }
+      ],
+      "associatedNerves": [
+        "Tibial nerve"
+      ],
+      "commonlyTestedRoots": [
+        "S1",
+        "S2"
+      ],
+      "movementCaveat": "Standing heel-rise performance includes balance, endurance and proximal control; it is not equivalent to an isolated manual muscle test.",
+      "reviewStatus": "single-source-clinical-provisional",
+      "sourceIds": [
+        "ncbi-statpearls-neurologic-exam-2025",
+        "ncbi-statpearls-muscle-strength-grading-2025",
+        "jamatabore-radic-mononeuropathy-review-2016"
+      ]
+    }
+  ],
+  "futureDifferentialLearning": {
+    "title": "Possible localization patterns",
+    "titleZh": "可能的神經定位模式",
+    "status": "planned-not-diagnostic",
+    "comparisonAxes": [
+      "myotomes / nerve roots",
+      "peripheral nerves",
+      "sensory territories",
+      "deep tendon reflexes",
+      "atrophy and fasciculations",
+      "pain and range of motion",
+      "side-to-side comparison"
+    ],
+    "exampleComparisons": [
+      {
+        "id": "c8-t1-root-vs-ulnar-nerve",
+        "title": "C8–T1 radiculopathy vs ulnar neuropathy",
+        "titleZh": "C8–T1 神經根病變與尺神經病變比較",
+        "teachingPoint": "Compare ulnar-innervated intrinsic muscles with median-innervated thenar muscles and include sensory/reflex context. A single weak hand muscle is not sufficient to localize.",
+        "sourceIds": [
+          "ncbi-statpearls-muscle-strength-grading-2025",
+          "jamatabore-radic-mononeuropathy-review-2016"
+        ]
+      },
+      {
+        "id": "l4-l5-root-vs-common-fibular-nerve",
+        "title": "L4–L5 radiculopathy vs common fibular neuropathy",
+        "titleZh": "L4–L5 神經根病變與腓總神經病變比較",
+        "teachingPoint": "Compare ankle dorsiflexion, inversion, eversion and great-toe extension with sensory findings and reflexes; no single movement is diagnostic.",
+        "sourceIds": [
+          "ncbi-statpearls-muscle-strength-grading-2025",
+          "jamatabore-radic-mononeuropathy-review-2016"
+        ]
+      }
+    ]
+  },
+  "globalSourceIds": [
+    "ncbi-statpearls-neurologic-exam-2025",
+    "ncbi-statpearls-muscle-strength-grading-2025",
+    "ukri-mrc-muscle-scale-2026",
+    "jamatabore-radic-mononeuropathy-review-2016"
+  ]
+}
