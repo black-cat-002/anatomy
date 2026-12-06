@@ -136,3 +136,14 @@ If sources differ, use `conflict` and record the discrepancy. Do not silently bl
 - Do not mark records expert-reviewed without qualified human anatomy review.
 - Never imply surgical or patient-specific precision from a generalized reference model.
 - BodyParts3D 4.0 is an adult male reference dataset; document its scope and limitations visibly.
+
+
+## Additional core requirement — sex, age and surface anatomy
+
+Gender/sex-related anatomy and actual developmental age must be represented by distinct, traceable model profiles. The existing BodyParts3D model remains an adult male reference only. The public-data route for an adult female reference is the NLM Visible Human Female image volume, supplemented by expert-reviewed HuBMAP/HRA female organs and tissue objects. This is not yet a complete named female whole-body mesh.
+
+Child profiles are a separate workstream. IT'IS has real child reference models but the 2024 V2.0 licence prohibits distributing model data and derivative works. Duke XCAT lists male/female child reference models from newborn to 15 years plus additional pediatric models, but app redistribution rights need to be obtained. Do not use the adult mesh scaled down as pediatric anatomy.
+
+Surface anatomy is a Phase 1 learning requirement. Separate the external body-surface shell from skin proper (epidermis/dermis), hypodermis/subcutaneous tissue, superficial fascia, deep fascia, muscles and skeleton. Add source-backed surface landmarks to the appropriate profile. HRA skin reference objects support tissue-level learning, but are not a complete full-body external skin shell.
+
+See `docs/SEX-AGE-SURFACE-ANATOMY.md` and `data/anatomy-model-profiles.json` for source coverage, actual donor ages, candidate licences and the profile schema.
