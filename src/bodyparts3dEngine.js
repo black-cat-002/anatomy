@@ -247,7 +247,9 @@ varying float partSelected;
         conceptId: part.conceptId,
         reviewStatus: 'draft',
         sources: [],
-        modelSource: 'BodyParts3D 4.0'
+        modelSource: 'BodyParts3D 4.0 · The Database Center for Life Science',
+        modelLicense: 'CC BY 4.0',
+        modelRevision: MODEL_REVISION
       });
     };
 
@@ -496,7 +498,7 @@ export function createAnatomyScene(container, callbacks = {}) {
     setView(view) { preview?.setView(view); detailed?.setView(view); },
     resetView() { preview?.resetView(); detailed?.resetView(); },
     focusStructure(text) { return detailed?.focusStructure(text) ?? preview?.focusStructure(text) ?? false; },
-    loadGlbFile(file) { return preview?.loadGlbFile(file) ?? Promise.reject(new Error('請重新載入頁面後再匯入 GLB。')); },
+    loadGlbFile(file) { return preview?.loadGlbFile(file) ?? Promise.reject(new Error('目前已載入完整 BodyParts3D 圖譜；自訂 GLB 匯入功能會在後續版本加入。')); },
     exportPng() { return detailed?.exportPng() ?? preview?.exportPng(); },
     async loadBodyParts3D() {
       if (pendingLoad) return pendingLoad;
