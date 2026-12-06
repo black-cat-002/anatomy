@@ -2,31 +2,43 @@
 
 Anatomy Studio is a responsive React + Three.js anatomy explorer for desktop browsers, phones, and iPad. It supports PWA installation and a Capacitor path for native app packaging.
 
-## Current 3D anatomy model
+## Version branches — production is protected by process
 
-The main viewer now loads **BodyParts3D 4.0**, rather than the earlier hand-built sphere/cylinder mannequin preview.
+- **`main` = Production / current public website.** Only this branch triggers GitHub Pages deployment.
+- **`develop` = Development / next version.** Pushes and pull requests build and validate the app but do not deploy to the public website.
+- Release path: work on `develop` → pass validation → open a Pull Request into `main` → review → merge → production deployment.
 
-- 2,234 individually selectable source meshes
-- 3,432 named FMA anatomical concepts
-- 15 anatomical system layers
-- 2,288,268 triangles in the browser-ready model
-- Approximately 33 MB compressed geometry, streamed in chunks
-- Skeletal and muscular chunks are prioritised; other systems load in the background
-- Each mesh retains its source mesh ID and FMA concept ID
-- Search accepts English and Taiwan Traditional Chinese structure terms
-- Searching a composite concept highlights all of its component meshes
+See [Branch and Release Workflow](docs/BRANCH-RELEASE-WORKFLOW.md). Server-side branch protection still needs to be enabled by a repository administrator in GitHub Settings.
 
-**Model scope:** this is an adult male reference anatomy. It is not a complete representation of every body, sex, anatomical variation, or individual patient.
+## Current detailed 3D model
 
-## Model source and licence
+The viewer uses **BodyParts3D 4.0**, a male adult reference model:
+- 2,234 individually selectable meshes
+- 3,432 named anatomical concepts
+- 15 anatomical system overlays
+- 2,288,268 triangles
+- Approximately 33 MB compressed geometry loaded in chunks, with skeletal and muscular structures prioritised
+- Taiwan Traditional Chinese display labels alongside original English names and source/FMA identifiers
 
-The geometry is based on BodyParts3D 4.0 from the Database Center for Life Science (DBCLS), licensed **CC BY 4.0**. Required attribution:
+**Important scope:** this is an adult male reference anatomy, not a complete representation of all bodies, sexes, variants, or individual patients. A mesh label is not proof that its functional or clinical explanation is correct.
 
-> BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International.
+## Core textbook references
 
-The official licence allows redistribution and adaptation with attribution. DBCLS's 2026-11-26 notice clarifies that the current download-data licence is CC BY 4.0 despite legacy licence text in some OBJ headers. See [ATTRIBUTION.md](ATTRIBUTION.md) for source revision, derivation, scope, and full attribution details.
+The first phase is **Gross Anatomy (大體／肉眼解剖學)**, organized regional-first and supported by systemic overlays.
 
-## Run locally
+1. **Netter Atlas of Human Anatomy, 6th edition** — visual and spatial cross-check for regional gross anatomy.
+2. **Gray's Anatomy for Students, 4th edition** — principal written framework for gross anatomy, region/system integration and clinical correlations.
+3. **Rohen, Yokochi & Lütjen-Drecoll, Anatomy: A Photographic Atlas, 8th edition** — cadaveric morphology, dissection layers, topographic relations and sectional anatomy.
+
+Their source records and copyright constraints are tracked in `data/source-registry.json`. The scope and regional sequence are in [Gross Anatomy Roadmap](docs/GROSS-ANATOMY-ROADMAP.md).
+
+No textbook PDF, Netter plate, protected figure, copied page scan, or substantial textbook prose should be added to this public Repository. Use the textbooks as factual cross-check references and write original explanations with edition/chapter/printed-page citations. Any protected artwork or substantive excerpts require rights-holder permission for the actual web/App use.
+
+## Neuroanatomy
+
+Advanced neuroanatomy is deferred until the gross anatomy foundation is stable and a dedicated specialist textbook has been selected and its copyright/edition reviewed. Gray's 4e contains a Neuroanatomy Essentials chapter for introductory orientation only.
+
+## Local development
 
 Requirements: Node.js 24 or newer.
 
@@ -35,24 +47,49 @@ npm install
 npm run dev
 ```
 
-## Textbook knowledge and medical review
+## Model provenance and licence
 
-The first uploaded textbook was Rohen, Yokochi & Lütjen-Drecoll, *Anatomy: A Photographic Atlas*, 8th edition (2016). Its copyright page says all rights reserved. The site may use independently written factual summaries and bibliographic references for research and checking; it must not redistribute the PDF or reuse its photographs, illustrations, tables, scans, page design, or substantial text without written permission.
+BodyParts3D 4.0 from the Database Center for Life Science (DBCLS) is licensed **CC BY 4.0**. Required attribution:
 
-The other two textbooks have not yet been received in this conversation. The current mesh labels and model IDs are **not** the same as expert-verified anatomical explanations. Each educational record remains in a provisional review state until textbook cross-checking and qualified anatomical expert review are completed.
+> BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International.
 
-FIPAT TA2 is the terminology reference baseline; see `data/source-registry.json` and `docs/CONTENT-GOVERNANCE.md`.
-
-## Mobile and iPad
-
-Once deployed over HTTPS, use Safari or Chrome's “Add to Home Screen” option to install the PWA. Android and iOS native packaging use Capacitor; iOS packaging requires macOS and Xcode.
+See [ATTRIBUTION.md](ATTRIBUTION.md) for full attribution, pinned source revision, dataset scope, and derivation details.
 
 ## GitHub Pages
 
-Pushes to `main` trigger the GitHub Actions Pages build and deployment workflow.
+The public site is built only from `main`:
 
 <https://black-cat-002.github.io/anatomy/>
 
-## Medical use
+## Educational limitation
 
-This is an educational anatomy explorer. It is not a diagnostic, treatment, surgical planning, or clinical decision support system.
+This is an educational anatomy explorer, not a diagnostic, treatment, surgical planning, or clinical decision-support system.
+
+
+## Sex, age and surface anatomy roadmap
+
+The next model architecture will support distinct male/female reference anatomy and real age-specific models (newborn, infant, child, adolescent, adult, and older adult where valid data exist). The current BodyParts3D model is **adult male only**; it must not be relabelled or simply scaled into a female or child model.
+
+- NLM Visible Human provides adult male/female cryosection, CT and MRI source data; female whole-body reconstruction requires segmentation and expert review.
+- HuBMAP/HRA has expert-approved male/female organs and skin/tissue reference objects under CC BY 4.0; those skin objects are not a complete full-body skin shell.
+- IT'IS Virtual Family has real child/adult age profiles, but its 2024 V2.0 licence prohibits redistribution of original or derivative model data.
+- Duke XCAT lists pediatric male/female models from newborn to 15 years plus additional 2–18 year models; access and public web distribution rights need written confirmation.
+
+Surface anatomy is a first-phase requirement: external skin contour, skin proper, subcutaneous tissue, superficial/deep fascia, palpable bony landmarks and surface projections must be distinct, independently selectable layers. Details and current legal/source status: [Sex, Age and Surface Anatomy Plan](docs/SEX-AGE-SURFACE-ANATOMY.md) and `data/anatomy-model-profiles.json`.
+
+
+## English-first anatomical terminology
+
+All anatomical and clinical terms use **English first, Traditional Chinese second**. Latin is displayed only when a verified Latin term is available. English FMA labels are not mislabelled as Latin. Search supports English, Traditional Chinese, Simplified Chinese, Latin and structure identifiers.
+
+## Individual structure visibility
+
+Select a model mesh to display its English structure name with the Traditional Chinese name beneath it. A single muscle or structure can be hidden independently, then restored from the hidden-structure list. Composite search concepts can be hidden/restored as a group.
+
+## Pose Editor and Clinical Movement Explorer
+
+The floor plane, pedestal and grid have been removed from the viewer. Camera orbit changes the view, not the body's posture. The current anatomy mesh is static and is not yet attached to a validated skeleton rig; true articulation needs anatomical joint pivots, muscle attachment paths, soft-tissue deformation and continuous nerve/vessel geometry.
+
+The planned **Pose Editor** will provide anatomical, standing, supine, prone and clinical examination positions. The **Clinical Movement Explorer** will connect movements (e.g. shoulder abduction, elbow flexion, knee extension and ankle dorsiflexion) to likely participating muscles, peripheral nerves and myotomes. A provisional data library already exists in `data/clinical-movement-library.json`; see [Pose and Clinical Exam Plan](docs/POSE-RIG-CLINICAL-EXAM.md) and `data/pose-editor-spec.json`.
+
+Clinical findings are teaching associations, not automatic diagnoses. The future module must explain that several muscles participate in each movement and that weakness patterns must be interpreted with sensory, reflex, pain, ROM and other examination findings.

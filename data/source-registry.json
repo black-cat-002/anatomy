@@ -1,6 +1,4 @@
 {
-  "schemaVersion": 1,
-  "policy": "reference_only_no_republication",
   "sources": [
     {
       "id": "rohen-yokochi-lutjen-drecoll-2016-8e",
@@ -128,7 +126,58 @@
             "regional anatomy"
           ]
         }
-      ]
+      ],
+      "projectRole": "Cadaveric photographs, regional and stratigraphic/topographic anatomy, dissection sequence, and correlation with MRI/CT. Use only as an internal factual study/cross-check reference; do not redistribute the PDF, images or substantial text.",
+      "verificationStatus": "edition_isbn_and_regional_toc_cross_checked_against_publisher_and_library_catalogues; copyright_page_previously_noted_from_local_copy; uploaded_scan_provenance_not_verified",
+      "alternateIsbns": [
+        {
+          "isbn": "978-1-4963-0870-2",
+          "format": "Wolters Kluwer print listing/catalogue variant"
+        },
+        {
+          "isbn": "978-1-4511-1443-0",
+          "format": "8th edition VitalSource interactive eBook, LWW listing, published 2019"
+        }
+      ],
+      "bibliographyVerification": "publisher LWW 8e eBook catalogue plus institutional library catalogues; 8th ed print publication year 2016",
+      "publicTableOfContents": {
+        "publisherSyllabusConversionGuide": "https://assets.contenthub.wolterskluwer.com/api/public/content/f5994f08335549029405a8044655a51d",
+        "institutionalCatalogue": "https://iucat.iu.edu/catalog/15551269",
+        "sections8e": [
+          {
+            "section": "General Anatomy",
+            "startPage": 1
+          },
+          {
+            "section": "Head and Neck",
+            "startPage": 19
+          },
+          {
+            "section": "Trunk",
+            "startPage": 189
+          },
+          {
+            "section": "Thoracic Organs",
+            "startPage": 251
+          },
+          {
+            "section": "Abdominal Organs",
+            "startPage": 299
+          },
+          {
+            "section": "Retroperitoneal Organs",
+            "startPage": 333
+          },
+          {
+            "section": "Upper Limb",
+            "startPage": 380
+          },
+          {
+            "section": "Lower Limb",
+            "startPage": 446
+          }
+        ]
+      }
     },
     {
       "id": "fipat-terminologia-anatomica-2-2019",
@@ -186,6 +235,468 @@
       "packagingRevision": "d82f3e04602b83cf9a0847fa7497d93a7827e1fe",
       "derivedMetadata": "Taiwan Traditional Chinese conversion is applied to the Simplified Chinese structure-name field with opencc-js; source English names and FMA concept IDs are preserved.",
       "reviewRole": "3D geometry and mesh identity source only. It does not validate functional explanations or textbook-derived clinical content."
+    },
+    {
+      "id": "netter-atlas-human-anatomy-2014-6e",
+      "shortTitle": "Netter Atlas 6e",
+      "title": "Atlas of Human Anatomy",
+      "subtitle": "Including Student Consult Interactive Ancillaries and Guides",
+      "authors": [
+        "Frank H. Netter"
+      ],
+      "edition": "6th edition",
+      "publicationDate": "2014-03-24",
+      "publisher": [
+        "Saunders, an imprint of Elsevier Inc."
+      ],
+      "isbn": "978-1-4557-0418-7",
+      "sourceType": "visual_regional_gross_anatomy_atlas",
+      "scope": [
+        "regional gross anatomy",
+        "anatomical relationships",
+        "clinical views",
+        "illustrated topography"
+      ],
+      "copyright": "Copyright © 2014 by Saunders, an imprint of Elsevier Inc. All rights reserved.",
+      "rightsStatus": "all_rights_reserved",
+      "reusePermission": "not_granted",
+      "netterImageRights": "Elsevier confirms rights-managed licensing: each illustration licence is for one specific project/use-case; re-use requires re-licensing unless a bulk licence covers the uses.",
+      "allowedProjectUse": "Use as a study and factual cross-check reference. Do not include, scan, trace, redraw substantially similar, crop-and-relabel, extract, or redistribute Netter illustrations in the app unless the required written license expressly covers the intended website/app distribution.",
+      "projectRole": "Use as the principal visual cross-check for regional gross anatomy and spatial relationships, without reproducing the original artwork.",
+      "verificationStatus": "edition_isbn_authors_and_public_regional_toc_verified_from_elsevier; user's physical_copy_not_inspected",
+      "url": "https://shop.elsevier.com/books/atlas-of-human-anatomy/netter/978-1-4557-0418-7",
+      "permissionsUrl": "https://www.netterimages.com/help-copyright.html",
+      "publisherMetadataUrl": "https://shop.elsevier.com/books/atlas-of-human-anatomy/netter/978-1-4557-0418-7",
+      "tableOfContentsUrl": "https://shop.elsevier.com/books/atlas-of-human-anatomy/netter/978-1-4557-0418-7",
+      "publicTableOfContents": {
+        "sections": [
+          {
+            "section": "Head and Neck",
+            "startPage": 1
+          },
+          {
+            "section": "Back and Spinal Cord",
+            "startPage": 149
+          },
+          {
+            "section": "Thorax",
+            "startPage": 175
+          },
+          {
+            "section": "Abdomen",
+            "startPage": 240
+          },
+          {
+            "section": "Pelvis and Perineum",
+            "startPage": 331
+          },
+          {
+            "section": "Upper Limb",
+            "startPage": 400
+          },
+          {
+            "section": "Lower Limb",
+            "startPage": 469
+          },
+          {
+            "section": "Cross-Sectional Anatomy",
+            "startPage": 532
+          }
+        ],
+        "note": "Publisher catalog metadata displays more than one date for the same 6th-edition ISBN across title header/product-detail fields; use the printed copyright/title page for precise format-specific publication data."
+      },
+      "imagePermissionUrl": "https://www.elsevier.support/netterimages/answer/how-do-i-obtain-a-copyright-or-license-for-a-netter-imageillustration"
+    },
+    {
+      "id": "grays-anatomy-for-students-2019-4e",
+      "shortTitle": "Gray's Anatomy for Students 4e",
+      "title": "Gray's Anatomy for Students",
+      "authors": [
+        "Richard L. Drake",
+        "A. Wayne Vogl",
+        "Adam W. M. Mitchell"
+      ],
+      "edition": "4th edition",
+      "publisher": [
+        "Elsevier"
+      ],
+      "isbn": "978-0-323-39304-1",
+      "sourceType": "core_gross_regional_and_systemic_anatomy_textbook",
+      "scope": [
+        "gross anatomy",
+        "regional anatomy",
+        "systemic anatomy",
+        "clinical anatomy",
+        "neuroanatomy essentials"
+      ],
+      "copyright": "Elsevier-published textbook. Exact copyright holder wording/year and any separately credited third-party elements should be confirmed against the user's copyright page.",
+      "rightsStatus": "all_rights_reserved_assumed_pending_copy_page_verification",
+      "reusePermission": "not_granted",
+      "allowedProjectUse": "Use for factual study, cross-checking, independent paraphrase, and bibliographic/page-level citations. Do not copy or translate substantial text, diagrams, figures, tables, question banks, or page layouts into the app without permission.",
+      "projectRole": "Primary written framework for first-phase gross anatomy: regional chapters align with the 8-region curriculum; the eBook also provides bonus systemic anatomy chapters. The Neuroanatomy Essentials chapter is explicitly e-only and supports introductory orientation, not a substitute for a dedicated advanced neuroanatomy reference.",
+      "verificationStatus": "edition_isbn_authors_2019_publication_year_and_full_regional_toc_verified_from_elsevier; user's copy copyright_page_not_inspected",
+      "url": "https://shop.elsevier.com/books/grays-anatomy-for-students/drake/978-0-323-39304-1",
+      "publicationYear": 2019,
+      "editionSourceUrl": "https://shop.elsevier.com/books/grays-anatomy-for-students/drake/978-0-323-39304-1",
+      "copyrightPageStatus": "pending_user_copy_review",
+      "publisherMetadataUrl": "https://shop.elsevier.com/books/grays-anatomy-for-students/drake/978-0-323-39304-1",
+      "officialEducateUrl": "https://www.educate.elsevier.com/book/details/9780323393041",
+      "publicTableOfContents": {
+        "regionalChapters": [
+          "The Body",
+          "Back",
+          "Thorax",
+          "Abdomen",
+          "Pelvis/Perineum",
+          "Lower Limb",
+          "Upper Limb",
+          "Head and Neck"
+        ],
+        "ebookOnlyBonusChapter": "Neuroanatomy Essentials (e-only chapter 9)",
+        "systemicAnatomyEbookChapters": [
+          "Cardiovascular System",
+          "Respiratory System",
+          "Gastrointestinal System",
+          "Urogenital System",
+          "Lymphatic System",
+          "Nervous System"
+        ],
+        "note": "Elsevier product pages differ slightly in displayed publication date metadata (Jan/Feb 2019); edition and year 2019 are verified."
+      }
+    },
+    {
+      "id": "fipat-terminologia-neuroanatomica-2017",
+      "shortTitle": "FIPAT TNA",
+      "title": "Terminologia Neuroanatomica",
+      "authors": [
+        "Federative International Programme for Anatomical Terminology (FIPAT)"
+      ],
+      "edition": "2017",
+      "year": 2017,
+      "publisher": [
+        "International Federation of Associations of Anatomists (IFAA)"
+      ],
+      "sourceType": "international_neuroanatomical_terminology_standard",
+      "adoptionStatus": "IFAA reports TNA was published in 2017 and adopted by the IFAA General Assembly in 2019",
+      "rightsStatus": "check_each_resource_before_reuse",
+      "projectRole": "Deferred neuroanatomy nomenclature standard; use for terminology cross-check only when the future neuroanatomy module is approved. Not a neuroanatomy textbook.",
+      "allowedProjectUse": "Consult official terminology and record term-level source/version. Confirm any redistribution, adaptation, and attribution terms for the exact downloaded resource before incorporation.",
+      "url": "https://ifaa.net/committees/anatomical-terminology-fipat/fipat-ifaa-terminologies/",
+      "verificationStatus": "IFAA_official_status_verified"
+    },
+    {
+      "id": "blumenfeld-neuroanatomy-through-clinical-cases-2022-3e",
+      "shortTitle": "Blumenfeld Neuroanatomy through Clinical Cases 3e",
+      "title": "Neuroanatomy through Clinical Cases",
+      "authors": [
+        "Hal Blumenfeld"
+      ],
+      "edition": "3rd edition",
+      "year": 2022,
+      "publisher": [
+        "Sinauer Associates",
+        "Oxford University Press"
+      ],
+      "isbn": "978-1-60535-962-5",
+      "sourceType": "deferred_neuroanatomy_textbook_candidate",
+      "reviewStatus": "shortlisted_not_selected",
+      "rightsStatus": "all_rights_reserved_assumed",
+      "projectRole": "Potential primary future neuroanatomy text: broad pathways and systems integrated with neurological examination, neuroradiology and clinical localization cases.",
+      "verificationStatus": "NLM_catalog_and_OUP_public_companion_page_metadata_verified; no content adopted; copyright page not inspected",
+      "urls": [
+        "https://www.ncbi.nlm.nih.gov/nlmcatalog/101761728",
+        "https://learninglink.oup.com/access/blumenfeld3e",
+        "https://www.oup.com.au/books/higher-education/science/9781605359625"
+      ]
+    },
+    {
+      "id": "waxman-clinical-neuroanatomy-2024-30e",
+      "shortTitle": "Waxman Clinical Neuroanatomy 30e",
+      "title": "Clinical Neuroanatomy",
+      "authors": [
+        "Stephen G. Waxman"
+      ],
+      "edition": "30th edition",
+      "year": 2024,
+      "publisher": [
+        "McGraw Hill"
+      ],
+      "isbn": "978-1-264-58362-1",
+      "sourceType": "deferred_neuroanatomy_textbook_candidate",
+      "reviewStatus": "shortlisted_not_selected",
+      "rightsStatus": "all_rights_reserved",
+      "projectRole": "Potential concise, highly visual clinical-neuroanatomy companion for brain, spinal cord, peripheral nerves, functional systems, diagnostic aids and clinical cases.",
+      "verificationStatus": "McGraw_Hill_publisher_metadata_toc_and_copyright_text_verified; no content adopted",
+      "urls": [
+        "https://www.mheducation.com/highered/mhp/product/clinical-neuroanatomy-30th-edition.html",
+        "https://neurology.mhmedical.com/book.aspx?bookId=3408"
+      ]
+    },
+    {
+      "id": "nih-visible-human-project-adult-male-female",
+      "shortTitle": "NLM Visible Human Project",
+      "title": "Visible Human Project — Male and Female Image Data Sets",
+      "authors": [
+        "U.S. National Library of Medicine"
+      ],
+      "year": 1994,
+      "sourceType": "public_domain_adult_human_cross_sectional_imaging_dataset",
+      "scope": [
+        "adult male donor",
+        "adult female donor",
+        "cryosection anatomy",
+        "CT",
+        "MRI",
+        "3D segmentation source"
+      ],
+      "rightsStatus": "public_domain_dataset_subject_to_nlm_terms_and_conditions",
+      "license": "NLM states its Data License was replaced with Terms and Conditions in July 2019; no FTP registration required. The Visible Human Project is described by NLM as a public-domain data library.",
+      "allowedProjectUse": "Use the original male/female cross-sectional image datasets as an independently documented basis for adult reference reconstruction, surface-shell segmentation and cross-sectional learning. Cite NLM and retain associated dataset conditions. Do not treat unsegmented source images as ready-made named 3D meshes.",
+      "datasetFacts": {
+        "male": {
+          "anatomicalSlices": 1871,
+          "anatomicalSliceSpacingMm": 1
+        },
+        "female": {
+          "anatomicalSlices": 5189,
+          "anatomicalSliceSpacingMm": 0.33,
+          "approximateDatasetSizeGb": 40
+        }
+      },
+      "knownLimitations": [
+        "One cadaver per sex: donor-specific anatomy, not a statistical population model",
+        "Data are images, not a ready-made fully segmented named-organ 3D atlas",
+        "Adult reference donors only; no pediatric whole-body series"
+      ],
+      "projectRole": "Primary public-domain image source candidate for a future adult female reconstruction and cross-sectional/surface anatomy validation, combined with expert-reviewed HRA reference organs.",
+      "url": "https://www.nlm.nih.gov/research/visible/visible_human.html",
+      "downloadUrl": "https://www.nlm.nih.gov/research/visible/getting_data.html",
+      "verificationStatus": "official_NLM_dataset_scope_access_terms_and_resolution_verified_2026-12-06"
+    },
+    {
+      "id": "hubmap-hra-3d-reference-object-library-v1.2",
+      "shortTitle": "HuBMAP / HRA 3D Reference Objects",
+      "title": "HuBMAP CCF 3D Reference Object Library",
+      "authors": [
+        "HuBMAP Consortium",
+        "Human Reference Atlas Consortium"
+      ],
+      "edition": "v1.2 and later published release objects",
+      "year": 2022,
+      "sourceType": "expert_reviewed_sex_specific_3d_reference_organs_and_tissue_objects",
+      "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "rightsStatus": "cc_by_4_0_with_attribution",
+      "scope": [
+        "adult female reference organs",
+        "adult male reference organs",
+        "skin",
+        "integumentary system layer",
+        "subcutaneous abdominal adipose tissue",
+        "pelvis",
+        "blood vasculature",
+        "sex-specific reproductive organs"
+      ],
+      "datasetFacts": {
+        "originalDonors": {
+          "male": {
+            "ageYears": 38,
+            "heightCm": 180.3,
+            "weightKg": 90.3
+          },
+          "female": {
+            "ageYears": 59,
+            "heightCm": 171.2
+          }
+        },
+        "modelsAreExpertReviewed": true,
+        "fullBodySkinShell": false
+      },
+      "allowedProjectUse": "Reuse and adapt only individual HRA reference objects under CC BY 4.0, preserve attribution and citation. Confirm exact model release, model metadata, and any included third-party items. The skin reference object / integumentary tissue object is not a complete external full-body skin shell.",
+      "projectRole": "Sex-specific organ geometry plus skin, integumentary tissue and subcutaneous adipose reference layers; a source for validating adult male/female anatomy and building selected layers, not a complete whole-body female atlas or pediatric body.",
+      "citation": "Browne, K. et al. (2022). HuBMAP CCF 3D Reference Object Library, v1.2.",
+      "url": "https://hubmapconsortium.github.io/ccf/pages/ccf-3d-reference-library.html",
+      "newPortalUrl": "https://humanatlas.io/3d-reference-library",
+      "downloadUrl": "https://github.com/hubmapconsortium/ccf-releases",
+      "verificationStatus": "official_HuBMAP_CCF_release_page_confirms_expert_reviewed_objects_CC_BY_4_0_sex_specific_skin_and_body_organs"
+    },
+    {
+      "id": "itis-virtual-family-v2-child-and-adult-models",
+      "shortTitle": "IT'IS Virtual Family V2",
+      "title": "Virtual Family V2.0 — Duke, Ella, Billie, Thelonious",
+      "authors": [
+        "IT'IS Foundation"
+      ],
+      "edition": "V2.0",
+      "year": 2024,
+      "sourceType": "whole_body_sex_and_age_specific_computational_anatomical_models",
+      "profiles": [
+        {
+          "id": "duke",
+          "sex": "male",
+          "ageYears": 34,
+          "stage": "adult"
+        },
+        {
+          "id": "ella",
+          "sex": "female",
+          "ageYears": 26,
+          "stage": "adult"
+        },
+        {
+          "id": "billie",
+          "sex": "female",
+          "ageYears": 11,
+          "stage": "child"
+        },
+        {
+          "id": "thelonious",
+          "sex": "male",
+          "ageYears": 6,
+          "stage": "child"
+        }
+      ],
+      "datasetFacts": {
+        "tissueGroups": 22,
+        "wholeBodySkinShellAvailable": true
+      },
+      "rightsStatus": "restricted_license_no_redistribution",
+      "license": "2024 Virtual Family V2.0 Terms and Conditions; clauses 2.3.1–2.3.3",
+      "allowedProjectUse": "Do not download into, redistribute from, or bundle with this public website/app. The 2024 user licence prohibits distribution or redistribution of the original or modified Model Data and derivative works. Seek a separate written permission/license explicitly covering public web delivery before considering any integration.",
+      "projectRole": "Strong age/sex coverage candidate and reference for evaluating age-specific body proportions and whole-body skin-shell layering, but currently not cleared for public website model hosting.",
+      "urls": [
+        "https://itis.swiss/virtual-population/virtual-population/overview-human-models/faq",
+        "https://itis.swiss/virtual-population/virtual-population/vip2/duke",
+        "https://itis.swiss/virtual-population/virtual-population/vip2/ella",
+        "https://itis.swiss/virtual-population/virtual-population/vip2/thelonious",
+        "https://itis.swiss/assets/Downloads/VirtualPopulation/License_Agreements/LicenseAgreementv2-0_2024.pdf"
+      ],
+      "verificationStatus": "official_model_ages_tissue_group_count_skin_shell_and_2024_license_no_redistribution_clause_verified"
+    },
+    {
+      "id": "duke-xcat-pediatric-and-adult-anatomy-files",
+      "shortTitle": "Duke XCAT Anatomy Files",
+      "title": "XCAT Anatomy Files — Pediatric and Adult Anatomical Models",
+      "authors": [
+        "Duke University Center for Virtual Imaging Trials"
+      ],
+      "sourceType": "request_access_pediatric_and_adult_3d_anatomy_model_library",
+      "scope": [
+        "male and female newborn reference models",
+        "1-year reference models",
+        "5-year reference models",
+        "10-year reference models",
+        "15-year reference models",
+        "58 additional pediatric models ages 2–18",
+        "54 additional adult models"
+      ],
+      "rightsStatus": "request_access_and_license_terms_unverified",
+      "allowedProjectUse": "Do not include or redistribute any XCAT model until Duke grants access and written licence terms explicitly permit the intended website/app, conversion and public hosting.",
+      "projectRole": "High-priority candidate to investigate for a genuine pediatric age/sex model matrix; likely requires a request and technical conversion pipeline.",
+      "url": "https://cvit.duke.edu/resource/xcat-anatomy-files/",
+      "verificationStatus": "Duke_CViT_public_resource_description_confirms_model_age_sex_coverage_but_download_license_and_public_redistribution_not_verified"
+    },
+    {
+      "id": "dhcp-human-connectome-neonatal-brain-only",
+      "shortTitle": "Developing Human Connectome Project",
+      "title": "Developing Human Connectome Project — Neonatal Imaging",
+      "authors": [
+        "King's College London",
+        "Imperial College London",
+        "University of Oxford"
+      ],
+      "sourceType": "restricted_access_neonatal_brain_mri_dataset",
+      "scope": [
+        "neonatal brain structural MRI",
+        "diffusion MRI",
+        "functional MRI"
+      ],
+      "rightsStatus": "controlled_access_data_sharing_agreement",
+      "allowedProjectUse": "Neuroanatomy research reference only, subject to registration and data-sharing agreement. Not a whole-body pediatric anatomy source and not cleared for public redistribution.",
+      "projectRole": "Possible future neonatal brain-development reference only; not used for the gross body or surface anatomy model.",
+      "url": "https://www.developingconnectome.org/data-release/second-data-release/information-registration-and-download/",
+      "verificationStatus": "official_project_data_release_and_access_agreement_verified"
+    },
+    {
+      "id": "ncbi-statpearls-neurologic-exam-2025",
+      "shortTitle": "StatPearls — Neurologic Exam",
+      "title": "Neurologic Exam",
+      "authors": [
+        "Jorge R. Sánchez",
+        "Ria Monica D. Asuncion"
+      ],
+      "year": 2025,
+      "lastUpdated": "2025-12-13",
+      "publisher": [
+        "StatPearls Publishing",
+        "National Center for Biotechnology Information"
+      ],
+      "sourceType": "clinical_neurologic_examination_reference",
+      "rightsStatus": "copyrighted_web_reference_link_only",
+      "allowedProjectUse": "Use as a clinical study reference with independently written summaries and citation. Do not reproduce article text or images.",
+      "projectRole": "Clinical examination framework and movement-test descriptions; not the anatomical authority for muscle attachment data.",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK557589/",
+      "verificationStatus": "NCBI_Bookshelf_page_and_update_date_checked_2026-12-06"
+    },
+    {
+      "id": "ncbi-statpearls-muscle-strength-grading-2025",
+      "shortTitle": "StatPearls — Muscle Strength Grading",
+      "title": "Muscle Strength Grading",
+      "authors": [
+        "Usker Naqvi",
+        "Konstantinos Margetis",
+        "Andrew L. Sherman"
+      ],
+      "year": 2025,
+      "lastUpdated": "2025-04-27",
+      "publisher": [
+        "StatPearls Publishing",
+        "National Center for Biotechnology Information"
+      ],
+      "sourceType": "clinical_manual_muscle_testing_reference",
+      "rightsStatus": "copyrighted_web_reference_link_only",
+      "allowedProjectUse": "Use for factual MRC grading descriptions, method limitations and educational cross-reference; do not reproduce article text or figures.",
+      "projectRole": "MRC 0–5 scale, testing procedure, compensation/stabilization, examiner variability, pediatric adaptation and examples of root/peripheral nerve comparisons.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK436008/",
+      "verificationStatus": "NCBI_Bookshelf_page_and_update_date_checked_2026-12-06"
+    },
+    {
+      "id": "ukri-mrc-muscle-scale-2026",
+      "shortTitle": "MRC Muscle Scale",
+      "title": "MRC Muscle Scale — Aids to the Examination of the Peripheral Nervous System, Memorandum No. 45",
+      "authors": [
+        "Medical Research Council (United Kingdom)"
+      ],
+      "year": 1970,
+      "publisher": [
+        "Medical Research Council / UK Research and Innovation"
+      ],
+      "sourceType": "clinical_muscle_strength_grading_standard",
+      "license": "Open Government Licence 3.0 for MRC scale / Memorandum No.45",
+      "rightsStatus": "open_government_licence_with_attribution",
+      "attribution": "Used with the permission of the Medical Research Council. Indicate if changes were made; do not imply MRC endorsement.",
+      "allowedProjectUse": "The MRC scale itself may be reused under OGL 3.0 with the required attribution and change notice. Preserve the source wording accurately and identify any explanatory adaptation.",
+      "projectRole": "Primary official reference for MRC 0–5 muscle power scale; not a full diagnostic decision rule.",
+      "url": "https://www.ukri.org/councils/mrc/facilities-and-resources/find-an-mrc-facility-or-resource/mrc-muscle-scale/",
+      "verificationStatus": "UKRI_MRC_official_page_last_updated_2026-06-16_and_OGL_permission_verified"
+    },
+    {
+      "id": "jamatabore-radic-mononeuropathy-review-2016",
+      "shortTitle": "Distinguishing Radiculopathies from Mononeuropathies",
+      "title": "Distinguishing Radiculopathies from Mononeuropathies",
+      "authors": [
+        "J. T. Robblee",
+        "J. L. Katzberg"
+      ],
+      "year": 2016,
+      "publisher": [
+        "Continuum (Minneapolis, Minn.)"
+      ],
+      "sourceType": "peer_reviewed_clinical_localization_review",
+      "rightsStatus": "copyrighted_article_link_only",
+      "allowedProjectUse": "Use to inform original educational contrast between root and peripheral nerve patterns. Do not reproduce figures or substantial text without permission.",
+      "projectRole": "Clinical reasoning on motor testing patterns for distinguishing radiculopathy from mononeuropathy; findings must be combined with sensory and reflex findings.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4942461/",
+      "verificationStatus": "PubMed_Central_record_and_search_index_abstract_checked_2026-12-06"
     }
   ]
 }

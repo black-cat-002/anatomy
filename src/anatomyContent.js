@@ -19,9 +19,10 @@ const normalizeSystem = (value) => SYSTEM_ALIASES[value] || value;
 
 export const QUICK_STRUCTURES = entryData.structures.map((entry) => ({
   key: entry.id,
-  name: entry.name['zh-Hant'],
-  latin: entry.name.la || entry.name.en,
-  english: entry.name.en,
+  name: entry.name.en || entry.name.la || entry.name['zh-Hant'],
+  english: entry.name.en || '',
+  nameZh: translateBodyPartsTerm(entry.name['zh-Hant'] || ''),
+  latin: entry.name.la || '',
   system: normalizeSystem(entry.systems[0]),
   region: entry.region,
   description: entry.description,
@@ -48,7 +49,10 @@ export const MODEL_STRUCTURE_INFO = Object.fromEntries(
   Object.entries(modelKeyMap).map(([modelKey, entryId]) => {
     const entry = byId[entryId];
     return [modelKey, entry ? {
-      name: entry.name['zh-Hant'], latin: entry.name.la || entry.name.en,
+      name: entry.name.en || entry.name.la || entry.name['zh-Hant'],
+      english: entry.name.en || '',
+      nameZh: translateBodyPartsTerm(entry.name['zh-Hant'] || ''),
+      latin: entry.name.la || '',
       description: entry.description, region: entry.region,
       system: normalizeSystem(entry.systems[0]), sources: entry.sources,
       reviewStatus: entry.reviewStatus, reviewNotes: entry.reviewNotes || [],

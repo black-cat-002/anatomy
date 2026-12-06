@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "feature": "Pose Editor",
+  "featureZh": "姿勢編輯器",
+  "status": "architecture-specification-not-yet-rigged",
+  "terminologyOrder": {
+    "primary": "English",
+    "secondary": "zh-Hant"
+  },
+  "currentModelCapability": "OrbitControls changes the viewing angle only. It does not yet articulate the anatomical model. Both current BodyParts3D and preview geometry are static meshes without a validated skeletal rig.",
+  "requiredRig": {
+    "skeletonHierarchy": [
+      "pelvis",
+      "lumbar-spine",
+      "thoracic-spine",
+      "cervical-spine",
+      "head",
+      "left/right-clavicle",
+      "left/right-scapula",
+      "left/right-humerus",
+      "left/right-forearm",
+      "left/right-hand",
+      "left/right-femur",
+      "left/right-lower-leg",
+      "left/right-foot"
+    ],
+    "jointDegreesOfFreedom": [
+      "cervical-spine",
+      "thoracolumbar-spine",
+      "shoulder-girdle",
+      "glenohumeral-joint",
+      "elbow",
+      "radioulnar-joints",
+      "wrist",
+      "hip",
+      "knee",
+      "ankle",
+      "subtalar-joint",
+      "digits"
+    ],
+    "perStructureMetadata": [
+      "anatomical-structure-id",
+      "parent-bone-or-segment",
+      "origin-landmarks",
+      "insertion-landmarks",
+      "muscle-path",
+      "tendon-path",
+      "joint-crossings",
+      "deformation-weights",
+      "source-and-review-status"
+    ],
+    "qualityRules": [
+      "Do not move a whole muscle rigidly when it crosses a joint; represent its attachments and multi-segment path.",
+      "Skeletal segments must rotate around anatomically located joint pivots, not object origins.",
+      "Use skinning/deformation weights for skin and soft tissues; avoid visible gaps at joints.",
+      "Keep nerves and vessels anatomically continuous through joints; do not stretch them as rigid disconnected pieces.",
+      "All joint limits and test positions must be sourced; do not invent ROM values.",
+      "Store each preset as joint transforms with degree/radian conventions and body profile compatibility.",
+      "A model preset must retain source version and expert review state."
+    ]
+  },
+  "posePresets": [
+    {
+      "id": "anatomical-position",
+      "title": "Anatomical position",
+      "titleZh": "解剖學姿勢",
+      "purpose": "Default orientation for anatomical directions and standardized naming.",
+      "status": "reference-pose"
+    },
+    {
+      "id": "standing-neutral",
+      "title": "Neutral standing",
+      "titleZh": "自然站立",
+      "purpose": "Surface anatomy and posture reference.",
+      "status": "planned"
+    },
+    {
+      "id": "supine",
+      "title": "Supine",
+      "titleZh": "仰臥",
+      "purpose": "Clinical examination and anterior body surface orientation.",
+      "status": "planned"
+    },
+    {
+      "id": "prone",
+      "title": "Prone",
+      "titleZh": "俯臥",
+      "purpose": "Posterior body surface, back and hip examination.",
+      "status": "planned"
+    },
+    {
+      "id": "seated-examination",
+      "title": "Seated examination",
+      "titleZh": "坐姿檢查",
+      "purpose": "Upper limb strength and selected hip/knee tests.",
+      "status": "planned"
+    },
+    {
+      "id": "shoulder-abduction-test",
+      "title": "Shoulder abduction test position",
+      "titleZh": "肩外展肌力檢查姿勢",
+      "clinicalMovementId": "shoulder-abduction",
+      "status": "requires-rig-and-clinical-review"
+    },
+    {
+      "id": "elbow-flexion-test",
+      "title": "Elbow flexion test position",
+      "titleZh": "肘屈曲肌力檢查姿勢",
+      "clinicalMovementId": "elbow-flexion",
+      "status": "requires-rig-and-clinical-review"
+    },
+    {
+      "id": "elbow-extension-test",
+      "title": "Elbow extension test position",
+      "titleZh": "肘伸展肌力檢查姿勢",
+      "clinicalMovementId": "elbow-extension",
+      "status": "requires-rig-and-clinical-review"
+    },
+    {
+      "id": "finger-abduction-test",
+      "title": "Finger abduction test position",
+      "titleZh": "手指外展肌力檢查姿勢",
+      "clinicalMovementId": "finger-abduction",
+      "status": "requires-rig-and-clinical-review"
+    },
+    {
+      "id": "hip-flexion-test",
+      "title": "Hip flexion test position",
+      "titleZh": "髖屈曲肌力檢查姿勢",
+      "clinicalMovementId": "hip-flexion",
+      "status": "requires-rig-and-clinical-review"
+    },
+    {
+      "id": "knee-extension-test",
+      "title": "Knee extension test position",
+      "titleZh": "膝伸展肌力檢查姿勢",
+      "clinicalMovementId": "knee-extension",
+      "status": "requires-rig-and-clinical-review"
+    },
+    {
+      "id": "ankle-dorsiflexion-test",
+      "title": "Ankle dorsiflexion test position",
+      "titleZh": "踝背屈肌力檢查姿勢",
+      "clinicalMovementId": "ankle-dorsiflexion",
+      "status": "requires-rig-and-clinical-review"
+    },
+    {
+      "id": "single-leg-heel-raise",
+      "title": "Single-leg heel raise",
+      "titleZh": "單腳提踵",
+      "purpose": "Functional plantarflexion/S1–S2 teaching view; balance and endurance must be disclosed.",
+      "clinicalMovementId": "ankle-plantarflexion",
+      "status": "requires-rig-and-clinical-review"
+    }
+  ],
+  "implementationSequence": [
+    "Build a verified skeleton and joint hierarchy with anatomical pivot coordinates.",
+    "Segment the existing static meshes into bone, muscle, tendon, skin, nerve and vessel structures while retaining stable FMA/source IDs.",
+    "Attach each muscle to source-backed origin/insertion landmarks and represent muscles that cross multiple joints.",
+    "Create a skinning/deformation setup and visually validate every joint through the planned ROM.",
+    "Load a small set of source-backed clinical test poses; verify posture, stabilisation and resistance direction with qualified reviewers.",
+    "Add a timeline or sliders for controlled joint-angle editing only after rig integrity is reviewed."
+  ],
+  "clinicalUseDisclaimer": "The pose editor demonstrates anatomical configurations and examination positions for learning. It does not simulate patient-specific biomechanics, measure strength, replace clinician-administered examination, or diagnose nerve/muscle disorders."
+}

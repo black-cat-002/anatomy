@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "program": "Gross Anatomy Core",
+  "programZh": "大體解剖學核心",
+  "priority": "phase-1",
+  "navigationModel": "regional-first, systemic-overlay",
+  "status": "curriculum-plan-not-yet-textbook-page-verified",
+  "coreReferences": [
+    {
+      "sourceId": "grays-anatomy-for-students-2019-4e",
+      "role": "主文字依據：區域解剖、系統整合、臨床相關性"
+    },
+    {
+      "sourceId": "netter-atlas-human-anatomy-2014-6e",
+      "role": "視覺交叉核對：構造外觀、位置、方向與空間關係"
+    },
+    {
+      "sourceId": "rohen-yokochi-lutjen-drecoll-2016-8e",
+      "role": "標本交叉核對：真實形態、由淺入深、層次與切面"
+    }
+  ],
+  "crossCuttingLearningOutcomes": [
+    "解剖學姿勢、方向、平面、軸線與運動術語",
+    "表面解剖與可觸知標誌",
+    "骨、關節、韌帶與肌肉附著關係",
+    "肌肉起點、止點、動作、神經支配與血液供應",
+    "動脈、靜脈、淋巴與周圍神經的路徑和分布",
+    "器官的外形、分部、腔室、鄰接、固定與筋膜關係",
+    "區域邊界、內容物、通道、間隙與層次",
+    "可用來源支持的 CT/MRI/斷面解剖方向"
+  ],
+  "regions": [
+    {
+      "id": "general-anatomy",
+      "label": "General Anatomy",
+      "sequence": 1,
+      "topics": [
+        "anatomical-position",
+        "planes-directions-movements",
+        "surface-landmarks",
+        "osteology",
+        "arthrology",
+        "myology",
+        "fascia-and-connective-tissue"
+      ],
+      "labelZh": "一般解剖學"
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "sequence": 2,
+      "topics": [
+        "vertebral-column",
+        "vertebral-joints-ligaments",
+        "back-muscle-layers",
+        "spinal-canal",
+        "spinal-cord-topography"
+      ],
+      "labelZh": "背部"
+    },
+    {
+      "id": "thorax",
+      "label": "Thorax",
+      "sequence": 3,
+      "topics": [
+        "thoracic-wall",
+        "intercostal-spaces",
+        "diaphragm",
+        "pleura",
+        "lungs-and-bronchial-tree",
+        "mediastinum",
+        "heart-and-pericardium",
+        "great-vessels"
+      ],
+      "labelZh": "胸部"
+    },
+    {
+      "id": "abdomen",
+      "label": "Abdomen",
+      "sequence": 4,
+      "topics": [
+        "abdominal-wall",
+        "peritoneum-and-spaces",
+        "gastrointestinal-tract",
+        "liver-and-biliary-tree",
+        "pancreas",
+        "spleen",
+        "abdominal-vessels",
+        "autonomic-relations"
+      ],
+      "labelZh": "腹部"
+    },
+    {
+      "id": "pelvis-perineum",
+      "label": "Pelvis and Perineum",
+      "sequence": 5,
+      "topics": [
+        "pelvic-walls",
+        "pelvic-floor",
+        "pelvic-viscera",
+        "pelvic-vessels-and-nerves",
+        "perineal-compartments",
+        "external-genital-structures"
+      ],
+      "labelZh": "骨盆與會陰"
+    },
+    {
+      "id": "lower-limb",
+      "label": "Lower Limb",
+      "sequence": 6,
+      "topics": [
+        "hip-and-gluteal-region",
+        "thigh-compartments",
+        "knee",
+        "leg-compartments",
+        "ankle-and-foot",
+        "lower-limb-joints",
+        "lower-limb-vessels-and-nerves",
+        "surface-anatomy"
+      ],
+      "labelZh": "下肢"
+    },
+    {
+      "id": "upper-limb",
+      "label": "Upper Limb",
+      "sequence": 7,
+      "topics": [
+        "pectoral-and-axillary-regions",
+        "shoulder",
+        "arm",
+        "elbow",
+        "forearm-compartments",
+        "wrist-and-hand",
+        "upper-limb-joints",
+        "brachial-plexus-and-peripheral-nerves",
+        "surface-anatomy"
+      ],
+      "labelZh": "上肢"
+    },
+    {
+      "id": "head-neck",
+      "label": "Head and Neck",
+      "sequence": 8,
+      "topics": [
+        "skull-and-foramina",
+        "face-and-scalp",
+        "orbit",
+        "nasal-and-oral-cavities",
+        "pharynx-and-larynx",
+        "cervical-fascia-and-spaces",
+        "major-glands",
+        "head-neck-vessels-and-nerves"
+      ],
+      "labelZh": "頭頸部"
+    }
+  ],
+  "systemOverlays": [
+    "skeletal",
+    "articular-ligamentous",
+    "muscular",
+    "cardiac",
+    "arterial",
+    "venous",
+    "lymphatic",
+    "respiratory",
+    "digestive",
+    "urinary",
+    "reproductive",
+    "endocrine",
+    "nervous-introductory",
+    "integumentary",
+    "connective"
+  ],
+  "deferredAdvancedModules": [
+    {
+      "id": "advanced-neuroanatomy",
+      "label": "Advanced Neuroanatomy",
+      "status": "deferred-until-specialist-textbook-selected-and-verified",
+      "note": "Gray's Anatomy for Students 4e 的 Neuroanatomy Essentials 僅作初階內容參考；待核心大體解剖穩定後，另選專門神經解剖教材、核對版權與版本。",
+      "labelZh": "進階神經解剖學"
+    }
+  ],
+  "qualityGate": {
+    "states": [
+      "draft",
+      "single-source-provisional",
+      "cross-checked",
+      "expert-reviewed",
+      "conflict"
+    ],
+    "minimumSourcesForCoreFacts": 2,
+    "expertReviewedRequires": "合格解剖學專業人員實際覆核",
+    "neverInferFromMeshName": "BodyParts3D 名稱與 FMA ID 是模型索引，不代表功能、位置或臨床解說已驗證"
+  },
+  "sourceCrosswalk": {
+    "gray4e": {
+      "publisher": "Elsevier",
+      "regionalChapters": [
+        "The Body",
+        "Back",
+        "Thorax",
+        "Abdomen",
+        "Pelvis/Perineum",
+        "Lower Limb",
+        "Upper Limb",
+        "Head and Neck"
+      ],
+      "systemicEbookChapters": [
+        "Cardiovascular System",
+        "Respiratory System",
+        "Gastrointestinal System",
+        "Urogenital System",
+        "Lymphatic System",
+        "Nervous System"
+      ],
+      "eOnlyBonusChapter": "Neuroanatomy Essentials",
+      "sourceUrl": "https://shop.elsevier.com/books/grays-anatomy-for-students/drake/978-0-323-39304-1"
+    },
+    "netter6e": {
+      "publisher": "Elsevier",
+      "regionalSections": [
+        {
+          "name": "Head and Neck",
+          "startPage": 1
+        },
+        {
+          "name": "Back and Spinal Cord",
+          "startPage": 149
+        },
+        {
+          "name": "Thorax",
+          "startPage": 175
+        },
+        {
+          "name": "Abdomen",
+          "startPage": 240
+        },
+        {
+          "name": "Pelvis and Perineum",
+          "startPage": 331
+        },
+        {
+          "name": "Upper Limb",
+          "startPage": 400
+        },
+        {
+          "name": "Lower Limb",
+          "startPage": 469
+        },
+        {
+          "name": "Cross-Sectional Anatomy",
+          "startPage": 532
+        }
+      ],
+      "sourceUrl": "https://shop.elsevier.com/books/atlas-of-human-anatomy/netter/978-1-4557-0418-7"
+    },
+    "rohen8e": {
+      "publisher": "Wolters Kluwer / LWW",
+      "regionalSections": [
+        {
+          "name": "General Anatomy",
+          "startPage": 1
+        },
+        {
+          "name": "Head and Neck",
+          "startPage": 19
+        },
+        {
+          "name": "Trunk",
+          "startPage": 189
+        },
+        {
+          "name": "Thoracic Organs",
+          "startPage": 251
+        },
+        {
+          "name": "Abdominal Organs",
+          "startPage": 299
+        },
+        {
+          "name": "Retroperitoneal Organs",
+          "startPage": 333
+        },
+        {
+          "name": "Upper Limb",
+          "startPage": 380
+        },
+        {
+          "name": "Lower Limb",
+          "startPage": 446
+        }
+      ],
+      "sourceUrl": "https://assets.contenthub.wolterskluwer.com/api/public/content/f5994f08335549029405a8044655a51d"
+    }
+  },
+  "referencesVerificationDate": "2026-12-06",
+  "neuroanatomySelection": {
+    "status": "deferred",
+    "candidateShortlist": [
+      {
+        "sourceId": "blumenfeld-neuroanatomy-through-clinical-cases-2022-3e",
+        "role": "broad clinical localization and pathway teaching"
+      },
+      {
+        "sourceId": "waxman-clinical-neuroanatomy-2024-30e",
+        "role": "concise visual clinical companion"
+      }
+    ],
+    "terminologyStandardSourceId": "fipat-terminologia-neuroanatomica-2017",
+    "decision": "Select specialist textbook only after gross anatomy curriculum and source cross-check are stable."
+  },
+  "terminologyOrder": {
+    "primary": "English anatomical terminology",
+    "secondary": "Traditional Chinese (zh-Hant)",
+    "tertiary": "Latin term only when verified"
+  }
+}

@@ -72,7 +72,7 @@ a { color: inherit; text-decoration: none; }
 .layer-row:hover { background: #f8faf7; border-color: #eef2ec; }
 .layer-icon { width: 29px; height: 29px; flex: 0 0 29px; display: grid; place-items: center; color: var(--system-color); background: color-mix(in srgb, var(--system-color) 13%, white); border-radius: 7px; }
 .layer-copy { flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.layer-copy strong { font-size: 11px; color: #35423d; font-weight: 700; }
+.layer-copy strong { font-size: 11px; color: #35423d; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
 .layer-copy small { font-family: var(--mono); font-size: 8px; color: #a2ada6; letter-spacing: .08em; }
 .visibility-toggle { width: 24px; height: 24px; display: grid; place-items: center; color: #c2cbc4; }
 .layer-row.is-on .visibility-toggle { color: #658a4a; }
@@ -83,7 +83,7 @@ a { color: inherit; text-decoration: none; }
 .structure-item:hover, .structure-item.selected { background: #f1f6ee; }
 .structure-dot { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; }
 .structure-item > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.structure-item strong { color: #384740; font-size: 10px; font-weight: 700; }
+.structure-item strong { color: #384740; font-size: 10px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
 .structure-item small { color: #9ba69f; font-size: 8px; font-family: var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .structure-arrow { color: #9eaaa1; font-size: 12px; opacity: 0; }
 .structure-item:hover .structure-arrow, .structure-item.selected .structure-arrow { opacity: 1; }
@@ -125,6 +125,9 @@ a { color: inherit; text-decoration: none; }
 .canvas-hint { z-index: 2; position: absolute; left: 50%; transform: translateX(-50%); bottom: 15px; border: 1px solid rgba(214,223,215,.9); background: rgba(255,255,255,.75); backdrop-filter: blur(6px); border-radius: 30px; color: #88968e; font-size: 8px; padding: 7px 11px; display: flex; align-items: center; gap: 7px; white-space: nowrap; pointer-events: none; }
 .canvas-hint svg { color: #78926a; }
 .canvas-hint span { color: #c3ccc4; }
+.picked-structure-label { position: absolute; z-index: 4; max-width: 190px; padding: 8px 11px; border: 1px solid rgba(190,207,188,.95); border-radius: 8px; background: rgba(255,255,255,.94); box-shadow: 0 5px 18px rgba(44,67,49,.13); backdrop-filter: blur(8px); pointer-events: none; display: flex; flex-direction: column; gap: 3px; }
+.picked-structure-label strong { color: #263b31; font-size: 11px; font-weight: 800; line-height: 1.35; }
+.picked-structure-label small { color: #7c8b81; font-family: var(--mono); font-size: 8px; line-height: 1.35; }
 .orientation-cube { position: absolute; bottom: 17px; right: 18px; display: flex; flex-direction: column; align-items: center; gap: 5px; pointer-events: none; }
 .cube-face { width: 28px; height: 28px; display: grid; place-items: center; color: #53694f; background: #fff; border: 1px solid #d9e2d8; box-shadow: 0 2px 7px rgba(42,61,48,.07); font-size: 10px; border-radius: 5px; }
 .orientation-cube small { font-family: var(--mono); color: #a0aaa2; font-size: 6px; letter-spacing: .1em; }
@@ -162,7 +165,7 @@ a { color: inherit; text-decoration: none; }
 .selected-kicker { color: #9ca9a0; font-family: var(--mono); font-size: 8px; letter-spacing: .12em; display: flex; align-items: center; gap: 7px; margin-top: 27px; }
 .selected-dot { width: 6px; height: 6px; border-radius: 50%; }
 .selected-name { margin: 8px 0 13px; }
-.selected-name h3 { margin: 0; color: #1e302d; font-size: 24px; letter-spacing: -.06em; font-weight: 800; }
+.selected-name h3 { margin: 0; color: #1e302d; font-size: 24px; line-height: 1.16; letter-spacing: -.035em; font-weight: 800; overflow-wrap: anywhere; }
 .selected-name p { margin: 4px 0 0; color: #8b9a91; font-family: var(--mono); font-size: 10px; }
 .anatomy-illustration { height: 174px; position: relative; overflow: hidden; background: #f2f5f1; border: 1px solid #e9eee8; border-radius: 8px; display: flex; justify-content: center; align-items: center; }
 .illustration-grid { position: absolute; inset: 0; opacity: .45; background-image: linear-gradient(to right, #e0e7df 1px, transparent 1px), linear-gradient(to bottom, #e0e7df 1px, transparent 1px); background-size: 20px 20px; mask-image: linear-gradient(to bottom, transparent, black 22%, black 75%, transparent); }
@@ -188,6 +191,16 @@ a { color: inherit; text-decoration: none; }
 .verified-state { color: #75945f !important; display: flex; align-items: center; gap: 4px; }
 .detail-action { width: 100%; margin-top: 11px; border: 1px solid #dfe8da; height: 35px; border-radius: 6px; background: #f8fbf6; color: #65824f; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 9px; }
 .detail-action:hover { background: #eef6e8; }
+.visibility-block > .detail-action { margin-top: 10px; }
+.hidden-structures-heading { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
+.hidden-structures-heading > button { border: 1px solid #e3eae0; border-radius: 5px; padding: 4px 7px; background: #fff; color: #68815c; font-size: 8px; white-space: nowrap; }
+.hidden-structures-list { display: flex; flex-direction: column; gap: 5px; margin-top: 9px; }
+.hidden-structure-row { display: flex; align-items: center; gap: 8px; border: 1px solid #edf1eb; border-radius: 6px; padding: 7px 8px; }
+.hidden-structure-copy { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.hidden-structure-copy strong { color: #46594d; font-size: 9px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hidden-structure-copy small { color: #9aa59d; font-family: var(--mono); font-size: 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hidden-structure-row > button { width: 27px; height: 27px; flex: 0 0 27px; display: grid; place-items: center; border: 1px solid #e5ece2; border-radius: 5px; background: #f8fbf6; color: #68845b; }
+.hidden-structures-heading > button:hover, .hidden-structure-row > button:hover { background: #edf5e7; }
 .medical-note { margin-top: 13px; display: flex; align-items: flex-start; gap: 7px; color: #a2ada4; font-size: 8px; line-height: 1.55; }
 .medical-note svg { color: #9ab587; flex: 0 0 auto; }
 .mobile-bottom-nav { display: none; }

@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "status": "roadmap-and-source-audit",
+  "purpose": "Represent distinct reference models by sex-related anatomy, actual source donor age, developmental stage, body-surface coverage and licence. Never infer a complete male/female/child model from an incomplete subset.",
+  "uiProfileFields": [
+    "profileId",
+    "displayName",
+    "displayNameZh",
+    "displayNameEn",
+    "sexRelatedAnatomyScope",
+    "ageYears",
+    "developmentalStage",
+    "heightCm",
+    "weightKg",
+    "donorOrReferenceDescription",
+    "sourceIds",
+    "anatomyCoverage",
+    "skinSurfaceCoverage",
+    "segmentationLevel",
+    "licenceStatus",
+    "limitations",
+    "reviewStatus"
+  ],
+  "ageBandsForNavigation": [
+    {
+      "id": "newborn",
+      "label": "Newborn",
+      "range": "出生至28日",
+      "note": "需要真正新生兒影像/分割資料；不可用成人縮放代替",
+      "labelZh": "新生兒"
+    },
+    {
+      "id": "infant",
+      "label": "Infant",
+      "range": "29日至1歲",
+      "note": "獨立體表比例、骨骼及器官成熟度需有來源",
+      "labelZh": "嬰兒"
+    },
+    {
+      "id": "toddler",
+      "label": "Toddler",
+      "range": "1至3歲",
+      "note": "若沒有直接模型，清楚標示資料缺口",
+      "labelZh": "幼兒"
+    },
+    {
+      "id": "child",
+      "label": "Child",
+      "range": "3至12歲",
+      "note": "應盡量有男女參考；發育中骨骼和器官不可只作成人縮放",
+      "labelZh": "兒童"
+    },
+    {
+      "id": "adolescent",
+      "label": "Adolescent",
+      "range": "10至19歲",
+      "note": "與兒童年齡區間有意重疊，因青春期成熟差異大；具體模型顯示實際年齡",
+      "labelZh": "青少年"
+    },
+    {
+      "id": "adult",
+      "label": "Adult",
+      "range": "20至64歲",
+      "note": "成人參考模型仍需註明實際 donor age、身高、體型及資料限制",
+      "labelZh": "成年人"
+    },
+    {
+      "id": "older-adult",
+      "label": "Older Adult",
+      "range": "65歲以上",
+      "note": "若只找到單一高齡 donor，標記為個別參考，不宣稱代表全體",
+      "labelZh": "高齡成人"
+    }
+  ],
+  "profiles": [
+    {
+      "profileId": "adult-male-bodyparts3d-4",
+      "displayNameZh": "成年男性參考模型",
+      "displayNameEn": "Adult male reference",
+      "sexRelatedAnatomyScope": "male reference anatomy",
+      "ageYears": null,
+      "developmentalStage": "adult",
+      "sourceIds": [
+        "bodyparts3d-4.0-dbcls"
+      ],
+      "anatomyCoverage": "現在已有的主要 3D 模型；2,234 source meshes / 3,432 concepts / 15 systems",
+      "skinSurfaceCoverage": "現有 integumentary mesh coverage is limited; not yet approved as the complete external surface anatomy shell",
+      "segmentationLevel": "individually selectable source meshes and FMA concepts",
+      "licenceStatus": "CC BY 4.0 with attribution",
+      "limitations": [
+        "Adult male reference model only",
+        "Do not imply coverage of female or pediatric anatomical variation",
+        "Do not imply a complete full-body skin shell"
+      ],
+      "reviewStatus": "current-model",
+      "displayName": "Adult male reference"
+    },
+    {
+      "profileId": "adult-female-visible-human-hra",
+      "displayNameZh": "成年女性參考模型（建置候選）",
+      "displayNameEn": "Adult female reference candidate",
+      "sexRelatedAnatomyScope": "female donor-derived adult organs and cross-sections",
+      "ageYears": 59,
+      "developmentalStage": "adult",
+      "sourceIds": [
+        "nih-visible-human-project-adult-male-female",
+        "hubmap-hra-3d-reference-object-library-v1.2"
+      ],
+      "anatomyCoverage": "NLM Visible Female cross-sectional images plus HRA female expert-approved reference organs; not yet a complete named-mesh whole-body model in this project",
+      "skinSurfaceCoverage": "HRA provides female skin and integumentary tissue reference objects, not a complete external whole-body skin shell; full surface reconstruction remains a separate segmentation task",
+      "segmentationLevel": "HRA organ objects plus future project-specific segmentation of NLM image volumes",
+      "licenceStatus": "NLM image dataset public domain under NLM terms; HRA reference objects CC BY 4.0 with attribution",
+      "limitations": [
+        "Reference is a single 59-year-old female donor, not a representative statistical average",
+        "HRA object library does not provide a complete female body with all muscles and bones",
+        "Need explicit reconstruction, nomenclature alignment and expert review"
+      ],
+      "reviewStatus": "planned-source-verified",
+      "displayName": "Adult female reference candidate"
+    },
+    {
+      "profileId": "child-male-six-itis-candidate",
+      "displayNameZh": "6歲男童參考模型（授權待確認）",
+      "displayNameEn": "Six-year-old male child candidate",
+      "sexRelatedAnatomyScope": "male child reference",
+      "ageYears": 6,
+      "developmentalStage": "child",
+      "sourceIds": [
+        "itis-virtual-family-v2-child-and-adult-models"
+      ],
+      "anatomyCoverage": "IT'IS Thelonious V2.0 lists 22 tissue groups",
+      "skinSurfaceCoverage": "whole-body skin-only shell is listed",
+      "segmentationLevel": "22 grouped tissues, not individual named structures like BodyParts3D",
+      "licenceStatus": "not cleared: 2024 licence prohibits redistribution of original or derivative model data",
+      "limitations": [
+        "Do not bundle, host or redistribute in this web app without a new written licence",
+        "22 tissue groups are less detailed than separately named muscles, nerves and vessels"
+      ],
+      "reviewStatus": "restricted-candidate",
+      "displayName": "Six-year-old male child candidate"
+    },
+    {
+      "profileId": "child-female-eleven-itis-candidate",
+      "displayNameZh": "11歲女童參考模型（授權待確認）",
+      "displayNameEn": "Eleven-year-old female child candidate",
+      "sexRelatedAnatomyScope": "female child reference",
+      "ageYears": 11,
+      "developmentalStage": "child",
+      "sourceIds": [
+        "itis-virtual-family-v2-child-and-adult-models"
+      ],
+      "anatomyCoverage": "IT'IS Billie V2.0 lists 22 tissue groups",
+      "skinSurfaceCoverage": "whole-body skin-only shell is listed",
+      "segmentationLevel": "22 grouped tissues, not individual named structures like BodyParts3D",
+      "licenceStatus": "not cleared: 2024 licence prohibits redistribution of original or derivative model data",
+      "limitations": [
+        "Do not bundle, host or redistribute in this web app without a new written licence",
+        "22 tissue groups are less detailed than separately named muscles, nerves and vessels"
+      ],
+      "reviewStatus": "restricted-candidate",
+      "displayName": "Eleven-year-old female child candidate"
+    },
+    {
+      "profileId": "pediatric-xcat-candidate",
+      "displayNameZh": "兒童年齡分層模型（XCAT 候選）",
+      "displayNameEn": "Pediatric reference age series candidate",
+      "sexRelatedAnatomyScope": "male and female reference models",
+      "ageYears": null,
+      "developmentalStage": "newborn-to-adolescent",
+      "sourceIds": [
+        "duke-xcat-pediatric-and-adult-anatomy-files"
+      ],
+      "anatomyCoverage": "Duke CVIT lists ICRP male/female reference models for newborn, 1, 5, 10 and 15 years and 58 additional pediatric models from 2–18",
+      "skinSurfaceCoverage": "model dataset format can include 3D geometry; exact external shell segmentation and per-model contents need inspection",
+      "segmentationLevel": "depends on model and licensed files",
+      "licenceStatus": "request-access and licensing review required",
+      "limitations": [
+        "Not publicly downloadable under a confirmed open licence",
+        "Cannot be incorporated until provider approves app distribution and conversion"
+      ],
+      "reviewStatus": "restricted-candidate",
+      "displayName": "Pediatric reference age series candidate"
+    },
+    {
+      "profileId": "older-adult-itis-glenn-candidate",
+      "displayNameZh": "84歲男性高齡參考模型（授權待確認）",
+      "displayNameEn": "Older adult male candidate",
+      "sexRelatedAnatomyScope": "male older-adult reference",
+      "ageYears": 84,
+      "developmentalStage": "older-adult",
+      "sourceIds": [
+        "itis-virtual-family-v2-child-and-adult-models"
+      ],
+      "anatomyCoverage": "IT'IS Glenn model listed in current Virtual Population inventory; model version/format differs from V2 child/adult family",
+      "skinSurfaceCoverage": "requires per-version inspection",
+      "segmentationLevel": "V3/V4 high detail is Sim4Life-specific; export to web format is not supported by provider",
+      "licenceStatus": "not cleared for web redistribution",
+      "limitations": [
+        "Do not include until a compatible license/export path is approved",
+        "One donor/reference model is not a population average"
+      ],
+      "reviewStatus": "restricted-candidate",
+      "displayName": "Older adult male candidate"
+    }
+  ],
+  "skinAndSurfaceAnatomy": {
+    "priority": "phase-1-core",
+    "designPrinciples": [
+      "Keep the external skin surface as a separate selectable/hideable shell from internal organs and muscle meshes.",
+      "Distinguish skin proper (epidermis and dermis) from hypodermis/subcutaneous tissue; do not label all superficial fat as skin.",
+      "Build a surface mode that shows bony landmarks, tendons, muscle contours, palpable pulses and surface projections only when their coordinates are sourced and reviewed.",
+      "Support both a skin-on surface anatomy mode and a layer-by-layer dissection mode.",
+      "Record model sex-related anatomy, actual donor age and body-size metadata; do not generalize the shape of one donor to all people.",
+      "Do not use a procedural human figure as evidence for clinical surface landmark placement."
+    ],
+    "layers": [
+      {
+        "id": "external-skin-shell",
+        "label": "外部皮膚表面",
+        "description": "Full-body skin contour and surface form; must be sourced from a documented whole-body shell or reconstructed from the NLM source volumes."
+      },
+      {
+        "id": "skin-proper",
+        "label": "皮膚（表皮與真皮）",
+        "description": "Skin tissue layer; use sex-specific HRA reference objects where applicable, while noting object coverage is not full-body shell."
+      },
+      {
+        "id": "subcutaneous-tissue",
+        "label": "皮下組織／皮下脂肪",
+        "description": "Distinct from skin proper; includes HRA sex-specific subcutaneous adipose reference objects where their scope matches."
+      },
+      {
+        "id": "superficial-fascia",
+        "label": "淺筋膜",
+        "description": "Independent layer where segmentation/reference data support it."
+      },
+      {
+        "id": "deep-fascia",
+        "label": "深筋膜",
+        "description": "Independent fascia layer where available."
+      },
+      {
+        "id": "muscle",
+        "label": "肌肉",
+        "description": "Individually hideable muscles and muscle compartments."
+      },
+      {
+        "id": "skeleton",
+        "label": "骨骼與可觸知骨性標誌",
+        "description": "Underlying bony landmarks remain selectable when skin is hidden."
+      }
+    ],
+    "surfaceLandmarkExamplesToMapAndReview": [
+      "sternal angle and xiphoid process",
+      "jugular notch and clavicle",
+      "acromion and scapular spine",
+      "vertebral spinous processes",
+      "iliac crest and anterior superior iliac spine",
+      "pubic symphysis",
+      "patella and tibial tuberosity",
+      "medial and lateral malleoli",
+      "major surface projections of organs and major vessels"
+    ],
+    "accuracyRequirement": "Each landmark has a coordinate source, anatomical reference, named region, body profile compatibility and human review state. Use adult/child/sex-specific coordinates when the body profile differs."
+  },
+  "selectionPolicy": {
+    "sexProfileSwitching": "Do not offer female/child profile options until a distinct source-backed model is loaded. Do not relabel or proportionally rescale the current male body.",
+    "ageProfileSwitching": "Show actual reference age, source cohort and limitations for every model. Never interpolate developmental anatomy from an adult model and label it as pediatric.",
+    "coverageDisclosure": "A composite model must explicitly state which structures come from which source; if only reproductive organs differ, do not describe the entire body model as a validated female body."
+  },
+  "terminologyOrder": {
+    "primary": "English anatomical and clinical terminology",
+    "secondary": "Traditional Chinese (zh-Hant)",
+    "latin": "Use verified Latin nomenclature as an additional field"
+  }
+}

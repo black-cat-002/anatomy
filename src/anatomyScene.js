@@ -55,16 +55,7 @@ export function createAnatomyScene(container, callbacks = {}) {
   rim.position.set(-5, 4, -6);
   scene.add(rim);
 
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(6.7, 64), new THREE.MeshStandardMaterial({ color: '#e7ece7', roughness: 0.96 }));
-  floor.rotation.x = -Math.PI / 2;
-  floor.position.y = -0.08;
-  floor.receiveShadow = true;
-  scene.add(floor);
-  const grid = new THREE.GridHelper(12, 24, '#cbd4cd', '#dce3dd');
-  grid.position.y = -0.065;
-  grid.material.transparent = true;
-  grid.material.opacity = 0.36;
-  scene.add(grid);
+  // No ground plane or grid in the fallback preview either.
 
   const systemGroups = {};
   Object.keys(SYSTEMS).forEach((id) => {
@@ -219,9 +210,11 @@ export function createAnatomyScene(container, callbacks = {}) {
     const info = object?.userData?.structureKey ? MODEL_STRUCTURE_INFO[object.userData.structureKey] : null;
     const label = object?.userData?.label || object?.name || '未選取結構';
     callbacks.onSelect?.({
-      name: info?.name || label,
-      latin: info?.latin || 'Imported structure',
-      description: info?.description || '此模型物件尚未建立已審核的解剖學文字資料。請依資料結構新增名稱、區域、功能與來源頁碼。',
+      name: info?.name || (/^[\x00-\x7F]*$/.test(label) ? label : 'Anatomical preview structure'),
+      nameZh: info?.nameZh || (/^[\x00-\x7F]*$/.test(label) ? '' : label),
+      english: info?.english || info?.name || (/^[\x00-\x7F]*$/.test(label) ? label : 'Anatomical preview structure'),
+      latin: info?.latin || '',
+      description: info?.description || 'This preview object does not yet have reviewed anatomical content. / 此預覽構造尚未建立覆核過的解剖學內容。',
       region: info?.region || '依模型資料',
       system: object?.userData?.system || object?.parent?.name || 'imported',
       objectName: object?.name || label,

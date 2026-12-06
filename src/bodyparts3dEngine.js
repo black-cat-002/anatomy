@@ -24,12 +24,12 @@ const SYSTEM_LIST = [
   { id: 'lymphatic', label: '淋巴系統', en: 'Lymphatic', color: '#879f7c', description: '淋巴管回收組織液，淋巴器官參與免疫反應。' },
   { id: 'endocrine', label: '內分泌系統', en: 'Endocrine', color: '#c5a09a', description: '內分泌器官分泌激素以調節代謝、生長及生殖等過程。' },
   { id: 'reproductive', label: '生殖系統', en: 'Reproductive', color: '#bda098', description: '此資料集呈現男性生殖系統參考構造。' },
-  { id: 'integumentary', label: '體表', en: 'Body surface', color: '#ba9b7d', description: '體表提供外部解剖參考；此模型僅含有限的體表網格。' },
+  { id: 'integumentary', label: '皮膚與體表', en: 'Integumentary / surface', color: '#ba9b7d', description: '皮膚與體表屬大體解剖的重要外層；目前 BodyParts3D 參考模型僅有有限網格，尚不是完整全身皮膚外殼或經驗證的表面解剖模型。' },
   { id: 'connective', label: '結締組織', en: 'Connective tissue', color: '#aec3bb', description: '軟骨、韌帶及其他結締組織支持、連接與穩定構造。' },
 ];
 
 export const SYSTEMS = Object.fromEntries(SYSTEM_LIST.map((s) => [s.id, {
-  label: s.label, english: s.en, color: s.color, description: s.description
+  label: s.en, english: s.en, labelZh: s.label, color: s.color, description: s.description
 }]));
 
 const PREVIEW_ALIAS = {
@@ -113,21 +113,7 @@ function createDetailedScene(container, atlas, callbacks, initialVisibility) {
     rimLight.position.set(2, 2, -3);
     scene.add(rimLight);
 
-    const floor = new THREE.Mesh(
-      new THREE.CircleGeometry(2.3, 96),
-      new THREE.MeshStandardMaterial({ color: 0xe1e7e2, roughness: 1 })
-    );
-    floor.rotation.x = -Math.PI / 2;
-    floor.position.y = -0.025;
-    floor.receiveShadow = true;
-    scene.add(floor);
-
-    const platform = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.42, 0.45, 0.025, 96),
-      new THREE.MeshStandardMaterial({ color: 0xf4f5f2, metalness: 0.08, roughness: 0.7 })
-    );
-    platform.position.y = -0.015;
-    scene.add(platform);
+    // No floor plane or pedestal: keep anatomy unobstructed from every viewing angle.
 
     const partWidth = THREE.MathUtils.ceilPowerOfTwo(atlas.parts.length);
     const partState = new Float32Array(partWidth * 4);
@@ -152,6 +138,7 @@ function createDetailedScene(container, atlas, callbacks, initialVisibility) {
     const materials = [];
     const renderMeshes = [];
     const visibleSystems = new Set(initialVisibility);
+    const individuallyHiddenPartIds = new Set();
     const conceptById = new Map(atlas.concepts.map((concept) => [concept.id, concept]));
     const partIndexById = new Map(atlas.parts.map((part, index) => [part.id, index]));
     let activePartIndices = [];
@@ -218,7 +205,7 @@ varying float partSelected;
         partState[index * 4] = 0;
         partState[index * 4 + 1] = 0;
         partState[index * 4 + 2] = 0;
-        partState[index * 4 + 3] = visibleSystems.has(part.system) ? 1 : 0;
+        partState[index * 4 + 3] = visibleSystems.has(part.system) && !individuallyHiddenPartIds.has(part.id) ? 1 : 0;
       });
       partTexture.needsUpdate = true;
     };
@@ -231,16 +218,17 @@ varying float partSelected;
       selectionTexture.needsUpdate = true;
     };
 
-    const setSelected = (index) => {
+    const setSelected = (index, screenPosition = null) => {
       setSelectionIndices(index >= 0 ? [index] : []);
       if (index < 0) return;
       const part = atlas.parts[index];
       const concept = conceptById.get(part.conceptId);
       const zh = part.nameZh || concept?.nameZh || '';
-      const displayName = zh ? toTraditional(zh) : part.name;
+      const displayNameZh = zh ? toTraditional(zh) : '';
       callbacks.onSelect?.({
-        name: displayName,
-        latin: part.name,
+        name: part.name,
+        nameZh: displayNameZh,
+        latin: '',
         english: part.name,
         description: '這是 BodyParts3D 4.0 中可獨立選取的模型網格。這筆資料目前提供結構名稱與來源識別碼；位置、功能、肌肉起止點、神經支配與血液供應等解說，會待教科書交叉核對後補上。',
         region: '成年男性參考模型',
@@ -248,6 +236,9 @@ varying float partSelected;
         objectName: part.name,
         modelId: part.id,
         conceptId: part.conceptId,
+        selectionMode: 'part',
+        modelPartCount: concept?.elements?.length || 1,
+        screenPosition,
         reviewStatus: 'draft',
         sources: [],
         modelSource: 'BodyParts3D 4.0 · The Database Center for Life Science',
@@ -281,7 +272,7 @@ varying float partSelected;
           selectedIndex = i;
         }
       }
-      if (selectedIndex >= 0) setSelected(selectedIndex);
+      if (selectedIndex >= 0) setSelected(selectedIndex, { x: event.clientX - rect.left, y: event.clientY - rect.top });
     };
     renderer.domElement.addEventListener('pointerdown', onPointerDown);
     renderer.domElement.addEventListener('pointerup', onPointerUp);
@@ -430,11 +421,72 @@ varying float partSelected;
         if (disposed) return;
         callbacks.onLoading?.(true, '骨骼與肌肉模型已就緒，其餘系統正在背景載入');
 
+        const getHiddenStructures = () => {
+          const grouped = new Map();
+          individuallyHiddenPartIds.forEach((partId) => {
+            const index = partIndexById.get(partId);
+            if (index === undefined) return;
+            const part = atlas.parts[index];
+            const concept = conceptById.get(part.conceptId);
+            const key = part.conceptId || part.id;
+            if (!grouped.has(key)) {
+              grouped.set(key, {
+                key,
+                conceptId: part.conceptId || null,
+                name: concept?.name || part.name,
+                nameZh: toTraditional(concept?.nameZh || part.nameZh || concept?.name || part.name),
+                system: part.system,
+                partIds: []
+              });
+            }
+            grouped.get(key).partIds.push(part.id);
+          });
+          return [...grouped.values()];
+        };
+        const notifyVisibilityChange = () => callbacks.onVisibilityChange?.(getHiddenStructures());
+
         const api = {
+          setPartVisibility(partId, visible) {
+            const index = partIndexById.get(partId);
+            if (index === undefined) return false;
+            if (visible) individuallyHiddenPartIds.delete(partId);
+            else individuallyHiddenPartIds.add(partId);
+            const part = atlas.parts[index];
+            partState[index * 4 + 3] = visibleSystems.has(part.system) && !individuallyHiddenPartIds.has(partId) ? 1 : 0;
+            partTexture.needsUpdate = true;
+            if (!visible && activePartIndices.includes(index)) setSelected(-1);
+            notifyVisibilityChange();
+            return true;
+          },
+          setConceptVisibility(conceptId, visible) {
+            const concept = conceptById.get(conceptId);
+            if (!concept) return false;
+            concept.elements.forEach((partId) => {
+              const index = partIndexById.get(partId);
+              if (index === undefined) return;
+              if (visible) individuallyHiddenPartIds.delete(partId);
+              else individuallyHiddenPartIds.add(partId);
+              const part = atlas.parts[index];
+              partState[index * 4 + 3] = visibleSystems.has(part.system) && !individuallyHiddenPartIds.has(partId) ? 1 : 0;
+            });
+            partTexture.needsUpdate = true;
+            if (!visible && activePartIndices.some((index) => concept.elements.includes(atlas.parts[index]?.id))) setSelected(-1);
+            notifyVisibilityChange();
+            return true;
+          },
+          restoreAllHiddenParts() {
+            individuallyHiddenPartIds.clear();
+            atlas.parts.forEach((part, index) => {
+              partState[index * 4 + 3] = visibleSystems.has(part.system) ? 1 : 0;
+            });
+            partTexture.needsUpdate = true;
+            notifyVisibilityChange();
+          },
+          getHiddenStructures,
           setSystemVisibility(systemId, visible) {
             if (visible) visibleSystems.add(systemId); else visibleSystems.delete(systemId);
             atlas.parts.forEach((part, index) => {
-              if (part.system === systemId) partState[index * 4 + 3] = visible ? 1 : 0;
+              if (part.system === systemId) partState[index * 4 + 3] = visible && !individuallyHiddenPartIds.has(part.id) ? 1 : 0;
             });
             partTexture.needsUpdate = true;
             if (!visible && activePartIndices.some((index) => atlas.parts[index].system === systemId)) setSelected(-1);
