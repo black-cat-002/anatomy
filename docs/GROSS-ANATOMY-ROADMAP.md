@@ -2,51 +2,89 @@
 
 ## Mission
 
-The first major release is a medical-student-oriented **Gross Anatomy (大體／肉眼解剖學)** atlas. The curriculum is organized primarily by body region, with systemic overlays that can be toggled on and off. The platform is educational; it is not a clinical decision-support product.
+The first major release is a medical-student-oriented **Gross Anatomy (大體／肉眼解剖學)** atlas. The application should be structured **regional-first**, with systemic overlays that can be turned on/off. This follows the eight-region organization in *Gray's Anatomy for Students*, while cross-mapping the different but complementary sections in Netter and Rohen.
 
-## Core references and their roles
+## Web-verified core references (checked 2026-12-06)
 
-| Reference | Primary contribution | What it must not be used for |
-|---|---|---|
-| Netter, *Atlas of Human Anatomy*, 6e (2014) | Visual cross-check of gross anatomical relationships, regional views, landmarks, and spatial orientation | Reproducing, tracing, relabeling, cropping, or substantially redrawing protected Netter plates without a project-specific license |
-| Drake, Vogl & Mitchell, *Gray's Anatomy for Students*, 4e (2019) | Written conceptual framework for regional and systemic anatomy, functional context, and clinical correlations | Copying or translating substantial prose, diagrams, tables, questions, or page layouts |
-| Rohen, Yokochi & Lütjen-Drecoll, *Anatomy: A Photographic Atlas*, 8e (2016) | Real cadaveric appearance, dissection sequence, topographic/stratigraphic layers, and sectional imaging correlations | Publishing its PDF, photographs, plate reproductions, or substantial text without permission |
-| FIPAT Terminologia Anatomica 2 (TA2) | Preferred Latin nomenclature and term hierarchy baseline | Republishing or adapting the whole standard publication when the publication's CC BY-ND terms prohibit derivatives |
+### 1. Netter — *Atlas of Human Anatomy*, 6th edition
 
-Bibliographic, publication, and licensing records are maintained in `data/source-registry.json`. Only materials directly inspected or verified are marked as such. The Netter and Gray copyright pages from the user's own copies should still be checked before the corresponding textbook records are considered fully audited.
+- Author: Frank H. Netter
+- ISBN: 978-1-4557-0418-7
+- Publisher: Saunders / Elsevier
+- Elsevier product page: https://shop.elsevier.com/books/atlas-of-human-anatomy/netter/978-1-4557-0418-7
+- Public publisher contents are organized as: Head and Neck (starts p. 1); Back and Spinal Cord (p. 149); Thorax (p. 175); Abdomen (p. 240); Pelvis and Perineum (p. 331); Upper Limb (p. 400); Lower Limb (p. 469); Cross-Sectional Anatomy (p. 532).
+- Use: spatial and visual cross-check of topography, regional relationships, neurovascular corridors, and sectional anatomy.
+- **Rights:** Netter Collection images are rights-managed. Elsevier says a licence purchased for an illustration permits one use in one specific project; the image must be relicensed for another project unless a bulk licence covers the planned use. This app will not publish Netter plates unless the licence explicitly covers web/app distribution. Source: https://www.elsevier.support/netterimages/answer/how-do-i-obtain-a-copyright-or-license-for-a-netter-imageillustration
+
+### 2. Gray's — *Gray's Anatomy for Students*, 4th edition
+
+- Authors: Richard L. Drake, A. Wayne Vogl, Adam W. M. Mitchell
+- ISBN: 978-0-323-39304-1
+- Publisher: Elsevier; publication year 2019.
+- Publisher page: https://shop.elsevier.com/books/grays-anatomy-for-students/drake/978-0-323-39304-1
+- Its eight regional chapters are: The Body; Back; Thorax; Abdomen; Pelvis/Perineum; Lower Limb; Upper Limb; Head and Neck.
+- The eBook offers bonus systemic anatomy chapters: Cardiovascular, Respiratory, Gastrointestinal, Urogenital, Lymphatic, and Nervous systems.
+- **Important neuro detail:** the publisher identifies “Neuroanatomy Essentials” as an **e-only bonus chapter**. It is suitable for introductory orientation, not a substitute for a dedicated neuroanatomy text.
+- Use: main written framework for regional and systemic gross anatomy, clinical context, surface anatomy, and diagnostic image correlation.
+- Rights: treat text, figures, diagrams, tables and ancillary materials as protected; use original educational explanations and source citations instead of reproducing substantial material.
+
+### 3. Rohen, Yokochi & Lütjen-Drecoll — *Anatomy: A Photographic Atlas*, 8th edition
+
+- Authors: Johannes W. Rohen, Chihiro Yokochi, Elke Lütjen-Drecoll
+- Print eighth edition: 2016; ISBN 978-1-4511-9318-3 (also catalogued as 978-1-4963-0870-2 in another Wolters Kluwer print listing).
+- LWW 8e interactive eBook product listing: ISBN 978-1-4511-1443-0, dated 2019.
+- Institutional catalogue: https://iucat.iu.edu/catalog/15551269
+- Official Wolters Kluwer 9e-to-8e syllabus conversion guide: https://assets.contenthub.wolterskluwer.com/api/public/content/f5994f08335549029405a8044655a51d
+- Eighth-edition section starts: General Anatomy (p. 1); Head and Neck (p. 19); Trunk (p. 189); Thoracic Organs (p. 251); Abdominal Organs (p. 299); Retroperitoneal Organs (p. 333); Upper Limb (p. 380); Lower Limb (p. 446).
+- Use: cadaveric morphology, dissection layers, topographic relationships, vascular/nerve routes, and the appearance of real specimens.
+- Rights: use for factual cross-checking only; do not publish scanned pages, cadaver photographs, figures, or substantial text without permission.
+
+## Why this structure is correct for the project
+
+The three references have complementary rather than interchangeable roles:
+
+| Need | Primary reference contribution |
+|---|---|
+| Region structure and prose | Gray's 4e |
+| Visual spatial relationships and views | Netter 6e |
+| Real specimens, dissection layers and topographic sequence | Rohen 8e |
+| System-level cross-linking | Gray's bonus systemic chapters + Netter/Rohen regional views |
+| Cross-sectional orientation | Netter section 8 + Rohen sectional material + Gray's correlative images |
+
+The eight main app regions follow Gray's explicit regional chapter sequence. Netter and Rohen records keep their own section names and printed page references. **Do not pretend the books use identical order or granularity.** The data model should map their independently named sections onto a canonical application region.
 
 ## Phase 1 — Core gross anatomy
 
-The first phase covers the complete visible anatomy and its relations, not just isolated organs. Each region should expose:
+Each region must cover structures *and relationships*, not just isolated labels:
 - Surface landmarks and anatomical planes/directions
 - Bones, joints, and ligaments
-- Individual muscles and muscle compartments
+- Individual muscles, compartments, origins/insertions where supported
 - Arteries, veins, and major lymphatic pathways
-- Peripheral nerves and relevant plexuses
+- Peripheral nerves, roots, plexuses and relevant branches
 - Organs, cavities, fasciae, spaces, and serous membranes
 - Topographic relations, boundaries, contents, and clinically important passageways
-- Relevant sectional anatomy and imaging orientation, where source material supports it
+- Relevant sectional anatomy and image orientation, where the sources support it
 
-### Regional sequence
+### Regional sequence and source crosswalk
 
-1. **General anatomy and anatomical language** — anatomical position, planes, directions, movements, basic tissue/structure terminology, and introductory osteology, arthrology and myology.
-2. **Back** — vertebral column, joints, ligaments, back muscles, spinal canal, spinal cord relationships, and posterior surface/topography.
-3. **Thorax** — thoracic wall, intercostal spaces, diaphragm, pleura, lungs, tracheobronchial tree, mediastinum, heart, pericardium, and major vessels.
-4. **Abdomen** — abdominal wall, peritoneum and spaces, gastrointestinal tract, liver, gallbladder/biliary tree, pancreas, spleen, abdominal vessels, and autonomic relations.
-5. **Pelvis and perineum** — pelvic walls and floor, pelvic viscera, vascular and neural pathways, perineal compartments and external genital structures.
-6. **Lower limb** — hip, gluteal region, thigh compartments, knee, leg compartments, ankle, foot, joints, vessels, nerves, and surface anatomy.
-7. **Upper limb** — pectoral/axillary regions, shoulder, arm, elbow, forearm compartments, wrist, hand, joints, brachial plexus and peripheral nerve pathways.
-8. **Head and neck** — skull and foramina, face, scalp, orbit, nasal/oral cavities, pharynx, larynx, cervical fascia/spaces, major glands, vessels, cranial nerves, and regional relationships.
+1. **The Body / General Anatomy** — anatomical position, planes, directions, surface landmarks, introductory osteology, arthrology, myology, and organization of circulatory, lymphatic, and nervous systems. Gray's: The Body. Netter: regional terminology/topographic introductions within sections. Rohen: General Anatomy, pp. 1–18.
+2. **Back** — vertebral column, joints, ligaments, back muscle layers, vertebral canal, spinal cord topography. Gray's: Back. Netter: Back and Spinal Cord, starts p.149. Rohen: material is divided between Head and Neck / Trunk sections; map individual TOC entries, not a fabricated single chapter match.
+3. **Thorax** — thoracic wall, intercostal spaces, diaphragm, pleura, lungs, bronchial tree, mediastinum, heart, pericardium, and major vessels. Gray's: Thorax. Netter: Thorax, starts p.175. Rohen: Thoracic Organs, starts p.251, plus trunk material.
+4. **Abdomen** — abdominal wall, peritoneum/spaces, GI tract, liver, biliary tree, pancreas, spleen, abdominal vessels and innervation. Gray's: Abdomen. Netter: Abdomen, starts p.240. Rohen: Abdominal Organs, starts p.299.
+5. **Pelvis and Perineum** — pelvic walls/floor, pelvic viscera, pelvic vasculature and innervation, perineal compartments. Gray's: Pelvis/Perineum. Netter: Pelvis and Perineum, starts p.331. Rohen: relevant content is spread across Retroperitoneal Organs and Lower Limb; map by topic.
+6. **Lower Limb** — hip, gluteal region, thigh, knee, leg, ankle/foot, joints, vessels, nerves, and surface anatomy. Gray's: Lower Limb. Netter: Lower Limb, starts p.469. Rohen: Lower Limb, starts p.446.
+7. **Upper Limb** — pectoral/axillary regions, shoulder, arm, elbow, forearm, wrist, hand, joints, brachial plexus and peripheral nerves. Gray's: Upper Limb. Netter: Upper Limb, starts p.400. Rohen: Upper Limb, starts p.380.
+8. **Head and Neck** — skull/foramina, face, scalp, orbit, nasal/oral cavities, pharynx, larynx, cervical fascia/spaces, glands, vessels and cranial nerves. Gray's: Head and Neck. Netter: Head and Neck, starts p.1. Rohen: Head and Neck, starts p.19.
 
-This is the project's learning architecture, synthesized from the compatible regional organization of the references. Exact chapter and page mappings must be attached to each anatomy record only after the relevant edition has been inspected.
+Netter provides a separate Cross-Sectional Anatomy section starting p.532. Cross-sectional views should be attached across regions, rather than treated as a ninth body region.
 
 ## Phase 2 — Systemic cross-reference overlays
 
-The same structures can also be explored by system:
+Same canonical structure IDs must be discoverable by region and system:
 - Skeletal
 - Articular and ligamentous
 - Muscular
-- Cardiovascular (arteries, veins, heart)
+- Cardiovascular (heart, arteries, veins)
 - Lymphatic
 - Respiratory
 - Digestive
@@ -56,17 +94,21 @@ The same structures can also be explored by system:
 - Nervous (introductory structures only)
 - Integumentary and connective tissue
 
-An individual structure should be addressable by both region and system without duplicating its canonical identity.
+Gray's 4e publisher page explicitly lists separate eBook systemic chapters for cardiovascular, respiratory, gastrointestinal, urogenital, lymphatic, and nervous systems. These are an additional cross-reference, not a replacement for the regional framework.
 
 ## Phase 3 — Neuroanatomy specialist expansion (deferred)
 
-Advanced neuroanatomy is deliberately **not** a Phase 1 scope item. Gray's Anatomy for Students 4e has a concise Neuroanatomy Essentials chapter, which can support introductory orientation once its pages are reviewed. A dedicated neuroanatomy textbook is still to be selected and its edition/licensing verified before advanced content is developed.
+Advanced neuroanatomy remains **out of Phase 1**. Gray's 4e includes an e-only “Neuroanatomy Essentials” bonus chapter and a systemic nervous-system chapter; these can support introductory orientation only.
 
-Future neuroanatomy scope may include CNS regional anatomy, brainstem nuclei and tracts, spinal pathways, cranial nerve nuclei and courses, vascular territories, meninges/CSF spaces, functional pathways, and cross-sectional neuroimaging. These subjects remain deferred until the core gross anatomy dataset is stable and the specialist source is approved.
+Future textbook candidates, not yet selected:
+- **Hal Blumenfeld, *Neuroanatomy through Clinical Cases*, 3e** (ISBN 978-1-60535-962-5; Oxford/Sinauer). Strong candidate for pathways, neurologic examination, neuroradiology, clinical localization, brainstem/cranial nerves, cerebellum, basal ganglia and higher-order systems. NLM catalogue: https://www.ncbi.nlm.nih.gov/nlmcatalog/101761728 ; OUP resource page: https://learninglink.oup.com/access/blumenfeld3e
+- **Stephen G. Waxman, *Clinical Neuroanatomy*, 30e** (2024; ISBN 978-1-264-58362-1; McGraw Hill). Strong candidate as a concise visual clinical companion covering spinal cord, brain, functional systems, diagnostic aids and cases. Publisher: https://www.mheducation.com/highered/mhp/product/clinical-neuroanatomy-30th-edition.html
+
+The project should select a primary text plus a complementary reference only after the Gross Anatomy curriculum is stable and the user approves the specific editions. A separate terminology source exists: FIPAT *Terminologia Neuroanatomica* (2017), officially recognized by IFAA; it is a nomenclature standard, **not** a textbook. See https://ifaa.net/committees/anatomical-terminology-fipat/fipat-ifaa-terminologies/
 
 ## Knowledge record quality gates
 
-Every structure record should retain:
+Each structure record should retain:
 - Canonical internal ID
 - Taiwan Traditional Chinese name, English name, Latin term, synonyms
 - FIPAT term and source/version when applicable
@@ -78,19 +120,19 @@ Every structure record should retain:
 - For nerves: roots, course, branches, motor/sensory distribution
 - For vessels: origin, course, branches, territory, anastomoses
 - For organs: parts, surfaces, borders, relations, vessels, innervation
-- Source references with edition, chapter, printed page, and exactly what the source supports
+- Textbook source ID, edition, section/chapter, printed page, and what that source actually supports
 - Review status and documented discrepancies
 
 ### Review states
 
 `draft` → `single-source-provisional` → `cross-checked` → `expert-reviewed`
 
-If sources differ, use `conflict` and record the discrepancy. Do not silently blend conflicting descriptions. Mesh names from BodyParts3D are model metadata, not proof that the accompanying function or clinical text is correct.
+If sources differ, use `conflict` and record the discrepancy. Do not silently blend conflicting descriptions. Mesh names from BodyParts3D are model metadata, not proof that the accompanying functional or clinical text is correct.
 
 ## Accuracy policy
 
-- Use at least two independent textbook sources for core high-value factual records where possible.
-- Distinguish textbook-derived findings from model metadata, FIPAT naming, and general explanatory synthesis.
+- Use at least two independent textbook sources for high-value factual records where possible.
+- Distinguish textbook-derived findings from model metadata, FIPAT nomenclature, and general explanatory synthesis.
 - Do not mark records expert-reviewed without qualified human anatomy review.
-- Never make the app imply surgical or patient-specific precision from a generalized reference model.
+- Never imply surgical or patient-specific precision from a generalized reference model.
 - BodyParts3D 4.0 is an adult male reference dataset; document its scope and limitations visibly.
