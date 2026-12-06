@@ -4,21 +4,30 @@ import {
   Crosshair, Download, Eye, EyeOff, FileUp, Heart, Layers, Maximize2, Menu,
   RotateCcw, Search, ShieldCheck, Smartphone, Sparkles, X
 } from 'lucide-react';
-import { createAnatomyScene, SYSTEMS } from './anatomyScene.js';
-import { QUICK_STRUCTURES, REVIEW_STATUS_LABELS, CONTENT_SOURCES } from './anatomyContent.js';
+import { createAnatomyScene, SYSTEMS } from './bodyparts3dEngine.js';
+import { QUICK_STRUCTURES, REVIEW_STATUS_LABELS, CONTENT_SOURCES, translateBodyPartsTerm } from './anatomyContent.js';
 import './content-provenance.css';
 
-const INITIAL_LAYERS = Object.fromEntries(Object.keys(SYSTEMS).map((key) => [key, key === 'skeleton']));
+const INITIAL_LAYERS = Object.fromEntries(Object.keys(SYSTEMS).map((key) => [key, key === 'skeletal' || key === 'muscular']));
 
 
 
 const SYSTEM_ICONS = {
-  skeleton: Layers,
+  skeletal: Layers,
   muscular: Activity,
-  organs: Heart,
+  cardiac: Heart,
+  sensory: Eye,
+  arterial: ArrowDownUp,
+  venous: ArrowDownUp,
   nervous: Brain,
-  circulatory: ArrowDownUp,
-  other: Layers
+  respiratory: Activity,
+  digestive: Heart,
+  urinary: Activity,
+  lymphatic: Layers,
+  endocrine: Activity,
+  reproductive: Heart,
+  integumentary: Eye,
+  connective: Layers
 };
 
 export default function App() {
@@ -28,10 +37,11 @@ export default function App() {
   const fileInputRef = useRef(null);
   const searchInputRef = useRef(null);
   const [layers, setLayers] = useState(INITIAL_LAYERS);
+  const [atlasIndex, setAtlasIndex] = useState(null);
   const [selected, setSelected] = useState({
     name: '人體模型預覽', latin: 'Human anatomy preview',
-    description: '點選 3D 模型中的結構，查看名稱、位置與功能。這個內建人形為介面展示用的簡化示意；匯入 Z-Anatomy GLB 後即可操作正式模型。',
-    region: '全身', system: 'skeleton', reviewStatus: 'draft', sources: []
+    description: '點選 3D 模型中的獨立結構網格，查看中英文名稱與資料來源。這是 BodyParts3D 4.0 的成年男性參考模型；詳細功能與臨床關聯仍待教科書交叉核對。',
+    region: '全身', system: 'skeletal', reviewStatus: 'draft', sources: []
   });
   const [query, setQuery] = useState('');
   const [activeTab, setActiveTab] = useState('atlas');
@@ -81,29 +91,56 @@ export default function App() {
     let cancelled = false;
     const timer = window.setTimeout(async () => {
       try {
-        const loaded = await sceneRef.current?.loadManifest();
+        const loaded = await sceneRef.current?.loadBodyParts3D();
         if (loaded && !cancelled) {
-          setLayers(Object.fromEntries(Object.keys(SYSTEMS).map((key) => [key, true])));
-          setNotice('已載入 public/models 的解剖模型');
+          setAtlasIndex({ parts: loaded.parts, concepts: loaded.concepts });
+          setLayers(Object.fromEntries(Object.keys(SYSTEMS).map((key) => [key, key === 'skeletal' || key === 'muscular'])));
+          setNotice('BodyParts3D 4.0：2,234 個模型網格 · 15 個系統');
         }
       } catch (error) {
-        if (!cancelled) setNotice('使用內建預覽；模型清單尚未完成');
+        if (!cancelled) setNotice('完整 3D 模型暫時無法載入，保留預覽模型');
       }
-    }, 100);
+    }, 120);
     return () => { cancelled = true; window.clearTimeout(timer); };
   }, []);
 
+  const modelPartById = useMemo(() => new Map((atlasIndex?.parts || []).map((part) => [part.id, part])), [atlasIndex]);
+
   const filteredStructures = useMemo(() => {
     const term = query.trim().toLocaleLowerCase();
-    if (!term) return QUICK_STRUCTURES;
-    return QUICK_STRUCTURES.filter((item) => `${item.name} ${item.latin} ${item.english || ''} ${(item.synonyms || []).join(' ')} ${item.region}`.toLocaleLowerCase().includes(term));
-  }, [query]);
+    if (!term || !atlasIndex) {
+      if (!term) return QUICK_STRUCTURES;
+      return QUICK_STRUCTURES.filter((item) => `${item.name} ${item.latin} ${item.english || ''} ${(item.synonyms || []).join(' ')} ${item.region}`.toLocaleLowerCase().includes(term));
+    }
+    return atlasIndex.concepts
+      .filter((concept) => `${concept.name} ${concept.nameZh || ''} ${concept.id}`.toLocaleLowerCase().includes(term))
+      .slice(0, 100)
+      .map((concept) => {
+        const part = concept.elements.map((id) => modelPartById.get(id)).find(Boolean);
+        const name = translateBodyPartsTerm(concept.nameZh || '') || concept.name;
+        return {
+          key: concept.id,
+          name,
+          latin: concept.name,
+          english: concept.name,
+          system: part?.system || 'connective',
+          region: '全身解剖概念',
+          conceptId: concept.id,
+          objectName: concept.name,
+          description: `BodyParts3D 4.0 解剖概念，包含 ${concept.elements.length} 個獨立模型網格。功能與臨床解說待教科書交叉核對。`,
+          reviewStatus: 'draft',
+          modelSource: 'BodyParts3D 4.0'
+        };
+      });
+  }, [query, atlasIndex, modelPartById]);
 
   const toggleLayer = (key) => setLayers((current) => ({ ...current, [key]: !current[key] }));
 
   const chooseStructure = useCallback((item) => {
-    setSelected({ ...item, system: SYSTEMS[item.system] ? item.system : 'imported', objectName: item.name });
-    if (!sceneRef.current?.focusStructure(item.name)) sceneRef.current?.focusStructure(item.latin || item.name);
+    const system = SYSTEMS[item.system] ? item.system : 'connective';
+    setSelected({ ...item, system, objectName: item.objectName || item.name });
+    const target = item.conceptId || item.objectName || item.english || item.latin || item.name;
+    sceneRef.current?.focusStructure(target);
   }, []);
 
   const handleFileChange = async (event) => {
@@ -168,13 +205,13 @@ export default function App() {
           <button className={`rail-item ${activeTab === 'saved' ? 'active' : ''}`} onClick={() => setActiveTab('saved')}><Bookmark size={18} /><span>我的收藏</span></button>
           <button className={`rail-item ${activeTab === 'study' ? 'active' : ''}`} onClick={() => setActiveTab('study')}><BookOpen size={18} /><span>學習筆記</span></button>
           <div className="rail-spacer" />
-          <div className="rail-bottom"><span className="avatar">AS</span><span className="rail-version">v0.2<br />PROVISIONAL</span></div>
+          <div className="rail-bottom"><span className="avatar">AS</span><span className="rail-version">v0.4<br />BODY PARTS 3D</span></div>
         </aside>
 
         <aside className="anatomy-sidebar">
           <div className="sidebar-heading">
             <div><span className="eyebrow">ANATOMY LIBRARY</span><h2>{activeTab === 'atlas' ? '人體圖譜' : activeTab === 'saved' ? '我的收藏' : '學習筆記'}</h2></div>
-            <span className="count-chip">{activeTab === 'atlas' ? '06' : activeTab === 'saved' ? (favorite ? '01' : '00') : '00'}</span>
+            <span className="count-chip">{activeTab === 'atlas' ? '15' : activeTab === 'saved' ? (favorite ? '01' : '00') : '00'}</span>
           </div>
           {activeTab === 'atlas' ? (
             <>
@@ -182,10 +219,10 @@ export default function App() {
               <div className="section-heading"><span>系統圖層</span><button onClick={() => setAllLayers(true)}>全部顯示</button></div>
               <div className="layer-list">
                 {Object.entries(SYSTEMS).map(([key, value], index) => {
-                  const Icon = SYSTEM_ICONS[key];
+                  const Icon = SYSTEM_ICONS[key] || Layers;
                   return <button key={key} className={`layer-row ${layers[key] ? 'is-on' : ''}`} onClick={() => toggleLayer(key)}>
                     <span className="layer-icon" style={{ '--system-color': value.color }}><Icon size={16} /></span>
-                    <span className="layer-copy"><strong>{value.label}</strong><small>{['SKELETAL', 'MUSCULAR', 'ORGANS', 'NERVOUS', 'VASCULAR', 'UNMAPPED'][index]}</small></span>
+                    <span className="layer-copy"><strong>{value.label}</strong><small>{value.english?.toUpperCase() || 'ANATOMY SYSTEM'}</small></span>
                     <span className={`visibility-toggle ${layers[key] ? 'visible' : ''}`}>{layers[key] ? <Eye size={14} /> : <EyeOff size={14} />}</span>
                   </button>;
                 })}
@@ -216,14 +253,14 @@ export default function App() {
             </div>
             <div className="viewer-canvas-wrap" ref={containerRef}>
               <div className="canvas-caption top-left"><span className="tiny-dot" /> LIVE 3D SCENE <span className="caption-divider">·</span> PERSPECTIVE</div>
-              <div className="canvas-caption top-right">BODY SYSTEMS <span className="caption-value">{Object.values(layers).filter(Boolean).length} / 06</span></div>
+              <div className="canvas-caption top-right">BODY SYSTEMS <span className="caption-value">{Object.values(layers).filter(Boolean).length} / 15</span></div>
               {loading && <div className="loading-overlay"><div className="loader-ring" /><strong>正在載入 3D 模型</strong><span>{progress}%</span><div className="progress-track"><i style={{ width: `${progress}%` }} /></div></div>}
               <div className="canvas-hint"><Crosshair size={13} /> 拖曳旋轉 <span>·</span> 滾輪縮放 <span>·</span> 點選結構</div>
               <div className="orientation-cube"><div className="cube-face">前</div><small>ANTERIOR</small></div>
               <div className="scene-marker marker-one">01 <span>THORAX</span></div>
               <div className="scene-marker marker-two">02 <span>ABDOMEN</span></div>
             </div>
-            <div className="viewer-footer"><div className="viewer-legend"><span><i className="legend-dot bone" />骨骼</span><span><i className="legend-dot muscle" />肌肉</span><span><i className="legend-dot organ" />器官</span><span><i className="legend-dot nerve" />神經</span></div><div className="viewer-footer-right"><span className="model-tag">DEMO MODEL</span><span>UNIT · METER</span></div></div>
+            <div className="viewer-footer"><div className="viewer-legend"><span><i className="legend-dot bone" />骨骼</span><span><i className="legend-dot muscle" />肌肉</span><span><i className="legend-dot organ" />器官</span><span><i className="legend-dot nerve" />神經</span></div><div className="viewer-footer-right"><span className="model-tag">BODY PARTS 3D · ADULT MALE</span><span>UNIT · METER</span></div></div>
           </section>
           <div className="stage-bottom-row"><div className="bottom-note"><Sparkles size={16} /><span><strong>學習提示</strong> 點擊 3D 結構可查看解剖名稱與功能說明；可同時開啟多個系統觀察空間關係。</span></div><a className="source-link" href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noreferrer">模型資料來源 <span>↗</span></a></div>
         </main>
@@ -238,6 +275,7 @@ export default function App() {
           <div className="inspector-divider" />
           <div className="detail-row"><span>所屬系統</span><strong>{SYSTEMS[selected.system]?.label || '匯入模型'}</strong></div>
           <div className="detail-row"><span>資料狀態</span><strong className="pending-state">{REVIEW_STATUS_LABELS[selected.reviewStatus] || '待覆核'}</strong></div>
+          {selected.modelId && <div className="info-block source-block"><span className="info-label">模型識別 <small>MODEL IDENTIFIERS</small></span><p><strong>BodyParts3D mesh</strong><br />{selected.modelId}</p>{selected.conceptId && <p><strong>Foundational Model of Anatomy</strong><br />{selected.conceptId}</p>}<small className="source-caveat">模型名稱資料來源，不代表功能解說已經醫學審核</small></div>}
           {selected.sources?.length > 0 && <div className="info-block source-block"><span className="info-label">參考依據 <small>REFERENCES</small></span>{selected.sources.map((source) => { const item = CONTENT_SOURCES.find((candidate) => candidate.id === source.sourceId); return <p key={`${source.sourceId}-${source.printedPages}`}><strong>{item?.shortTitle || source.sourceId}</strong><br />{source.chapterOrSection} · 印刷頁碼 {source.printedPages}</p>; })}<small className="source-caveat">單一教材初稿；待其他教材交叉核對</small></div>}
           <button className="detail-action" onClick={() => setNotice(`已選取：${selected.name}`)}>查看相關結構 <span>→</span></button>
           <div className="medical-note"><ShieldCheck size={15} /><span>本內容僅供解剖學教育與自學參考，不可用於醫療診斷或治療決策。</span></div>
