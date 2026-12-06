@@ -421,10 +421,10 @@ varying float partSelected;
         const priority = [...prioritySet].sort((a, b) => a - b);
         const remaining = atlas.chunks.map((_, index) => index).filter((index) => !prioritySet.has(index));
         await runWorkers(priority, 3);
-        if (!disposed) callbacks.onLoading?.(false, '骨骼與肌肉模型已就緒，其他系統繼續載入中');
-        await runWorkers(remaining, 3);
-        if (!disposed) callbacks.onLoading?.(false, `完整模型已載入：${atlas.parts.length.toLocaleString()} 個結構網格`);
-        resolve({
+        if (disposed) return;
+        callbacks.onLoading?.(true, '骨骼與肌肉模型已就緒，其餘系統正在背景載入');
+
+        const api = {
           setSystemVisibility(systemId, visible) {
             if (visible) visibleSystems.add(systemId); else visibleSystems.delete(systemId);
             atlas.parts.forEach((part, index) => {
@@ -440,6 +440,7 @@ varying float partSelected;
           clearSelection: () => setSelected(-1),
           getAtlas: () => atlas,
           dispose() {
+            if (disposed) return;
             disposed = true;
             abort.abort();
             cancelAnimationFrame(frame);
@@ -462,6 +463,13 @@ varying float partSelected;
             renderer.dispose();
             if (renderer.domElement.parentElement === container) container.removeChild(renderer.domElement);
           }
+        };
+        resolve(api);
+
+        runWorkers(remaining, 3).then(() => {
+          if (!disposed) callbacks.onLoading?.(false, `完整模型已載入：${atlas.parts.length.toLocaleString()} 個結構網格`);
+        }).catch((error) => {
+          if (!disposed) callbacks.onLoading?.(false, error?.message || '部分解剖系統載入失敗');
         });
       } catch (error) {
         if (!disposed) reject(error);
@@ -502,7 +510,7 @@ export function createAnatomyScene(container, callbacks = {}) {
         detailed = model;
         preview?.dispose();
         preview = null;
-        callbacks.onLoading?.(false, `已載入 ${atlas.parts.length.toLocaleString()} 個人體結構網格`);
+        callbacks.onLoading?.(true, '骨骼與肌肉模型已就緒，其餘系統正在背景載入');
         return atlas;
       })().catch((error) => {
         callbacks.onLoading?.(false, '完整模型載入失敗，保留示意模型');
