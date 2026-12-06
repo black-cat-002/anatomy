@@ -433,6 +433,190 @@
         "https://www.mheducation.com/highered/mhp/product/clinical-neuroanatomy-30th-edition.html",
         "https://neurology.mhmedical.com/book.aspx?bookId=3408"
       ]
+    },
+    {
+      "id": "nih-visible-human-project-adult-male-female",
+      "shortTitle": "NLM Visible Human Project",
+      "title": "Visible Human Project — Male and Female Image Data Sets",
+      "authors": [
+        "U.S. National Library of Medicine"
+      ],
+      "year": 1994,
+      "sourceType": "public_domain_adult_human_cross_sectional_imaging_dataset",
+      "scope": [
+        "adult male donor",
+        "adult female donor",
+        "cryosection anatomy",
+        "CT",
+        "MRI",
+        "3D segmentation source"
+      ],
+      "rightsStatus": "public_domain_dataset_subject_to_nlm_terms_and_conditions",
+      "license": "NLM states its Data License was replaced with Terms and Conditions in July 2019; no FTP registration required. The Visible Human Project is described by NLM as a public-domain data library.",
+      "allowedProjectUse": "Use the original male/female cross-sectional image datasets as an independently documented basis for adult reference reconstruction, surface-shell segmentation and cross-sectional learning. Cite NLM and retain associated dataset conditions. Do not treat unsegmented source images as ready-made named 3D meshes.",
+      "datasetFacts": {
+        "male": {
+          "anatomicalSlices": 1871,
+          "anatomicalSliceSpacingMm": 1
+        },
+        "female": {
+          "anatomicalSlices": 5189,
+          "anatomicalSliceSpacingMm": 0.33,
+          "approximateDatasetSizeGb": 40
+        }
+      },
+      "knownLimitations": [
+        "One cadaver per sex: donor-specific anatomy, not a statistical population model",
+        "Data are images, not a ready-made fully segmented named-organ 3D atlas",
+        "Adult reference donors only; no pediatric whole-body series"
+      ],
+      "projectRole": "Primary public-domain image source candidate for a future adult female reconstruction and cross-sectional/surface anatomy validation, combined with expert-reviewed HRA reference organs.",
+      "url": "https://www.nlm.nih.gov/research/visible/visible_human.html",
+      "downloadUrl": "https://www.nlm.nih.gov/research/visible/getting_data.html",
+      "verificationStatus": "official_NLM_dataset_scope_access_terms_and_resolution_verified_2026-12-06"
+    },
+    {
+      "id": "hubmap-hra-3d-reference-object-library-v1.2",
+      "shortTitle": "HuBMAP / HRA 3D Reference Objects",
+      "title": "HuBMAP CCF 3D Reference Object Library",
+      "authors": [
+        "HuBMAP Consortium",
+        "Human Reference Atlas Consortium"
+      ],
+      "edition": "v1.2 and later published release objects",
+      "year": 2022,
+      "sourceType": "expert_reviewed_sex_specific_3d_reference_organs_and_tissue_objects",
+      "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "rightsStatus": "cc_by_4_0_with_attribution",
+      "scope": [
+        "adult female reference organs",
+        "adult male reference organs",
+        "skin",
+        "integumentary system layer",
+        "subcutaneous abdominal adipose tissue",
+        "pelvis",
+        "blood vasculature",
+        "sex-specific reproductive organs"
+      ],
+      "datasetFacts": {
+        "originalDonors": {
+          "male": {
+            "ageYears": 38,
+            "heightCm": 180.3,
+            "weightKg": 90.3
+          },
+          "female": {
+            "ageYears": 59,
+            "heightCm": 171.2
+          }
+        },
+        "modelsAreExpertReviewed": true,
+        "fullBodySkinShell": false
+      },
+      "allowedProjectUse": "Reuse and adapt only individual HRA reference objects under CC BY 4.0, preserve attribution and citation. Confirm exact model release, model metadata, and any included third-party items. The skin reference object / integumentary tissue object is not a complete external full-body skin shell.",
+      "projectRole": "Sex-specific organ geometry plus skin, integumentary tissue and subcutaneous adipose reference layers; a source for validating adult male/female anatomy and building selected layers, not a complete whole-body female atlas or pediatric body.",
+      "citation": "Browne, K. et al. (2022). HuBMAP CCF 3D Reference Object Library, v1.2.",
+      "url": "https://hubmapconsortium.github.io/ccf/pages/ccf-3d-reference-library.html",
+      "newPortalUrl": "https://humanatlas.io/3d-reference-library",
+      "downloadUrl": "https://github.com/hubmapconsortium/ccf-releases",
+      "verificationStatus": "official_HuBMAP_CCF_release_page_confirms_expert_reviewed_objects_CC_BY_4_0_sex_specific_skin_and_body_organs"
+    },
+    {
+      "id": "itis-virtual-family-v2-child-and-adult-models",
+      "shortTitle": "IT'IS Virtual Family V2",
+      "title": "Virtual Family V2.0 — Duke, Ella, Billie, Thelonious",
+      "authors": [
+        "IT'IS Foundation"
+      ],
+      "edition": "V2.0",
+      "year": 2024,
+      "sourceType": "whole_body_sex_and_age_specific_computational_anatomical_models",
+      "profiles": [
+        {
+          "id": "duke",
+          "sex": "male",
+          "ageYears": 34,
+          "stage": "adult"
+        },
+        {
+          "id": "ella",
+          "sex": "female",
+          "ageYears": 26,
+          "stage": "adult"
+        },
+        {
+          "id": "billie",
+          "sex": "female",
+          "ageYears": 11,
+          "stage": "child"
+        },
+        {
+          "id": "thelonious",
+          "sex": "male",
+          "ageYears": 6,
+          "stage": "child"
+        }
+      ],
+      "datasetFacts": {
+        "tissueGroups": 22,
+        "wholeBodySkinShellAvailable": true
+      },
+      "rightsStatus": "restricted_license_no_redistribution",
+      "license": "2024 Virtual Family V2.0 Terms and Conditions; clauses 2.3.1–2.3.3",
+      "allowedProjectUse": "Do not download into, redistribute from, or bundle with this public website/app. The 2024 user licence prohibits distribution or redistribution of the original or modified Model Data and derivative works. Seek a separate written permission/license explicitly covering public web delivery before considering any integration.",
+      "projectRole": "Strong age/sex coverage candidate and reference for evaluating age-specific body proportions and whole-body skin-shell layering, but currently not cleared for public website model hosting.",
+      "urls": [
+        "https://itis.swiss/virtual-population/virtual-population/overview-human-models/faq",
+        "https://itis.swiss/virtual-population/virtual-population/vip2/duke",
+        "https://itis.swiss/virtual-population/virtual-population/vip2/ella",
+        "https://itis.swiss/virtual-population/virtual-population/vip2/thelonious",
+        "https://itis.swiss/assets/Downloads/VirtualPopulation/License_Agreements/LicenseAgreementv2-0_2024.pdf"
+      ],
+      "verificationStatus": "official_model_ages_tissue_group_count_skin_shell_and_2024_license_no_redistribution_clause_verified"
+    },
+    {
+      "id": "duke-xcat-pediatric-and-adult-anatomy-files",
+      "shortTitle": "Duke XCAT Anatomy Files",
+      "title": "XCAT Anatomy Files — Pediatric and Adult Anatomical Models",
+      "authors": [
+        "Duke University Center for Virtual Imaging Trials"
+      ],
+      "sourceType": "request_access_pediatric_and_adult_3d_anatomy_model_library",
+      "scope": [
+        "male and female newborn reference models",
+        "1-year reference models",
+        "5-year reference models",
+        "10-year reference models",
+        "15-year reference models",
+        "58 additional pediatric models ages 2–18",
+        "54 additional adult models"
+      ],
+      "rightsStatus": "request_access_and_license_terms_unverified",
+      "allowedProjectUse": "Do not include or redistribute any XCAT model until Duke grants access and written licence terms explicitly permit the intended website/app, conversion and public hosting.",
+      "projectRole": "High-priority candidate to investigate for a genuine pediatric age/sex model matrix; likely requires a request and technical conversion pipeline.",
+      "url": "https://cvit.duke.edu/resource/xcat-anatomy-files/",
+      "verificationStatus": "Duke_CViT_public_resource_description_confirms_model_age_sex_coverage_but_download_license_and_public_redistribution_not_verified"
+    },
+    {
+      "id": "dhu-human-connectome-neonatal-brain-only",
+      "shortTitle": "Developing Human Connectome Project",
+      "title": "Developing Human Connectome Project — Neonatal Imaging",
+      "authors": [
+        "King's College London",
+        "Imperial College London",
+        "University of Oxford"
+      ],
+      "sourceType": "restricted_access_neonatal_brain_mri_dataset",
+      "scope": [
+        "neonatal brain structural MRI",
+        "diffusion MRI",
+        "functional MRI"
+      ],
+      "rightsStatus": "controlled_access_data_sharing_agreement",
+      "allowedProjectUse": "Neuroanatomy research reference only, subject to registration and data-sharing agreement. Not a whole-body pediatric anatomy source and not cleared for public redistribution.",
+      "projectRole": "Possible future neonatal brain-development reference only; not used for the gross body or surface anatomy model.",
+      "url": "https://www.developingconnectome.org/data-release/second-data-release/information-registration-and-download/",
+      "verificationStatus": "official_project_data_release_and_access_agreement_verified"
     }
   ]
 }
