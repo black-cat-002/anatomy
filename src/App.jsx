@@ -52,6 +52,8 @@ export default function App() {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [installReady, setInstallReady] = useState(false);
   const [favorite, setFavorite] = useState(false);
+  const [hiddenStructures, setHiddenStructures] = useState([]);
+  const [pickedLabel, setPickedLabel] = useState(null);
 
   useEffect(() => {
     const onKeyDown = (event) => {
@@ -73,7 +75,18 @@ export default function App() {
   useEffect(() => {
     if (!containerRef.current) return undefined;
     sceneRef.current = createAnatomyScene(containerRef.current, {
-      onSelect: (item) => setSelected(item),
+      onSelect: (item) => {
+        setSelected(item);
+        if (item.screenPosition) {
+          setPickedLabel({
+            name: item.name,
+            english: item.english || item.latin || '',
+            x: item.screenPosition.x,
+            y: item.screenPosition.y
+          });
+        }
+      },
+      onVisibilityChange: (items) => setHiddenStructures(items),
       onLoading: (value, message) => { setLoading(value); setNotice(message); if (!value) setProgress(100); },
       onProgress: (value) => setProgress(value)
     });
@@ -144,6 +157,25 @@ export default function App() {
     const target = item.conceptId || item.objectName || item.english || item.latin || item.name;
     sceneRef.current?.focusStructure(target);
   }, []);
+
+  const selectedIsHidden = selected.conceptId
+    ? hiddenStructures.some((item) => item.conceptId === selected.conceptId)
+    : selected.modelId
+      ? hiddenStructures.some((item) => item.partIds.includes(selected.modelId))
+      : false;
+
+  const toggleSelectedVisibility = () => {
+    const visible = selectedIsHidden;
+    if (selected.conceptId) sceneRef.current?.setConceptVisibility(selected.conceptId, visible);
+    else if (selected.modelId) sceneRef.current?.setPartVisibility(selected.modelId, visible);
+    setPickedLabel(null);
+    setNotice(`${visible ? '已恢復顯示' : '已隱藏'}：${selected.name}`);
+  };
+
+  const restoreHiddenStructure = (item) => {
+    if (item.conceptId) sceneRef.current?.setConceptVisibility(item.conceptId, true);
+    else item.partIds.forEach((partId) => sceneRef.current?.setPartVisibility(partId, true));
+  };
 
   const handleFileChange = async (event) => {
     const file = event.target.files?.[0];
@@ -258,7 +290,13 @@ export default function App() {
               <div className="canvas-caption top-right">BODY SYSTEMS <span className="caption-value">{Object.values(layers).filter(Boolean).length} / 15</span></div>
               {loading && <div className="loading-overlay"><div className="loader-ring" /><strong>正在載入 3D 模型</strong><span>{progress}%</span><div className="progress-track"><i style={{ width: `${progress}%` }} /></div></div>}
               <div className="canvas-hint"><Crosshair size={13} /> 拖曳旋轉 <span>·</span> 滾輪縮放 <span>·</span> 點選結構</div>
-              <div className="orientation-cube"><div className="cube-face">前</div><small>ANTERIOR</small></div>
+              {pickedLabel && <div className="picked-structure-label" style={{
+                left: `${Math.min(pickedLabel.x + 12, Math.max(8, (containerRef.current?.clientWidth || 320) - 190))}px`,
+                top: `${Math.min(Math.max(38, pickedLabel.y - 14), Math.max(38, (containerRef.current?.clientHeight || 340) - 78))}px`
+              }}>
+                <strong>{pickedLabel.name}</strong>
+                <small>{pickedLabel.english}</small>
+              </div>}              <div className="orientation-cube"><div className="cube-face">前</div><small>ANTERIOR</small></div>
               <div className="scene-marker marker-one">01 <span>THORAX</span></div>
               <div className="scene-marker marker-two">02 <span>ABDOMEN</span></div>
             </div>
@@ -274,7 +312,25 @@ export default function App() {
           <div className="anatomy-illustration"><div className="illustration-grid" /><div className="mini-body"><div className="mini-head" /><div className="mini-neck" /><div className="mini-torso" /><div className="mini-arm left" /><div className="mini-arm right" /><div className="mini-leg left" /><div className="mini-leg right" /><span className="mini-highlight" /></div><div className="illustration-label label-a">ANTERIOR</div><div className="illustration-label label-b">{selected.region || 'WHOLE BODY'}</div></div>
           <div className="info-block"><span className="info-label">解剖位置 <small>LOCATION</small></span><p>{selected.region || '依模型資料'}</p></div>
           <div className="info-block description-block"><span className="info-label">結構與功能 <small>OVERVIEW</small></span><p>{selected.description}</p></div>
-          <div className="inspector-divider" />
+          {(selected.modelId || selected.conceptId) && <div className="info-block visibility-block">
+            <span className="info-label">單一構造顯示 <small>INDIVIDUAL VISIBILITY</small></span>
+            <p>{selected.modelPartCount > 1 ? `此解剖概念由 ${selected.modelPartCount} 個模型網格組成；隱藏時會一起移除，方便觀察深層構造。` : '可單獨隱藏此構造，觀察其下方或後方的解剖層次。'}</p>
+            <button className="detail-action" onClick={toggleSelectedVisibility}>
+              {selectedIsHidden ? <><Eye size={14} /> 恢復顯示此構造</> : <><EyeOff size={14} /> 隱藏此構造</>}
+            </button>
+          </div>}
+          {hiddenStructures.length > 0 && <div className="info-block visibility-block">
+            <div className="hidden-structures-heading">
+              <span className="info-label">已隱藏構造 <small>HIDDEN STRUCTURES · {hiddenStructures.length}</small></span>
+              <button onClick={() => { sceneRef.current?.restoreAllHiddenParts(); setPickedLabel(null); }}>全部恢復</button>
+            </div>
+            <div className="hidden-structures-list">
+              {hiddenStructures.map((item) => <div className="hidden-structure-row" key={item.key}>
+                <span className="hidden-structure-copy"><strong>{item.nameZh}</strong><small>{item.name} · {item.partIds.length} 個網格</small></span>
+                <button onClick={() => restoreHiddenStructure(item)} title="恢復顯示" aria-label={`恢復顯示 ${item.nameZh}`}><Eye size={14} /></button>
+              </div>)}
+            </div>
+          </div>}          <div className="inspector-divider" />
           <div className="detail-row"><span>所屬系統</span><strong>{SYSTEMS[selected.system]?.label || '匯入模型'}</strong></div>
           <div className="detail-row"><span>資料狀態</span><strong className="pending-state">{REVIEW_STATUS_LABELS[selected.reviewStatus] || '待覆核'}</strong></div>
           {selected.modelId && <div className="info-block source-block"><span className="info-label">模型來源與識別 <small>MODEL PROVENANCE</small></span><p><strong>{selected.modelSource || 'BodyParts3D 4.0'}</strong><br />{selected.modelId}</p>{selected.conceptId && <p><strong>FMA Concept ID</strong><br />{selected.conceptId}</p>}<p><strong>模型資料授權</strong><br />{selected.modelLicense || 'CC BY 4.0'}</p><p><a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noreferrer">查看資料集授權與署名規範 ↗</a></p><small className="source-caveat">模型結構名稱已載入；功能、位置及臨床內容尚未完成教科書交叉核對</small></div>}
