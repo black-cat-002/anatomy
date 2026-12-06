@@ -5,7 +5,7 @@ import {
   RotateCcw, Search, ShieldCheck, Smartphone, Sparkles, X
 } from 'lucide-react';
 import { createAnatomyScene, SYSTEMS } from './bodyparts3dEngine.js';
-import { QUICK_STRUCTURES, REVIEW_STATUS_LABELS, CONTENT_SOURCES, translateBodyPartsTerm } from './anatomyContent.js';
+import { QUICK_STRUCTURES, REVIEW_STATUS_LABELS, CONTENT_SOURCES, translateBodyPartsTerm, normalizeAnatomySearch } from './anatomyContent.js';
 import './content-provenance.css';
 
 const INITIAL_LAYERS = Object.fromEntries(Object.keys(SYSTEMS).map((key) => [key, key === 'skeletal' || key === 'muscular']));
@@ -107,13 +107,13 @@ export default function App() {
   const modelPartById = useMemo(() => new Map((atlasIndex?.parts || []).map((part) => [part.id, part])), [atlasIndex]);
 
   const filteredStructures = useMemo(() => {
-    const term = query.trim().toLocaleLowerCase();
-    if (!term || !atlasIndex) {
-      if (!term) return QUICK_STRUCTURES;
-      return QUICK_STRUCTURES.filter((item) => `${item.name} ${item.latin} ${item.english || ''} ${(item.synonyms || []).join(' ')} ${item.region}`.toLocaleLowerCase().includes(term));
+    const terms = normalizeAnatomySearch(query.trim());
+    if (!terms.length || !atlasIndex) {
+      if (!terms.length) return QUICK_STRUCTURES;
+      return QUICK_STRUCTURES.filter((item) => { const text = `${item.name} ${item.latin} ${item.english || ''} ${(item.synonyms || []).join(' ')} ${item.region}`.toLocaleLowerCase(); return terms.some((term) => text.includes(term)); });
     }
     return atlasIndex.concepts
-      .filter((concept) => `${concept.name} ${concept.nameZh || ''} ${concept.id}`.toLocaleLowerCase().includes(term))
+      .filter((concept) => { const text = `${concept.name} ${concept.nameZh || ''} ${translateBodyPartsTerm(concept.nameZh || '')} ${concept.id}`.toLocaleLowerCase(); return terms.some((term) => text.includes(term)); })
       .slice(0, 100)
       .map((concept) => {
         const part = concept.elements.map((id) => modelPartById.get(id)).find(Boolean);
@@ -275,7 +275,7 @@ export default function App() {
           <div className="inspector-divider" />
           <div className="detail-row"><span>所屬系統</span><strong>{SYSTEMS[selected.system]?.label || '匯入模型'}</strong></div>
           <div className="detail-row"><span>資料狀態</span><strong className="pending-state">{REVIEW_STATUS_LABELS[selected.reviewStatus] || '待覆核'}</strong></div>
-          {selected.modelId && <div className="info-block source-block"><span className="info-label">模型識別 <small>MODEL IDENTIFIERS</small></span><p><strong>BodyParts3D mesh</strong><br />{selected.modelId}</p>{selected.conceptId && <p><strong>Foundational Model of Anatomy</strong><br />{selected.conceptId}</p>}<small className="source-caveat">模型名稱資料來源，不代表功能解說已經醫學審核</small></div>}
+          {selected.modelId && <div className="info-block source-block"><span className="info-label">模型來源與識別 <small>MODEL PROVENANCE</small></span><p><strong>{selected.modelSource || 'BodyParts3D 4.0'}</strong><br />{selected.modelId}</p>{selected.conceptId && <p><strong>FMA Concept ID</strong><br />{selected.conceptId}</p>}<p><strong>模型資料授權</strong><br />{selected.modelLicense || 'CC BY 4.0'}</p><p><a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noreferrer">查看資料集授權與署名規範 ↗</a></p><small className="source-caveat">模型結構名稱已載入；功能、位置及臨床內容尚未完成教科書交叉核對</small></div>}
           {selected.sources?.length > 0 && <div className="info-block source-block"><span className="info-label">參考依據 <small>REFERENCES</small></span>{selected.sources.map((source) => { const item = CONTENT_SOURCES.find((candidate) => candidate.id === source.sourceId); return <p key={`${source.sourceId}-${source.printedPages}`}><strong>{item?.shortTitle || source.sourceId}</strong><br />{source.chapterOrSection} · 印刷頁碼 {source.printedPages}</p>; })}<small className="source-caveat">單一教材初稿；待其他教材交叉核對</small></div>}
           <button className="detail-action" onClick={() => setNotice(`已選取：${selected.name}`)}>查看相關結構 <span>→</span></button>
           <div className="medical-note"><ShieldCheck size={15} /><span>本內容僅供解剖學教育與自學參考，不可用於醫療診斷或治療決策。</span></div>
