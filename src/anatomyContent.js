@@ -1,13 +1,26 @@
 import sourceRegistry from '../data/source-registry.json';
 import entryData from '../data/anatomy-entries.json';
+import OpenCC from 'opencc-js';
+
+const toTraditional = OpenCC.Converter({ from: 'cn', to: 'twp' });
+export const translateBodyPartsTerm = (value) => value ? toTraditional(value) : '';
 
 export const CONTENT_SOURCES = sourceRegistry.sources;
+
+const SYSTEM_ALIASES = {
+  skeleton: 'skeletal', bones: 'skeletal', organs: 'digestive',
+  circulatory: 'arterial', heart: 'cardiac', lungs: 'respiratory',
+  muscles: 'muscular'
+};
+
+const normalizeSystem = (value) => SYSTEM_ALIASES[value] || value;
+
 export const QUICK_STRUCTURES = entryData.structures.map((entry) => ({
   key: entry.id,
   name: entry.name['zh-Hant'],
   latin: entry.name.la || entry.name.en,
   english: entry.name.en,
-  system: entry.systems[0],
+  system: normalizeSystem(entry.systems[0]),
   region: entry.region,
   description: entry.description,
   sources: entry.sources,
@@ -16,7 +29,7 @@ export const QUICK_STRUCTURES = entryData.structures.map((entry) => ({
 }));
 
 export const REVIEW_STATUS_LABELS = {
-  draft: '草稿',
+  draft: '模型名稱已載入・解說待核對',
   'single-source-provisional': '單一來源・待覆核',
   'cross-checked': '多來源已核對',
   'expert-reviewed': '專業人員已覆核',
@@ -35,7 +48,7 @@ export const MODEL_STRUCTURE_INFO = Object.fromEntries(
     return [modelKey, entry ? {
       name: entry.name['zh-Hant'], latin: entry.name.la || entry.name.en,
       description: entry.description, region: entry.region,
-      system: entry.systems[0], sources: entry.sources,
+      system: normalizeSystem(entry.systems[0]), sources: entry.sources,
       reviewStatus: entry.reviewStatus, reviewNotes: entry.reviewNotes || [],
     } : null];
   }).filter(([, value]) => value)
