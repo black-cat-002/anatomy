@@ -29,7 +29,7 @@ const SYSTEM_LIST = [
 ];
 
 export const SYSTEMS = Object.fromEntries(SYSTEM_LIST.map((s) => [s.id, {
-  label: s.label, english: s.en, color: s.color, description: s.description
+  label: s.en, english: s.en, labelZh: s.label, color: s.color, description: s.description
 }]));
 
 const PREVIEW_ALIAS = {
@@ -224,10 +224,11 @@ varying float partSelected;
       const part = atlas.parts[index];
       const concept = conceptById.get(part.conceptId);
       const zh = part.nameZh || concept?.nameZh || '';
-      const displayName = zh ? toTraditional(zh) : part.name;
+      const displayNameZh = zh ? toTraditional(zh) : '';
       callbacks.onSelect?.({
-        name: displayName,
-        latin: part.name,
+        name: part.name,
+        nameZh: displayNameZh,
+        latin: '',
         english: part.name,
         description: '這是 BodyParts3D 4.0 中可獨立選取的模型網格。這筆資料目前提供結構名稱與來源識別碼；位置、功能、肌肉起止點、神經支配與血液供應等解說，會待教科書交叉核對後補上。',
         region: '成年男性參考模型',
