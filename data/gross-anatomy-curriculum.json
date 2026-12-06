@@ -182,5 +182,122 @@
     "minimumSourcesForCoreFacts": 2,
     "expertReviewedRequires": "合格解剖學專業人員實際覆核",
     "neverInferFromMeshName": "BodyParts3D 名稱與 FMA ID 是模型索引，不代表功能、位置或臨床解說已驗證"
+  },
+  "sourceCrosswalk": {
+    "gray4e": {
+      "publisher": "Elsevier",
+      "regionalChapters": [
+        "The Body",
+        "Back",
+        "Thorax",
+        "Abdomen",
+        "Pelvis/Perineum",
+        "Lower Limb",
+        "Upper Limb",
+        "Head and Neck"
+      ],
+      "systemicEbookChapters": [
+        "Cardiovascular System",
+        "Respiratory System",
+        "Gastrointestinal System",
+        "Urogenital System",
+        "Lymphatic System",
+        "Nervous System"
+      ],
+      "eOnlyBonusChapter": "Neuroanatomy Essentials",
+      "sourceUrl": "https://shop.elsevier.com/books/grays-anatomy-for-students/drake/978-0-323-39304-1"
+    },
+    "netter6e": {
+      "publisher": "Elsevier",
+      "regionalSections": [
+        {
+          "name": "Head and Neck",
+          "startPage": 1
+        },
+        {
+          "name": "Back and Spinal Cord",
+          "startPage": 149
+        },
+        {
+          "name": "Thorax",
+          "startPage": 175
+        },
+        {
+          "name": "Abdomen",
+          "startPage": 240
+        },
+        {
+          "name": "Pelvis and Perineum",
+          "startPage": 331
+        },
+        {
+          "name": "Upper Limb",
+          "startPage": 400
+        },
+        {
+          "name": "Lower Limb",
+          "startPage": 469
+        },
+        {
+          "name": "Cross-Sectional Anatomy",
+          "startPage": 532
+        }
+      ],
+      "sourceUrl": "https://shop.elsevier.com/books/atlas-of-human-anatomy/netter/978-1-4557-0418-7"
+    },
+    "rohen8e": {
+      "publisher": "Wolters Kluwer / LWW",
+      "regionalSections": [
+        {
+          "name": "General Anatomy",
+          "startPage": 1
+        },
+        {
+          "name": "Head and Neck",
+          "startPage": 19
+        },
+        {
+          "name": "Trunk",
+          "startPage": 189
+        },
+        {
+          "name": "Thoracic Organs",
+          "startPage": 251
+        },
+        {
+          "name": "Abdominal Organs",
+          "startPage": 299
+        },
+        {
+          "name": "Retroperitoneal Organs",
+          "startPage": 333
+        },
+        {
+          "name": "Upper Limb",
+          "startPage": 380
+        },
+        {
+          "name": "Lower Limb",
+          "startPage": 446
+        }
+      ],
+      "sourceUrl": "https://assets.contenthub.wolterskluwer.com/api/public/content/f5994f08335549029405a8044655a51d"
+    }
+  },
+  "referencesVerificationDate": "2026-12-06",
+  "neuroanatomySelection": {
+    "status": "deferred",
+    "candidateShortlist": [
+      {
+        "sourceId": "blumenfeld-neuroanatomy-through-clinical-cases-2022-3e",
+        "role": "broad clinical localization and pathway teaching"
+      },
+      {
+        "sourceId": "waxman-clinical-neuroanatomy-2024-30e",
+        "role": "concise visual clinical companion"
+      }
+    ],
+    "terminologyStandardSourceId": "fipat-terminologia-neuroanatomica-2017",
+    "decision": "Select specialist textbook only after gross anatomy curriculum and source cross-check are stable."
   }
 }
