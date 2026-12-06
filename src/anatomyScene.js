@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MODEL_STRUCTURE_INFO } from './anatomyContent.js';
 
 const SYSTEMS = {
   skeleton: { label: '骨骼系統', color: '#e5d7bd', description: '支撐身體、保護內臟並與肌肉協同產生動作。' },
@@ -11,21 +12,7 @@ const SYSTEMS = {
   other: { label: '其他 / 未分類', color: '#8f9c94', description: '尚未映射至特定系統的模型物件，可在匯出前調整 Blender 分類規則。' }
 };
 
-const STRUCTURE_INFO = {
-  skull: ['顱骨', 'Cranium', '由多塊骨骼組成，包覆並保護腦部。顱骨也提供臉部結構與肌肉附著點。', '頭部'],
-  bones: ['骨骼', 'Bone', '骨組織構成人體支架，提供支撐、保護、肌肉附著與礦物質儲存功能。', '全身'],
-  spine: ['脊柱', 'Vertebral column', '由頸椎、胸椎、腰椎、薦骨與尾骨構成，支撐軀幹並保護脊髓。', '軀幹'],
-  ribs: ['肋骨', 'Ribs', '與胸骨及胸椎共同形成胸廓，保護心臟和肺臟，並參與呼吸運動。', '胸腔'],
-  heart: ['心臟', 'Heart', '中空的肌肉性器官，藉由節律性收縮將血液送往肺循環與體循環。', '胸腔縱膈'],
-  lungs: ['肺臟', 'Lungs', '成對的呼吸器官，肺泡周圍的微血管網是氧氣與二氧化碳交換的主要場所。', '胸腔'],
-  liver: ['肝臟', 'Liver', '參與營養素代謝、膽汁生成、藥物代謝及多種血漿蛋白合成。', '右上腹'],
-  stomach: ['胃', 'Stomach', '暫存並攪拌食物，透過胃酸與消化酵素啟動蛋白質消化。', '左上腹'],
-  kidneys: ['腎臟', 'Kidneys', '過濾血液形成尿液，並參與體液、電解質、酸鹼平衡與血壓調節。', '後腹腔'],
-  muscles: ['骨骼肌', 'Skeletal muscles', '骨骼肌透過肌腱連接骨骼，產生自主運動並協助維持姿勢。', '全身'],
-  brain: ['腦', 'Brain', '中樞神經系統的重要部分，負責感覺處理、運動控制、認知與自主調節。', '顱腔'],
-  nerves: ['神經結構', 'Nervous structures', '由神經元與支持細胞構成，負責在中樞與周邊之間傳遞訊息。', '全身'],
-  aorta: ['主動脈', 'Aorta', '體循環中最大的動脈，將左心室輸出的含氧血送往身體各處。', '胸腹腔']
-};
+
 
 function mat(color, roughness = 0.66, metalness = 0.02) {
   return new THREE.MeshStandardMaterial({ color, roughness, metalness });
@@ -229,15 +216,18 @@ export function createAnatomyScene(container, callbacks = {}) {
     if (activeObject?.material?.emissive) activeObject.material.emissive.set('#000000');
     activeObject = object || null;
     if (activeObject?.material?.emissive) activeObject.material.emissive.set('#506b2e');
-    const info = object?.userData?.structureKey ? STRUCTURE_INFO[object.userData.structureKey] : null;
+    const info = object?.userData?.structureKey ? MODEL_STRUCTURE_INFO[object.userData.structureKey] : null;
     const label = object?.userData?.label || object?.name || '未選取結構';
     callbacks.onSelect?.({
-      name: info?.[0] || label,
-      latin: info?.[1] || 'Imported structure',
-      description: info?.[2] || '此模型物件尚未建立解剖學文字資料。可在 anatomy-index.json 補上中文名稱、拉丁名稱與說明。',
-      region: info?.[3] || '依模型資料',
+      name: info?.name || label,
+      latin: info?.latin || 'Imported structure',
+      description: info?.description || '此模型物件尚未建立已審核的解剖學文字資料。請依資料結構新增名稱、區域、功能與來源頁碼。',
+      region: info?.region || '依模型資料',
       system: object?.userData?.system || object?.parent?.name || 'imported',
-      objectName: object?.name || label
+      objectName: object?.name || label,
+      sources: info?.sources || [],
+      reviewStatus: info?.reviewStatus || 'draft',
+      reviewNotes: info?.reviewNotes || []
     });
   }
 
