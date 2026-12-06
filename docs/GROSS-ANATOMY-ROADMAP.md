@@ -147,3 +147,16 @@ Child profiles are a separate workstream. IT'IS has real child reference models 
 Surface anatomy is a Phase 1 learning requirement. Separate the external body-surface shell from skin proper (epidermis/dermis), hypodermis/subcutaneous tissue, superficial fascia, deep fascia, muscles and skeleton. Add source-backed surface landmarks to the appropriate profile. HRA skin reference objects support tissue-level learning, but are not a complete full-body external skin shell.
 
 See `docs/SEX-AGE-SURFACE-ANATOMY.md` and `data/anatomy-model-profiles.json` for source coverage, actual donor ages, candidate licences and the profile schema.
+
+
+## Terminology display order
+
+The application uses **English anatomical terminology as the primary label** and Traditional Chinese as the secondary helper label. Latin terminology is a separate field, shown only when an independently verified Latin term is available. Do not use an English FMA term as if it were a Latin name. Apply this policy in 3D callouts, structure lists, search, the inspector, model profiles, and future clinical movement cards.
+
+## Pose Editor and Clinical Movement Explorer
+
+Anatomical posture editing is a separate capability from changing the camera angle. The current BodyParts3D geometry is static and is not attached to a validated skeleton rig. True posing requires an anatomical joint hierarchy, correct pivots, muscle origin/insertion/tendon paths, soft-tissue skinning, and continuous nerves/vessels across joints. Until those are available, do not claim that rotating the view or moving a whole limb is a clinically accurate pose.
+
+The future Clinical Movement Explorer should connect a movement to its patient starting position, examiner resistance direction, primary muscles, synergists/stabilisers, peripheral nerves, typical myotomes, and common localisation patterns. The first provisional records are in `data/clinical-movement-library.json`. They are based on NCBI StatPearls clinical references, the official MRC power scale and a peer-reviewed radiculopathy/mononeuropathy review; they remain provisional until anatomical textbook cross-check and clinician review.
+
+See `docs/POSE-RIG-CLINICAL-EXAM.md` and `data/pose-editor-spec.json`.
