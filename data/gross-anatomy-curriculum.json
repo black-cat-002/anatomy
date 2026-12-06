@@ -32,7 +32,7 @@
   "regions": [
     {
       "id": "general-anatomy",
-      "label": "總論與解剖學基礎",
+      "label": "General Anatomy",
       "sequence": 1,
       "topics": [
         "anatomical-position",
@@ -42,11 +42,12 @@
         "arthrology",
         "myology",
         "fascia-and-connective-tissue"
-      ]
+      ],
+      "labelZh": "一般解剖學"
     },
     {
       "id": "back",
-      "label": "背部",
+      "label": "Back",
       "sequence": 2,
       "topics": [
         "vertebral-column",
@@ -54,11 +55,12 @@
         "back-muscle-layers",
         "spinal-canal",
         "spinal-cord-topography"
-      ]
+      ],
+      "labelZh": "背部"
     },
     {
       "id": "thorax",
-      "label": "胸部",
+      "label": "Thorax",
       "sequence": 3,
       "topics": [
         "thoracic-wall",
@@ -69,11 +71,12 @@
         "mediastinum",
         "heart-and-pericardium",
         "great-vessels"
-      ]
+      ],
+      "labelZh": "胸部"
     },
     {
       "id": "abdomen",
-      "label": "腹部",
+      "label": "Abdomen",
       "sequence": 4,
       "topics": [
         "abdominal-wall",
@@ -84,11 +87,12 @@
         "spleen",
         "abdominal-vessels",
         "autonomic-relations"
-      ]
+      ],
+      "labelZh": "腹部"
     },
     {
       "id": "pelvis-perineum",
-      "label": "骨盆與會陰",
+      "label": "Pelvis and Perineum",
       "sequence": 5,
       "topics": [
         "pelvic-walls",
@@ -97,11 +101,12 @@
         "pelvic-vessels-and-nerves",
         "perineal-compartments",
         "external-genital-structures"
-      ]
+      ],
+      "labelZh": "骨盆與會陰"
     },
     {
       "id": "lower-limb",
-      "label": "下肢",
+      "label": "Lower Limb",
       "sequence": 6,
       "topics": [
         "hip-and-gluteal-region",
@@ -112,11 +117,12 @@
         "lower-limb-joints",
         "lower-limb-vessels-and-nerves",
         "surface-anatomy"
-      ]
+      ],
+      "labelZh": "下肢"
     },
     {
       "id": "upper-limb",
-      "label": "上肢",
+      "label": "Upper Limb",
       "sequence": 7,
       "topics": [
         "pectoral-and-axillary-regions",
@@ -128,11 +134,12 @@
         "upper-limb-joints",
         "brachial-plexus-and-peripheral-nerves",
         "surface-anatomy"
-      ]
+      ],
+      "labelZh": "上肢"
     },
     {
       "id": "head-neck",
-      "label": "頭頸部",
+      "label": "Head and Neck",
       "sequence": 8,
       "topics": [
         "skull-and-foramina",
@@ -143,7 +150,8 @@
         "cervical-fascia-and-spaces",
         "major-glands",
         "head-neck-vessels-and-nerves"
-      ]
+      ],
+      "labelZh": "頭頸部"
     }
   ],
   "systemOverlays": [
@@ -166,9 +174,10 @@
   "deferredAdvancedModules": [
     {
       "id": "advanced-neuroanatomy",
-      "label": "進階神經解剖學",
+      "label": "Advanced Neuroanatomy",
       "status": "deferred-until-specialist-textbook-selected-and-verified",
-      "note": "Gray's Anatomy for Students 4e 的 Neuroanatomy Essentials 僅作初階內容參考；待核心大體解剖穩定後，另選專門神經解剖教材、核對版權與版本。"
+      "note": "Gray's Anatomy for Students 4e 的 Neuroanatomy Essentials 僅作初階內容參考；待核心大體解剖穩定後，另選專門神經解剖教材、核對版權與版本。",
+      "labelZh": "進階神經解剖學"
     }
   ],
   "qualityGate": {
@@ -299,5 +308,10 @@
     ],
     "terminologyStandardSourceId": "fipat-terminologia-neuroanatomica-2017",
     "decision": "Select specialist textbook only after gross anatomy curriculum and source cross-check are stable."
+  },
+  "terminologyOrder": {
+    "primary": "English anatomical terminology",
+    "secondary": "Traditional Chinese (zh-Hant)",
+    "tertiary": "Latin term only when verified"
   }
 }
