@@ -24,7 +24,7 @@ const SYSTEM_LIST = [
   { id: 'lymphatic', label: '淋巴系統', en: 'Lymphatic', color: '#879f7c', description: '淋巴管回收組織液，淋巴器官參與免疫反應。' },
   { id: 'endocrine', label: '內分泌系統', en: 'Endocrine', color: '#c5a09a', description: '內分泌器官分泌激素以調節代謝、生長及生殖等過程。' },
   { id: 'reproductive', label: '生殖系統', en: 'Reproductive', color: '#bda098', description: '此資料集呈現男性生殖系統參考構造。' },
-  { id: 'integumentary', label: '體表', en: 'Body surface', color: '#ba9b7d', description: '體表提供外部解剖參考；此模型僅含有限的體表網格。' },
+  { id: 'integumentary', label: '皮膚與體表', en: 'Integumentary / surface', color: '#ba9b7d', description: '皮膚與體表屬大體解剖的重要外層；目前 BodyParts3D 參考模型僅有有限網格，尚不是完整全身皮膚外殼或經驗證的表面解剖模型。' },
   { id: 'connective', label: '結締組織', en: 'Connective tissue', color: '#aec3bb', description: '軟骨、韌帶及其他結締組織支持、連接與穩定構造。' },
 ];
 
