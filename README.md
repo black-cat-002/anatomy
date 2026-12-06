@@ -76,3 +76,20 @@ The next model architecture will support distinct male/female reference anatomy 
 - Duke XCAT lists pediatric male/female models from newborn to 15 years plus additional 2–18 year models; access and public web distribution rights need written confirmation.
 
 Surface anatomy is a first-phase requirement: external skin contour, skin proper, subcutaneous tissue, superficial/deep fascia, palpable bony landmarks and surface projections must be distinct, independently selectable layers. Details and current legal/source status: [Sex, Age and Surface Anatomy Plan](docs/SEX-AGE-SURFACE-ANATOMY.md) and `data/anatomy-model-profiles.json`.
+
+
+## English-first anatomical terminology
+
+All anatomical and clinical terms use **English first, Traditional Chinese second**. Latin is displayed only when a verified Latin term is available. English FMA labels are not mislabelled as Latin. Search supports English, Traditional Chinese, Simplified Chinese, Latin and structure identifiers.
+
+## Individual structure visibility
+
+Select a model mesh to display its English structure name with the Traditional Chinese name beneath it. A single muscle or structure can be hidden independently, then restored from the hidden-structure list. Composite search concepts can be hidden/restored as a group.
+
+## Pose Editor and Clinical Movement Explorer
+
+The floor plane, pedestal and grid have been removed from the viewer. Camera orbit changes the view, not the body's posture. The current anatomy mesh is static and is not yet attached to a validated skeleton rig; true articulation needs anatomical joint pivots, muscle attachment paths, soft-tissue deformation and continuous nerve/vessel geometry.
+
+The planned **Pose Editor** will provide anatomical, standing, supine, prone and clinical examination positions. The **Clinical Movement Explorer** will connect movements (e.g. shoulder abduction, elbow flexion, knee extension and ankle dorsiflexion) to likely participating muscles, peripheral nerves and myotomes. A provisional data library already exists in `data/clinical-movement-library.json`; see [Pose and Clinical Exam Plan](docs/POSE-RIG-CLINICAL-EXAM.md) and `data/pose-editor-spec.json`.
+
+Clinical findings are teaching associations, not automatic diagnoses. The future module must explain that several muscles participate in each movement and that weakness patterns must be interpreted with sensory, reflex, pain, ROM and other examination findings.
