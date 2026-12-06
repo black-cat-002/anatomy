@@ -5,22 +5,12 @@ import {
   RotateCcw, Search, ShieldCheck, Smartphone, Sparkles, X
 } from 'lucide-react';
 import { createAnatomyScene, SYSTEMS } from './anatomyScene.js';
+import { QUICK_STRUCTURES, REVIEW_STATUS_LABELS, CONTENT_SOURCES } from './anatomyContent.js';
+import './content-provenance.css';
 
 const INITIAL_LAYERS = Object.fromEntries(Object.keys(SYSTEMS).map((key) => [key, key === 'skeleton']));
 
-const QUICK_STRUCTURES = [
-  { name: '顱骨', latin: 'Cranium', key: 'skull', system: 'skeleton', region: '頭部', description: '包覆並保護腦部，也提供臉部結構與肌肉附著點。' },
-  { name: '脊柱', latin: 'Vertebral column', key: 'spine', system: 'skeleton', region: '軀幹', description: '支撐軀幹並保護脊髓，由頸椎、胸椎、腰椎、薦骨與尾骨構成。' },
-  { name: '肋骨', latin: 'Ribs', key: 'ribs', system: 'skeleton', region: '胸腔', description: '與胸骨及胸椎共同形成胸廓，保護胸腔器官。' },
-  { name: '骨骼肌', latin: 'Skeletal muscles', key: 'muscles', system: 'muscular', region: '全身', description: '透過肌腱連接骨骼，產生自主運動並協助維持姿勢。' },
-  { name: '心臟', latin: 'Heart', key: 'heart', system: 'organs', region: '胸腔縱膈', description: '藉由節律性收縮將血液送往肺循環與體循環。' },
-  { name: '肺臟', latin: 'Lungs', key: 'lungs', system: 'organs', region: '胸腔', description: '肺泡周圍的微血管網是氧氣與二氧化碳交換的主要場所。' },
-  { name: '肝臟', latin: 'Liver', key: 'liver', system: 'organs', region: '右上腹', description: '參與營養素代謝、膽汁生成與多種血漿蛋白合成。' },
-  { name: '胃', latin: 'Stomach', key: 'stomach', system: 'organs', region: '左上腹', description: '暫存並攪拌食物，透過胃酸與消化酵素啟動蛋白質消化。' },
-  { name: '腎臟', latin: 'Kidneys', key: 'kidneys', system: 'organs', region: '後腹腔', description: '過濾血液形成尿液，並參與體液與電解質平衡。' },
-  { name: '腦', latin: 'Brain', key: 'brain', system: 'nervous', region: '顱腔', description: '負責感覺處理、運動控制、認知與自主調節。' },
-  { name: '主動脈', latin: 'Aorta', key: 'aorta', system: 'circulatory', region: '胸腹腔', description: '體循環中最大的動脈，將左心室輸出的含氧血送往身體各處。' }
-];
+
 
 const SYSTEM_ICONS = {
   skeleton: Layers,
@@ -41,7 +31,7 @@ export default function App() {
   const [selected, setSelected] = useState({
     name: '人體模型預覽', latin: 'Human anatomy preview',
     description: '點選 3D 模型中的結構，查看名稱、位置與功能。這個內建人形為介面展示用的簡化示意；匯入 Z-Anatomy GLB 後即可操作正式模型。',
-    region: '全身', system: 'skeleton'
+    region: '全身', system: 'skeleton', reviewStatus: 'draft', sources: []
   });
   const [query, setQuery] = useState('');
   const [activeTab, setActiveTab] = useState('atlas');
@@ -106,7 +96,7 @@ export default function App() {
   const filteredStructures = useMemo(() => {
     const term = query.trim().toLocaleLowerCase();
     if (!term) return QUICK_STRUCTURES;
-    return QUICK_STRUCTURES.filter((item) => `${item.name} ${item.latin} ${item.region}`.toLocaleLowerCase().includes(term));
+    return QUICK_STRUCTURES.filter((item) => `${item.name} ${item.latin} ${item.english || ''} ${(item.synonyms || []).join(' ')} ${item.region}`.toLocaleLowerCase().includes(term));
   }, [query]);
 
   const toggleLayer = (key) => setLayers((current) => ({ ...current, [key]: !current[key] }));
@@ -178,7 +168,7 @@ export default function App() {
           <button className={`rail-item ${activeTab === 'saved' ? 'active' : ''}`} onClick={() => setActiveTab('saved')}><Bookmark size={18} /><span>我的收藏</span></button>
           <button className={`rail-item ${activeTab === 'study' ? 'active' : ''}`} onClick={() => setActiveTab('study')}><BookOpen size={18} /><span>學習筆記</span></button>
           <div className="rail-spacer" />
-          <div className="rail-bottom"><span className="avatar">AS</span><span className="rail-version">v0.1<br />PREVIEW</span></div>
+          <div className="rail-bottom"><span className="avatar">AS</span><span className="rail-version">v0.2<br />PROVISIONAL</span></div>
         </aside>
 
         <aside className="anatomy-sidebar">
@@ -247,7 +237,8 @@ export default function App() {
           <div className="info-block description-block"><span className="info-label">結構與功能 <small>OVERVIEW</small></span><p>{selected.description}</p></div>
           <div className="inspector-divider" />
           <div className="detail-row"><span>所屬系統</span><strong>{SYSTEMS[selected.system]?.label || '匯入模型'}</strong></div>
-          <div className="detail-row"><span>資料狀態</span><strong className="verified-state"><Check size={13} /> 教學摘要</strong></div>
+          <div className="detail-row"><span>資料狀態</span><strong className="pending-state">{REVIEW_STATUS_LABELS[selected.reviewStatus] || '待覆核'}</strong></div>
+          {selected.sources?.length > 0 && <div className="info-block source-block"><span className="info-label">參考依據 <small>REFERENCES</small></span>{selected.sources.map((source) => { const item = CONTENT_SOURCES.find((candidate) => candidate.id === source.sourceId); return <p key={`${source.sourceId}-${source.printedPages}`}><strong>{item?.shortTitle || source.sourceId}</strong><br />{source.chapterOrSection} · 印刷頁碼 {source.printedPages}</p>; })}<small className="source-caveat">單一教材初稿；待其他教材交叉核對</small></div>}
           <button className="detail-action" onClick={() => setNotice(`已選取：${selected.name}`)}>查看相關結構 <span>→</span></button>
           <div className="medical-note"><ShieldCheck size={15} /><span>本內容僅供解剖學教育與自學參考，不可用於醫療診斷或治療決策。</span></div>
         </aside>
