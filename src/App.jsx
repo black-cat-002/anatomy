@@ -129,7 +129,9 @@ export default function App() {
           objectName: concept.name,
           description: `BodyParts3D 4.0 解剖概念，包含 ${concept.elements.length} 個獨立模型網格。功能與臨床解說待教科書交叉核對。`,
           reviewStatus: 'draft',
-          modelSource: 'BodyParts3D 4.0'
+          modelSource: 'BodyParts3D 4.0',
+          modelPartCount: concept.elements.length,
+          modelLicense: 'CC BY 4.0'
         };
       });
   }, [query, atlasIndex, modelPartById]);
