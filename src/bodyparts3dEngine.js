@@ -154,7 +154,7 @@ function createDetailedScene(container, atlas, callbacks, initialVisibility) {
     const visibleSystems = new Set(initialVisibility);
     const conceptById = new Map(atlas.concepts.map((concept) => [concept.id, concept]));
     const partIndexById = new Map(atlas.parts.map((part, index) => [part.id, index]));
-    let activePartIndex = -1;
+    let activePartIndices = [];
     let disposed = false;
     let frame = 0;
     const abort = new AbortController();
@@ -224,12 +224,15 @@ varying float partSelected;
     };
     setVisibilityTexture();
 
-    const setSelected = (index) => {
-      if (activePartIndex >= 0) selectionState[activePartIndex * 4] = 0;
-      activePartIndex = index;
-      if (index >= 0) selectionState[index * 4] = 255;
+    const setSelectionIndices = (indices) => {
+      activePartIndices.forEach((index) => { selectionState[index * 4] = 0; });
+      activePartIndices = [...new Set(indices)].filter((index) => Number.isInteger(index) && index >= 0 && index < atlas.parts.length);
+      activePartIndices.forEach((index) => { selectionState[index * 4] = 255; });
       selectionTexture.needsUpdate = true;
+    };
 
+    const setSelected = (index) => {
+      setSelectionIndices(index >= 0 ? [index] : []);
       if (index < 0) return;
       const part = atlas.parts[index];
       const concept = conceptById.get(part.conceptId);
@@ -338,6 +341,7 @@ varying float partSelected;
       matching.forEach((index) => box.union(partBounds[index]));
       const center = box.getCenter(new THREE.Vector3());
       const size = box.getSize(new THREE.Vector3());
+      setSelectionIndices(matching);
       controls.target.copy(center);
       const distance = Math.max(0.42, Math.max(size.x, size.y, size.z) * 3.2);
       const direction = new THREE.Vector3().subVectors(camera.position, controls.target).normalize();
@@ -433,7 +437,7 @@ varying float partSelected;
               if (part.system === systemId) partState[index * 4 + 3] = visible ? 1 : 0;
             });
             partTexture.needsUpdate = true;
-            if (!visible && activePartIndex >= 0 && atlas.parts[activePartIndex].system === systemId) setSelected(-1);
+            if (!visible && activePartIndices.some((index) => atlas.parts[index].system === systemId)) setSelected(-1);
           },
           setView,
           resetView,
