@@ -55,16 +55,7 @@ export function createAnatomyScene(container, callbacks = {}) {
   rim.position.set(-5, 4, -6);
   scene.add(rim);
 
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(6.7, 64), new THREE.MeshStandardMaterial({ color: '#e7ece7', roughness: 0.96 }));
-  floor.rotation.x = -Math.PI / 2;
-  floor.position.y = -0.08;
-  floor.receiveShadow = true;
-  scene.add(floor);
-  const grid = new THREE.GridHelper(12, 24, '#cbd4cd', '#dce3dd');
-  grid.position.y = -0.065;
-  grid.material.transparent = true;
-  grid.material.opacity = 0.36;
-  scene.add(grid);
+  // No ground plane or grid in the fallback preview either.
 
   const systemGroups = {};
   Object.keys(SYSTEMS).forEach((id) => {
