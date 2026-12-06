@@ -5,7 +5,7 @@ import OpenCC from 'opencc-js';
 const toTraditional = OpenCC.Converter({ from: 'cn', to: 'twp' });
 const toSimplified = OpenCC.Converter({ from: 'twp', to: 'cn' });
 export const translateBodyPartsTerm = (value) => value ? toTraditional(value) : '';
-export const normalizeAnatomySearch = (value = '') => `${value} ${toSimplified(value)}`.trim().toLocaleLowerCase();
+export const normalizeAnatomySearch = (value = '') => [...new Set([value, toSimplified(value)].map((item) => item.trim().toLocaleLowerCase()).filter(Boolean))];
 
 export const CONTENT_SOURCES = sourceRegistry.sources;
 
