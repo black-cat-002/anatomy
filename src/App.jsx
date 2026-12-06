@@ -139,6 +139,7 @@ export default function App() {
           system: part?.system || 'connective',
           region: '全身解剖概念',
           conceptId: concept.id,
+          selectionMode: 'concept',
           objectName: concept.name,
           description: `BodyParts3D 4.0 解剖概念，包含 ${concept.elements.length} 個獨立模型網格。功能與臨床解說待教科書交叉核對。`,
           reviewStatus: 'draft',
@@ -158,7 +159,7 @@ export default function App() {
     sceneRef.current?.focusStructure(target);
   }, []);
 
-  const selectedIsHidden = selected.conceptId
+  const selectedIsHidden = selected.selectionMode === 'concept'
     ? hiddenStructures.some((item) => item.conceptId === selected.conceptId)
     : selected.modelId
       ? hiddenStructures.some((item) => item.partIds.includes(selected.modelId))
@@ -166,15 +167,17 @@ export default function App() {
 
   const toggleSelectedVisibility = () => {
     const visible = selectedIsHidden;
-    if (selected.conceptId) sceneRef.current?.setConceptVisibility(selected.conceptId, visible);
-    else if (selected.modelId) sceneRef.current?.setPartVisibility(selected.modelId, visible);
+    if (selected.selectionMode === 'concept' && selected.conceptId) {
+      sceneRef.current?.setConceptVisibility(selected.conceptId, visible);
+    } else if (selected.modelId) {
+      sceneRef.current?.setPartVisibility(selected.modelId, visible);
+    }
     setPickedLabel(null);
     setNotice(`${visible ? '已恢復顯示' : '已隱藏'}：${selected.name}`);
   };
 
   const restoreHiddenStructure = (item) => {
-    if (item.conceptId) sceneRef.current?.setConceptVisibility(item.conceptId, true);
-    else item.partIds.forEach((partId) => sceneRef.current?.setPartVisibility(partId, true));
+    item.partIds.forEach((partId) => sceneRef.current?.setPartVisibility(partId, true));
   };
 
   const handleFileChange = async (event) => {
