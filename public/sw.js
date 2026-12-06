@@ -1,13 +1,10 @@
-const CACHE_NAME = 'anatomy-studio-v2';
+const CACHE_NAME = 'anatomy-studio-v3';
 const BASE_PATH = new URL('./', self.registration.scope).pathname;
 const APP_SHELL = [
   BASE_PATH,
   `${BASE_PATH}index.html`,
   `${BASE_PATH}manifest.webmanifest`,
-  `${BASE_PATH}icon.svg`,
-  `${BASE_PATH}icon-192.png`,
-  `${BASE_PATH}icon-512.png`,
-  `${BASE_PATH}apple-touch-icon.png`
+  `${BASE_PATH}icon.svg`
 ];
 
 self.addEventListener('install', (event) => {
@@ -39,4 +36,3 @@ self.addEventListener('fetch', (event) => {
       .catch(() => caches.match(request).then((cached) => cached || caches.match(`${BASE_PATH}index.html`)))
   );
 });
-
